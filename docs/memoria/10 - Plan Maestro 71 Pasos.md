@@ -1,0 +1,169 @@
+---
+title: Plan Maestro de Ejecución (12 Fases — 71 Pasos)
+tags:
+  - plan
+  - checklist
+  - roadmap
+  - arquitectura
+  - qa
+aliases:
+  - Plan Maestro 71 Pasos
+  - Hoja de Ruta Detallada
+fecha_creacion: 2026-12-18
+estado: Fase 0 completada + Supabase Cloud inicial desplegado
+---
+
+# 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
+
+Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Decisiones y Pendientes]]
+
+> [!important] Objetivo y Regla de Cero Reescrituras
+> Entregar antes del **22 de diciembre de 2026** un sistema de calidad de producción y portafolio que cumpla al 100 % la consigna oficial (`RN-01` a `RN-15`, los 9 módulos obligatorios, los 10 reportes, los 15 casos de prueba y el flujo de defensa punta a punta) con **verificación inmediata** al cierre de cada paso.
+
+---
+
+## 1. Decisiones Cerradas (`/grill-me`) y Repositorios Oficiales
+
+| Dimensión | Decisión Aprobada | Referencia / Verificación |
+|---|---|---|
+| **GitHub Oficial** | `https://github.com/LeonardoShadow/ClinicaDental` (ramas existentes: `master` y `Antigravity-2.0`) | Inspeccionar contenido remoto antes de modificar en Paso 13 |
+| **SDK y Solución** | Blazor Web App `.NET 10` por **Componentes + Capas** (`Domain`, `Application`, `Infrastructure`, `Web`, `UnitTests`, `IntegrationTests`, `E2ETests`) en `Clinica-Dental-App` | Fijar `global.json` en `10.0.402` (coexiste con `.NET 11.0.101`) |
+| **Sistema de UI** | **Design System CSS propio** (variables CSS + Bootstrap 5 limpio) + **`Blazor-ApexCharts`** (NuGet puro, cero Node.js) | Sin dependencia de `node`/`npm` |
+| **Identidad Visual** | **Clínico Moderno & Sereno** (`#0F766E` Teal + `#2563EB` Azul Confianza + acento cálido Odontopediatría + colores de agenda `#2563EB`, `#0D9488`, `#EC4899`) **con toggle Modo Claro / Modo Oscuro** | Tokens `[data-theme="light"]` / `[data-theme="dark"]` desde la base |
+| **Flujo de Diseño y Plugins** | **Mobbin** (inspiración) → **Figma** (Sitemap + Wireframes para aprobación + Mockups PNG; contingencia **Subframe** / **HTML→PNG** si `seat: View` bloquea) + **Nano Banana** (fotos/ilustraciones ficticias del portal) | Imágenes guardadas en `Clinica-Dental-App/docs/diseno/` |
+| **Seguridad y Doble Rol (`RN-08`)** | **Argon2id** (formato PHC, tiempo constante, rehash transparente) + **Selector explícito de Rol Activo** (`active_role` vía endpoint SSR `/auth/switch-role`) | Auditado en `seguridad.bitacora_auditoria.rol_activo` |
+| **Reserva Pública** | Exploración libre (`Servicio → Profesional → Fecha/Slots reales`) + Login/Registro integrado al confirmar conservando el slot + flujo `"Para mí"` o `"Para mi hijo(a) menor"` | Respaldado por `fn_obtener_horarios_disponibles` y GiST `23P01` |
+| **Multi-Idioma (i18n)** | **3 idiomas al 100 %:** Español (`es`), Inglés (`en`) y Portugués (`pt`) con `IStringLocalizer` + `.resx` + cookie sincronizada a `idioma_preferido` | Columna `idioma_preferido` (BCP-47) en `seguridad.cuentas_usuario` |
+| **Base de Datos** | PostgreSQL 19 local (`clinica_dental`) + **Supabase Cloud** (`ClinicaDentalTF`, id `sgipcivxnrfdwoontdiy`, `us-east-2`, PG 17.12) | Esquema `opcion7` y semilla ya desplegados en ambos entornos |
+| **Esquema `satelite`** | MVP obligatorio al 100 % primero; **Fase Bonus desacoplada** al final (Comprobante PDF / Odontograma FDI) solo si sobra tiempo | Cero dependencias entrantes hacia `satelite` |
+| **Compuertas QA & DevSecOps** | Analyzers `.NET 10` + `xUnit` (Unit + Integración PG19 + concurrencia) + `bUnit` + `Playwright .NET` + `dotnet vulnerable` + **CodeRabbit MCP** + **TestMu AI** + **`k6` local** (`RN-15`) + **Supabase Advisors** | `k6` siempre solo contra PostgreSQL local, nunca Free Tier Supabase |
+
+---
+
+## 2. Reglas Técnicas Anti-Reescritura (EF Core + PostgreSQL + Blazor)
+
+1. **Verificación inmediata:** ningún paso avanza sin compilación/test verde (`dotnet build` / `dotnet test`).
+2. **Separación Blazor estricta:** toda vista lleva `Nombre.razor` + `Nombre.razor.cs`. Prohibido inyectar `AppDbContext` o `IDbContextFactory` en `ClinicaDental.Web`.
+3. **Columnas `GENERATED ALWAYS ... STORED`:** `cuentas_cobro.total_neto`, `cuentas_cobro.saldo_pendiente` y `cuenta_cobro_detalles.subtotal_linea` se mapean con `.HasComputedColumnSql(..., stored: true)` y `ValueGeneratedOnAddOrUpdate()`.
+4. **Triggers PostgreSQL:** tablas con triggers (`cuentas_cobro`, `cuenta_cobro_detalles`, `pagos`, `citas`) declaran `HasTrigger(...)` y recargan estado mutado tras guardar (`ReloadAsync()`).
+5. **Concurrencia (`RN-01` / `RN-15`):** `citas.version_concurrencia` como `IsConcurrencyToken()` + captura explícita de `PostgresException` con `SqlState == "23P01"` traducida a `HorarioOcupadoException` (no reintentada por `EnableRetryOnFailure`).
+6. **Cero secretos en Git ni Obsidian:** usar `dotnet user-secrets` en local y variables de entorno en despliegue.
+
+---
+
+## 3. Checklist Completo por Fases (Pasos 01 al 71)
+
+### Fase 0 — Base de Datos Local PostgreSQL 19 y Datos Semilla (Pasos 01–05)
+- [x] **Paso 01:** Verificar servicio `postgresql-x64-19` en ejecución y binarios `psql.exe` / `pg_dump.exe` en `C:\Program Files\PostgreSQL\19\bin\`. *(Compuerta: `psql 19.0` verificado).*
+- [x] **Paso 02:** Verificar/corregir BD local `clinica_dental` (`"clinica_dental "` renombrada a `clinica_dental`, UTF-8). *(Compuerta: `length = 14` confirmado).*
+- [x] **Paso 03:** Verificar aplicación íntegra de `schema_clinica_dental(opcion7).sql` sobre `clinica_dental`. *(Compuerta: 4 esquemas, 39 tablas, 16 funciones, 10 vistas verificados).*
+- [x] **Paso 04:** Ejecutar `03_datos_semilla_clinica_dental.sql` una segunda vez para certificar idempotencia al 100 %. *(Compuerta: `INSERT 0 0` / `UPDATE 0`, 0 errores).*
+- [x] **Paso 05:** Ejecutar batería de humo SQL local sobre las 10 vistas + `fn_reporte_10_ocupacion_agenda`, `fn_obtener_horarios_disponibles`, `fn_profesional_tiene_acceso` (excluyendo `PENDIENTE`), y traps `RN-12` (`23001`), `RN-08` (`23514`) y GiST `23P01` (`RN-01`/`RN-15`). *(Compuerta: 100 % aprobado + despliegue inicial adelantado en Supabase Cloud `sgipcivxnrfdwoontdiy` el 18/12/2026).*
+
+### Fase 1 — Diseño UX/UI: Inspiración, Sitemap, Wireframes (Aprobación), Assets y Mockups (Pasos 06–12)
+*(Las imágenes finales van en `Clinica-Dental-App/docs/diseno/`, nunca dentro de la bóveda Obsidian).*
+- [ ] **Paso 06:** Consultar **Mobbin MCP** con búsquedas acotadas por flujo (stepper de reserva de citas, agenda clínica, dashboard financiero limpio) y documentar decisiones en `docs/diseno/referencias-ux.md`.
+- [ ] **Paso 07:** Definir **Sitemap completo por Rol** (incluyendo selector de Rol Activo para Dr. Oscar Cavero) y **Tokens de Diseño Claro/Oscuro** (`#0F766E`, `#2563EB`, acento cálido Odontopediatría) en `docs/diseno/sitemap-y-tokens.md`, abriendo archivo en **Figma** (o activando contingencia **Subframe** / **HTML→PNG** si `seat: View` bloquea creación).
+- [ ] **Paso 08:** Crear **7 Wireframes de baja fidelidad** en español limpio y exportarlos a PNG (`docs/diseno/wireframes/01_*.png` … `07_*.png`): (1) Portal Público Desktop + Móvil, (2) Asistente de Reserva 4 pasos (Adulto/Menor), (3) Portal Paciente (Mis Citas + Dependientes), (4) Agenda y Recepción Secretaria, (5) Consulta e Historia Clínica Odontólogo, (6) Cobros y Pagos Parciales BOB, (7) Dashboard y Reportes Admin.
+- [ ] **Paso 09 — PUNTO DE CONTROL HUMANO:** Presentar al usuario los 7 wireframes, recoger ajustes estructurales y obtener **aprobación formal** antes de pasar a alta fidelidad.
+- [ ] **Paso 10:** Generar con **Nano Banana (`image-generator`)** recursos visuales ficticios coherentes con la paleta: hero clínica dental moderna luminosa, visual amigable de odontopediatría y 3 retratos profesionales ficticios (Dr. Oscar Cavero, Dra. Noemí Flores, Dra. Gabriela Rojas) en `docs/diseno/assets/`.
+- [ ] **Paso 11:** Diseñar los **8 Mockups de Alta Fidelidad** (los 7 flujos aprobados + vista móvil Portal/Reserva + variante Modo Oscuro) con tokens definitivos y assets de Nano Banana, exportando PNGs en `docs/diseno/mockups/01_*.png` … `08_*.png`.
+- [ ] **Paso 12 — PUNTO DE CONTROL HUMANO:** Aprobación visual de mockups (contraste WCAG AA en Claro/Oscuro) y registro en Obsidian (`02` y `08`).
+
+### Fase 2 — Conexión GitHub, Scaffolding `.NET 10`, Analyzers y Secretos (Pasos 13–18)
+- [ ] **Paso 13:** Conectar `Clinica-Dental-App` con el repositorio existente `https://github.com/LeonardoShadow/ClinicaDental` (inspeccionando primero el contenido de `master` y `Antigravity-2.0` para integrar sin perder nada), configurando `.gitignore` estricto (excluyendo `appsettings.Development.json`, `bin/`, `obj/`, `.env`, dumps) y `.editorconfig`.
+- [ ] **Paso 14:** Crear `global.json` fijando SDK `10.0.402` (`rollForward: "latestFeature"`) y `Directory.Build.props` (`net10.0`, `<Nullable>enable</Nullable>`, `<EnableNETAnalyzers>true</EnableNETAnalyzers>`, `<AnalysisLevel>latest-recommended</AnalysisLevel>`). *(Compuerta: `dotnet --version` = `10.0.402`).*
+- [ ] **Paso 15:** Crear/validar `ClinicaDental.sln` y los 7 proyectos con dependencias unidireccionales: `Domain`, `Application`, `Infrastructure`, `Web` (Blazor Web App Interactive Server), `UnitTests`, `IntegrationTests` y `E2ETests`. *(Compuerta: `dotnet build` con `0 Warnings, 0 Errors`).*
+- [ ] **Paso 16:** Instalar paquetes NuGet verificados: `Npgsql.EntityFrameworkCore.PostgreSQL`, `Microsoft.EntityFrameworkCore`, `Isopoh.Cryptography.Argon2`, `Blazor-ApexCharts`, `xUnit`, `NSubstitute`, `bUnit`, `Microsoft.AspNetCore.Mvc.Testing`, `Microsoft.Playwright`. *(Compuerta: `dotnet list package --vulnerable --include-transitive` = **0 CVEs**).*
+- [ ] **Paso 17:** Configurar `dotnet user-secrets` en `Web` e `IntegrationTests` con la cadena de conexión (`clinica_dental` local y/o pooler Supabase en remoto), manteniendo `appsettings.json` libre de credenciales. *(Compuerta: `git diff` sin secretos).*
+- [ ] **Paso 18:** Actualizar `README.md` técnico inicial en `Clinica-Dental-App` y realizar commit + push limpio de la base de solución al repositorio GitHub.
+
+### Fase 3 — Capa `Domain` Pura (Pasos 19–24)
+- [ ] **Paso 19:** Definir enums tipados 1:1 con los `CHECK` de `opcion7`: `RolCodigo`, `ModuloPermiso`, `AccionAuditoria`, `AreaAtencion`, `TipoBloqueo`, `SexoPaciente`, `ParentescoTutor`, `CanalReserva`, `EstadoCita`, `TipoDiagnostico`, `SeveridadDiagnostico`, `EstadoPlanTratamiento`, `EstadoProcedimiento`, `EstadoCuentaCobro`, `MetodoPago`.
+- [ ] **Paso 20:** Definir excepciones semánticas de dominio (`DomainException`, `HorarioOcupadoException`, `ReglaNegocioException`, `TransicionCitaInvalidaException`, `AccesoClinicoDenegadoException`, `RecursoNoEncontradoException`, `ConflictoConcurrenciaException`) y `OperationResult<T>`.
+- [ ] **Paso 21:** Crear entidades de `seguridad`: `Rol`, `Permiso`, `RolPermiso`, `CuentaUsuario`, `UsuarioRol`, `BitacoraAuditoria`.
+- [ ] **Paso 22:** Crear entidades de `operacion` (Portal, Personal, Catálogos y Agenda): `ConfiguracionClinica`, `ContenidoPortal`, `Especialidad`, `Empleado`, `Profesional`, `ProfesionalEspecialidad`, `ServicioOdontologico`, `ProfesionalServicio`, `HorarioLaboral`, `BloqueoAgenda`.
+- [ ] **Paso 23:** Crear entidades de `operacion` (Pacientes, Tutores, Citas y Finanzas): `Paciente`, `Tutor`, `PacienteTutor`, `Cita`, `CitaEstadoHistorial`, `CuentaCobro`, `CuentaCobroDetalle`, `Pago`.
+- [ ] **Paso 24:** Crear entidades de `clinico` (8 tablas), ReadModels keyless para las 10 vistas/helpers y validador puro `PiezaFdiValidator` (permanentes 11–48 y temporales 51–85) con tests unitarios en `UnitTests`. *(Compuerta: `dotnet test UnitTests` verde).*
+
+### Fase 4 — Capa `Infrastructure`: EF Core + Npgsql (`IDbContextFactory`), Repositorios y Tests de Integración BD (Pasos 25–32)
+- [ ] **Paso 25:** Implementar `AppDbContext` y registro `AddDbContextFactory<AppDbContext>` con `UseNpgsql` + `EnableRetryOnFailure` en `Infrastructure/DependencyInjection.cs`.
+- [ ] **Paso 26:** Escribir configuraciones Fluent API del esquema `seguridad` (`snake_case`, conversiones enum→string, `jsonb` en auditoría). *(Compuerta: lectura de 4 roles, 16 permisos y 8 cuentas).*
+- [ ] **Paso 27:** Escribir configuraciones Fluent API del esquema `operacion` (catálogos, agenda, pacientes, tutores, citas: `IsConcurrencyToken()` en `version_concurrencia`, `HasTrigger`, `ValueGeneratedOnAddOrUpdate` en campos de trigger).
+- [ ] **Paso 28:** Escribir configuraciones Fluent API de finanzas (`cuentas_cobro`, `cuenta_cobro_detalles`, `pagos`) con `HasComputedColumnSql(..., stored: true)` en `total_neto`, `saldo_pendiente` y `subtotal_linea`. *(Compuerta: test transaccional verifica recálculo real por triggers + `ReloadAsync()`).*
+- [ ] **Paso 29:** Escribir configuraciones Fluent API del esquema `clinico` (8 entidades) y las **10 vistas** (`HasNoKey().ToView(...)`).
+- [ ] **Paso 30:** Implementar `PostgresExceptionTranslator` traduciendo `23P01` → `HorarioOcupadoException`, `23514` (`RN-02`..`RN-10`) → `ReglaNegocioException`, `23001` (`RN-12`) → `ReglaNegocioException`, `23505` → conflicto único.
+- [ ] **Paso 31:** Implementar **Patrón Repository + Unit of Work** (`IUnitOfWork`, `ICitaRepository`, `IPacienteRepository`, `IClinicoRepository`, `IPagoRepository`, `ISeguridadRepository`, `IReporteRepository`) vía `IDbContextFactory` + llamadas parametrizadas seguras a `fn_obtener_horarios_disponibles`, `fn_profesional_tiene_acceso` y `fn_reporte_10_ocupacion_agenda`.
+- [ ] **Paso 32:** Ejecutar suite completa de `IntegrationTests` de Infraestructura (triggers, GiST `23P01`, `fn_profesional_tiene_acceso`, `RN-12`, `RN-11`) + revisión **CodeRabbit MCP**. *(Compuerta: 100 % tests verdes).*
+
+### Fase 5 — Núcleo Transversal: `Argon2id`, Auth Cookie SSR, Rol Activo (`RN-08`), Auditoría (`RN-13`), i18n y Design System (Pasos 33–40)
+- [ ] **Paso 33:** Implementar `IPasswordHashingService` / `Argon2idPasswordHasher` (`Isopoh.Cryptography.Argon2`: `Argon2id`, `m=65536` KiB, `t=3`, `p=1`, salt 16 B, hash 32 B, formato PHC, verificación en tiempo constante y `NeedsRehash`). *(Compuerta: unit tests hash/verify/rehash).*
+- [ ] **Paso 34:** Implementar `DevSeedPasswordUpdater` (solo `Development` / herramienta explícita) que reemplaza los hashes placeholder (`$2a$11$DEMO.HASH...`) de las 8 cuentas semilla por hashes reales **Argon2id** (local y Supabase). *(Compuerta: 8/8 cuentas inician con `$argon2id$v=19$`).*
+- [ ] **Paso 35:** Implementar `IAuditService` / `AuditService` respetando `ck_auditoria_sin_fuga_clinica` (en `clinico`, `valores_anteriores = null` y `valores_nuevos = null`, registrando `usuario_id`, `rol_activo`, IP, User-Agent y `correlacion_id`).
+- [ ] **Paso 36:** Implementar `IAuthService` / `AuthService` (Argon2id, bloqueo por 5 intentos fallidos, rehash transparente, carga de roles e `idioma_preferido`, validación de `SwitchActiveRole` contra BD, auditoría `LOGIN_OK`/`LOGIN_FAIL`/`LOGOUT`).
+- [ ] **Paso 37:** Implementar **Endpoints HTTP SSR** (`POST /auth/login`, `POST /auth/logout`, `POST /auth/switch-role`, `POST /culture/set`) con Antiforgery obligatorio, cookies `HttpOnly` + `SameSite=Lax`, `CascadingAuthenticationState` y políticas basadas en `active_role` (`RequirePacienteActivo`, `RequireSecretariaActiva`, `RequireOdontologoActivo`, `RequireAdminActivo`, `RequireCajaActiva`). *(Compuerta: Dr. Oscar Cavero en `active_role=ADMINISTRADOR` recibe `403` en rutas clínicas).*
+- [ ] **Paso 38:** Configurar **i18n (`es`, `en`, `pt`)**: `AddLocalization`, `RequestLocalizationMiddleware`, `CookieRequestCultureProvider`, `SharedResource.es.resx` / `.en.resx` / `.pt.resx` y `LanguageSelector.razor(.cs)` sincronizado con `cuentas_usuario.idioma_preferido`.
+- [ ] **Paso 39:** Implementar **Design System CSS Claro/Oscuro** (`tokens.css`, `app.css`, Bootstrap 5 limpio, script anti-FOUC `data-theme`, `ThemeToggle.razor(.cs)`), registrar `AddApexCharts()` y copiar assets de Nano Banana a `wwwroot/images/`.
+- [ ] **Paso 40:** Construir `PublicLayout`, `InternalLayout`, `NavMenu` filtrado por `active_role`, `ActiveRoleSwitcher`, `ToastContainer`, `ConfirmModal`, `StatusBadge` y páginas `Auth/Login`, `Auth/Registro` y `Auth/AccesoDenegado`. *(Compuerta: tests `bUnit` verifican aislamiento del menú en doble rol).*
+
+### Fase 6 — Capa `Application`: Patrones (`State`, `Strategy`) y Servicios de Negocio + Tests (Pasos 41–48)
+- [ ] **Paso 41:** Implementar **Patrón State** (`ICitaState`, los 7 estados concretos y `CitaStateMachine`) sincronizado con `operacion.fn_validar_transicion_cita` (incluyendo reprogramación `CONFIRMADA → PENDIENTE`). *(Compuerta: unit tests matriz 7×7).*
+- [ ] **Paso 42:** Implementar **Patrón Strategy**: `ISlotAvailabilityStrategy` (`EstandarSlotStrategy` + `OdontopediatriaSlotStrategy`) e `IDescuentoStrategy` (`SinDescuento`, `Porcentaje`, `MontoFijo`). *(Compuerta: unit tests casos límite).*
+- [ ] **Paso 43:** Implementar `PortalPublicoService` y `PacienteService` (registro propio y de dependientes menores con vínculo `tutores` + `paciente_tutores` `RN-06`, blindaje BOLA/IDOR `RN-09`). *(Compuerta: Caso 1 + rechazo BOLA/IDOR).*
+- [ ] **Paso 44:** Implementar `CitaService` (slots, creación web/presencial/telefónica `RN-01`..`RN-07`/`RN-15`, flujo de recepción, cancelación respetando `politica_cancelacion_horas`, reprogramación y auditoría). *(Compuerta: Casos 2–8 + test concurrente `Task.WhenAll` de 25 reservas sobre mismo slot → 1 éxito y 24 `HorarioOcupadoException`, Caso 15).*
+- [ ] **Paso 45:** Implementar `ClinicoService` con doble barrera `RN-08` (`active_role == "ODONTOLOGO"` + `fn_profesional_tiene_acceso`), expedientes, consentimientos (tutor en menores), atenciones, diagnósticos CIE/FDI, planes, procedimientos y evoluciones. *(Compuerta: Casos 9 y 12 + cero fuga clínica).*
+- [ ] **Paso 46:** Implementar `PagoService` (cuentas de cobro, ítems, descuentos, abonos parciales/totales BOB en 4 métodos, anulación controlada, comprobante interno y recálculo `RN-10`/`RN-11`). *(Compuerta: Caso 10 exacto Bs 530 − Bs 200 = Bs 330).*
+- [ ] **Paso 47:** Implementar `AdminService` (usuarios/roles sin permiso clínico a Admin, profesionales, servicios, horarios, bloqueos, portal, auditoría) y `ReporteService` (Dashboard + 10 reportes filtrados por `active_role`). *(Compuerta: Casos 11 y 13).*
+- [ ] **Paso 48 — Compuerta Backend:** Corrida completa de `UnitTests` + `IntegrationTests` + revisión estática **CodeRabbit MCP** antes de construir páginas funcionales.
+
+### Fase 7 — UI Blazor: Portal Público + Reserva Online + Portal del Paciente (Pasos 49–53)
+- [ ] **Paso 49:** Construir páginas públicas responsive: `Home`, `Servicios` (General/Infantil), `Profesionales` (retratos Nano Banana) y `Odontopediatria`, 100 % desde BD y `.resx` (`es`/`en`/`pt`).
+- [ ] **Paso 50:** Construir `SlotPicker.razor(.cs)` y asistente `ReservarCita.razor(.cs)` en 4 pasos (exploración libre + Login/Registro integrado al confirmar + `"Para mí"` / `"Para mi hijo(a) menor"` + manejo `23P01`). *(Compuerta: `bUnit` Caso 5 + conflicto `23P01`).*
+- [ ] **Paso 51:** Construir `Paciente/MisCitas.razor(.cs)` (propias y dependientes, cancelar según política, reprogramar con `SlotPicker`).
+- [ ] **Paso 52:** Construir `Paciente/MisDependientes.razor(.cs)` y `Paciente/Perfil.razor(.cs)` (dependientes menores vinculados + `idioma_preferido`).
+- [ ] **Paso 53 — Compuerta Fase 7:** Auditoría de 0 strings quemados en `Public/` y `Paciente/`, tests `bUnit` y responsive 375px / 768px / 1440px en Claro/Oscuro.
+
+### Fase 8 — UI Blazor Interna: Secretaria + Odontólogo Clínico + Pagos BOB (Pasos 54–58)
+- [ ] **Paso 54:** Construir `Secretaria/AgendaConsolidada.razor(.cs)` y `RecepcionCitas.razor(.cs)` (agenda 3 odontólogos con colores `#2563EB`/`#0D9488`/`#EC4899`, confirmar web Caso 7, flujo `State` y reserva presencial/telefónica).
+- [ ] **Paso 55:** Construir `Secretaria/PacientesTutores.razor(.cs)` (alta/edición de adultos, menores y tutores; cero datos clínicos `RN-08`).
+- [ ] **Paso 56:** Construir `Odontologo/MiAgenda.razor(.cs)` y `ExpedienteClinico.razor(.cs)` (`Iniciar Atención`, antecedentes/alergias, consentimientos, línea de tiempo `vw_reporte_09`, bloqueo por URL directa Caso 12).
+- [ ] **Paso 57:** Construir `Odontologo/RegistrarAtencion.razor(.cs)` (evaluación, diagnósticos CIE + pieza FDI validada, plan, procedimientos, evoluciones, próxima cita y cierre `FINALIZADA`, Caso 9).
+- [ ] **Paso 58:** Construir `Secretaria/CobrosPagos.razor(.cs)` y `ComprobanteModal.razor(.cs)` (`SECRETARIA` y `ADMINISTRADOR`: cuentas, descuentos, abonos parciales BOB en 4 métodos Caso 10 y comprobante imprimible `@media print`).
+
+### Fase 9 — UI Blazor: Administración + Dashboard y 10 Reportes `Blazor-ApexCharts` (Pasos 59–61)
+- [ ] **Paso 59:** Construir `Admin/UsuariosRoles`, `ProfesionalesServicios`, `HorariosBloqueos`, `ConfiguracionPortal` y `Auditoria` (sin fuga clínica).
+- [ ] **Paso 60:** Construir `Admin/Dashboard` (KPIs mensuales + gráficas `Blazor-ApexCharts` Claro/Oscuro) y `Admin/Reportes` (Reportes 1–8 y 10 con filtros y CSV; Reporte 9 exclusivamente clínico). *(Compuerta: Caso 13).*
+- [ ] **Paso 61 — Compuerta Feature Freeze MVP:** Verificación de paridad 100 % de claves `.es/.en/.pt.resx`, `dotnet build --configuration Release` sin warnings y `UnitTests + IntegrationTests` 100 % verdes.
+
+### Fase 10 — QA Integral, Playwright E2E, Carga `k6`, Accesibilidad y DevSecOps (Pasos 62–66)
+- [ ] **Paso 62:** Suite **Playwright .NET** del **Flujo Completo de Defensa (Sección 22)** en Chromium real (reserva web → confirmación secretaria → llegada → atención odontólogo `ODONTOLOGO` → pago parcial → cambio de Dr. Oscar Cavero a `ADMINISTRADOR` verificando reportes y rechazo `RN-08`), guardando capturas en `docs/evidencias/e2e/`.
+- [ ] **Paso 63:** Suite **Playwright .NET** de **Responsive móvil (Caso 14, `390×844`)**, cambio de idioma `es → en → pt`, toggle Claro/Oscuro y ataques BOLA/IDOR (Casos 11 y 12).
+- [ ] **Paso 64:** Instalar **`Grafana k6`** en local y ejecutar **exclusivamente contra PostgreSQL 19 local**: `tests/k6/concurrencia_rn15.js` (50 VUs simultáneos sobre mismo slot → 1 éxito y 49 rechazos, Caso 15) y `tests/k6/disponibilidad_y_reportes.js` (p95 < 300 ms, 0 errores `500`).
+- [ ] **Paso 65 — PUNTO DE CONTROL HUMANO:** Auditoría final: `dotnet list package --vulnerable --include-transitive`, **CodeRabbit MCP**, **TestMu AI MCP (`a11y_run_local_scan`)** y cierre de la matriz de los **15 Casos de Prueba Obligatorios** (`docs/evidencias/matriz-15-casos-prueba.md`).
+- [ ] **Paso 66:** Corrección de hallazgos del Paso 65 y regresión total (`UnitTests + IntegrationTests + E2ETests`), etiquetando `v1.0-mvp-local`.
+
+### Fase 11 — Supabase Cloud, DRP, Entregables de Defensa y Fase Bonus (Pasos 67–71)
+- [ ] **Paso 67:** Sincronizar los **hashes Argon2id reales** en **Supabase Cloud (`ClinicaDentalTF`, `sgipcivxnrfdwoontdiy`)** *(esquema `opcion7` y datos semilla base ya desplegados el 18/12/2026)* y validar un ciclo real `pg_dump` local → `pg_restore` limpio (DRP).
+- [ ] **Paso 68:** Re-ejecutar **`supabase_mcp:get_advisors`** (`security` y `performance`) sobre `ClinicaDentalTF` *(ya verificado `security = 0 lints` el 18/12/2026)* + prueba smoke funcional de la app Blazor publicada apuntando al pooler de Supabase (sin correr `k6` en Free Tier).
+- [ ] **Paso 69:** Preparar **Entregables de Sección 18** en `docs/entregables/` (respaldables en **Google Docs/Drive**): MER y arquitectura actualizados, Informe Técnico Final (con wireframes, mockups, capturas reales, Argon2id, patrones y matriz de 15 pruebas), Manual de Usuario por rol y Diapositivas en **Canva MCP**.
+- [ ] **Paso 70:** Sincronización final de Obsidian (`Clinica-Dental`), verificación de apertura/compilación limpia de `ClinicaDental.sln` en **Visual Studio**, `git push` final a `LeonardoShadow/ClinicaDental` y ensayo cronometrado (5–8 min) del Flujo de Defensa.
+- [ ] **Paso 71 — FASE BONUS DESACOPLADA (solo si sobra tiempo antes del 22/12):** Sobre `satelite` sin alterar el núcleo MVP: descarga de **Comprobante de Pago PDF** (`satelite.documentos_pdf` con SHA-256) y/o **Odontograma FDI Interactivo SVG** (`satelite.odontogramas` + `odontograma_piezas`), con regresión 100 % verde.
+
+---
+
+## 4. Comandos de Verificación Continua
+
+```powershell
+dotnet build ClinicaDental.sln --configuration Release
+dotnet list ClinicaDental.sln package --vulnerable --include-transitive
+dotnet test tests/ClinicaDental.UnitTests/ClinicaDental.UnitTests.csproj --verbosity normal
+dotnet test tests/ClinicaDental.IntegrationTests/ClinicaDental.IntegrationTests.csproj --verbosity normal
+dotnet test tests/ClinicaDental.E2ETests/ClinicaDental.E2ETests.csproj --verbosity normal
+k6 run tests/k6/concurrencia_rn15.js
+```
+
+## 5. Criterios de Re-planificación (*Re-plan if*)
+- El repositorio remoto `LeonardoShadow/ClinicaDental` contiene código previo que requiera acordar estrategia de fusión o reemplazo antes del Paso 13.
+- Figma MCP rechaza `create_new_file` por `seat: View` y se debe activar la contingencia Subframe / HTML→PNG (Paso 07).
+- Un paquete NuGet reporta incompatibilidad puntual con `.NET 10.0.402` o CVE sin parche.
+- El calendario real alcanza el 21/12 antes de completar Fase 9 (se prioriza 100 % MVP + 15 casos + Supabase + entregables, posponiendo `k6` externo y Fase Bonus).
