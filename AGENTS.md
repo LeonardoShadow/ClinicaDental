@@ -59,3 +59,6 @@ Este archivo se carga automáticamente en todas las conversaciones dentro de `Cl
 5. **Pruebas y Supabase:**
    - Ejecutar **Grafana k6** (carga/concurrencia) **únicamente contra PostgreSQL 19 local (`clinica_dental`)**, nunca contra el Free Tier de Supabase Cloud.
    - Nunca subir secretos, cadenas de conexión ni credenciales al repositorio Git (usar `dotnet user-secrets` en local).
+6. **Control de Versiones y Rama Principal Protegida (INMUTABLE):**
+   - Está **estrictamente prohibido** hacer commits directos, `git push` (normal o `--force`) o merges automáticos sobre la rama principal (`master`, `main` o `origin/HEAD`).
+   - Antes de cualquier operación Git/GitHub de escritura (`commit`, `push`, `merge`, `rebase`, `gh pr`), se debe leer y cumplir obligatoriamente la skill `.agents/skills/protect-main-branch/SKILL.md`: trabajar siempre en una rama dedicada (`feat/*`, `fix/*`, `docs/*`, `chore/*` o `Antigravity-2.0`), subir solo a esa rama y abrir un **Pull Request** para que el usuario revise y fusione manualmente.
