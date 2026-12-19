@@ -62,3 +62,5 @@ Este archivo se carga automáticamente en todas las conversaciones dentro de `Cl
 6. **Control de Versiones y Rama Principal Protegida (INMUTABLE):**
    - Está **estrictamente prohibido** hacer commits directos, `git push` (normal o `--force`) o merges automáticos sobre la rama principal (`master`, `main` o `origin/HEAD`).
    - Antes de cualquier operación Git/GitHub de escritura (`commit`, `push`, `merge`, `rebase`, `gh pr`), se debe leer y cumplir obligatoriamente la skill `.agents/skills/protect-main-branch/SKILL.md`: trabajar siempre en una rama dedicada (`feat/*`, `fix/*`, `docs/*`, `chore/*` o `Antigravity-2.0`), subir solo a esa rama y abrir un **Pull Request** para que el usuario revise y fusione manualmente.
+7. **Prohibición de Subagentes sin Permiso (INMUTABLE):**
+   - Está **estrictamente prohibido** invocar, definir o lanzar subagentes (`invoke_subagent`, `define_subagent`, `swarm`, `run_workflow`) sin autorización explícita previa del usuario (`.agents/skills/no-unapproved-subagents/SKILL.md`). Si se necesita delegar a un subagente, preguntar primero y esperar confirmación.
