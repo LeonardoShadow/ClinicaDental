@@ -1,0 +1,3 @@
+[*.cs]
+# Permitir convención estándar xUnit Metodo_Escenario_ResultadoEsperado en proyectos de prueba
+dotnet_diagnostic.CA1707.severity = none
