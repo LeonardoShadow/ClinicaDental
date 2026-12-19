@@ -1,4 +1,4 @@
-using ClinicaDental.Components;
+using ClinicaDental.Web.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 

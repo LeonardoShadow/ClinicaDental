@@ -25,6 +25,9 @@ Regresar a [[00 - Inicio - Clinica Dental]].
 - [x] Creación de esta bóveda de conocimiento en Obsidian (`Clinica-Dental`), separada del código (**Opción B**).
 - [x] Definición de **Argon2id** como estándar obligatorio de hashing de contraseñas y análisis/curación de `Guia_Pruebas_Software_y_Seguridad-v2.md` ([[09 - Seguridad Argon2id y DevSecOps]] y [[07 - Pruebas y Verificacion]]).
 - [x] Creación de `AGENTS.md` en `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\Clinica-Dental-App\AGENTS.md` para que todas las futuras conversaciones lean y actualicen esta bóveda automáticamente.
+- [x] **18/12/2026 — Fase 1 (Pasos 06–08):** Documentadas referencias UX (`docs/diseno/referencias-ux.md`), Sitemap por rol y Tokens Claro/Oscuro (`docs/diseno/sitemap-y-tokens.md`) y generados los **7 wireframes de baja fidelidad en español** (`docs/diseno/wireframes/01_*.png` … `07_*.png`) vía contingencia HTML→PNG (Figma `seat: View`, Mobbin MCP requiere plan pago).
+- [x] **18/12/2026 — Fase 1 (Pasos 09–12):** Wireframes y los **8 mockups de alta fidelidad (Modo Claro + Móvil + Modo Oscuro WCAG AA)** + **5 assets visuales Nano Banana** aprobados por el usuario. Fase 1 100 % completada.
+- [x] **18/12/2026 — Fase 2 (Pasos 13–18):** Creada solución `ClinicaDental.sln` con 7 proyectos `.NET 10.0.402` (`Domain`, `Application`, `Infrastructure`, `Web`, `UnitTests`, `IntegrationTests`, `E2ETests`), `Directory.Build.props`, `.editorconfig`, `.gitignore` estricto, paquetes NuGet en banda `10.0.*` con **0 CVEs / 0 Warnings / 0 Errors**, `user-secrets` inicializado y commit en rama dedicada `feat/fase-1-2-diseno-y-scaffolding`. **Siguiente: Fase 3 — Capa `Domain` (Pasos 19–24).**
 
 ## Logros Completados (18/12/2026)
 - [x] Cierre completo de decisiones técnicas vía `/grill-me` y creación de [[10 - Plan Maestro 71 Pasos]] (**12 Fases y 71 Pasos** con compuertas de calidad) y [[02 - Arquitectura Blazor y Decisiones]]:
@@ -39,6 +42,11 @@ Regresar a [[00 - Inicio - Clinica Dental]].
   - Corregido nombre `"clinica_dental "` → `clinica_dental`, verificada idempotencia de `03_datos_semilla_clinica_dental.sql` y aprobada batería de humo (10 vistas, `fn_reporte_10`, `RN-08`, `RN-12`, GiST `23P01`).
 - [x] **Despliegue y verificación completa en Supabase Cloud (`ClinicaDentalTF` — `sgipcivxnrfdwoontdiy`, `us-east-2`):**
   - Aplicado `schema_clinica_dental(opcion7).sql` en 3 migraciones + `03_datos_semilla_clinica_dental.sql`, verificando paridad total con local y `get_advisors(security)` con **0 alertas**.
+- [x] **Skill y regla de protección de rama principal (`protect-main-branch`):**
+  - Creada en el repositorio (`.agents/skills/protect-main-branch/SKILL.md`), de forma global (`~/.gemini/config/skills/protect-main-branch/SKILL.md`) y reforzada en `AGENTS.md`: **prohibido** hacer commits directos, `git push` o merges automáticos a `master`/`main`.
+  - Enviada mediante rama `chore/protect-main-branch` y **Pull Request #1** (`https://github.com/LeonardoShadow/ClinicaDental/pull/1`) para revisión manual.
+- [x] **Skill y regla de prohibición de subagentes sin permiso (`no-unapproved-subagents`):**
+  - Creada en el repositorio (`.agents/skills/no-unapproved-subagents/SKILL.md`), de forma global (`~/.gemini/config/skills/no-unapproved-subagents/SKILL.md`) y reforzada en `AGENTS.md`: **prohibido** invocar subagentes (`invoke_subagent`, `define_subagent`, `swarm`, `run_workflow`) sin autorización explícita del usuario.
 
 ## Próximos Pasos Ordenados
 
