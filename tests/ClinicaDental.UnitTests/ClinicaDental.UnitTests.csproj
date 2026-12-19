@@ -24,6 +24,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\ClinicaDental.Domain\ClinicaDental.Domain.csproj" />
     <ProjectReference Include="..\..\src\ClinicaDental.Application\ClinicaDental.Application.csproj" />
+    <ProjectReference Include="..\..\src\ClinicaDental.Infrastructure\ClinicaDental.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\ClinicaDental.Web\ClinicaDental.Web.csproj" />
   </ItemGroup>
 

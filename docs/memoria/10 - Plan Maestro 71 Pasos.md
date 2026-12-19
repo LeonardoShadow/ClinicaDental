@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 3 completada (24/71 pasos) — Domain puro + 42 tests unitarios verdes
+estado: Fase 4 completada (32/71 pasos) — EF Core + Npgsql + Repositorios + 69 tests verdes (52 Unit + 17 Integration PG19)
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -87,14 +87,14 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 24:** Crear entidades de `clinico` (8 tablas), ReadModels keyless para las 10 vistas y 2 funciones helper (`HorarioDisponibleRow`, `Reporte10OcupacionAgendaRow`) y validador puro `PiezaFdiValidator` (permanentes 11–48 y temporales 51–85) con tests unitarios en `UnitTests`. *(Compuerta: `ClinicaDental.sln` = **0 Warnings, 0 Errors**; `UnitTests` = **42/42 verdes** en rama `feat/fase-3-domain`).*
 
 ### Fase 4 — Capa `Infrastructure`: EF Core + Npgsql (`IDbContextFactory`), Repositorios y Tests de Integración BD (Pasos 25–32)
-- [ ] **Paso 25:** Implementar `AppDbContext` y registro `AddDbContextFactory<AppDbContext>` con `UseNpgsql` + `EnableRetryOnFailure` en `Infrastructure/DependencyInjection.cs`.
-- [ ] **Paso 26:** Escribir configuraciones Fluent API del esquema `seguridad` (`snake_case`, conversiones enum→string, `jsonb` en auditoría). *(Compuerta: lectura de 4 roles, 16 permisos y 8 cuentas).*
-- [ ] **Paso 27:** Escribir configuraciones Fluent API del esquema `operacion` (catálogos, agenda, pacientes, tutores, citas: `IsConcurrencyToken()` en `version_concurrencia`, `HasTrigger`, `ValueGeneratedOnAddOrUpdate` en campos de trigger).
-- [ ] **Paso 28:** Escribir configuraciones Fluent API de finanzas (`cuentas_cobro`, `cuenta_cobro_detalles`, `pagos`) con `HasComputedColumnSql(..., stored: true)` en `total_neto`, `saldo_pendiente` y `subtotal_linea`. *(Compuerta: test transaccional verifica recálculo real por triggers + `ReloadAsync()`).*
-- [ ] **Paso 29:** Escribir configuraciones Fluent API del esquema `clinico` (8 entidades) y las **10 vistas** (`HasNoKey().ToView(...)`).
-- [ ] **Paso 30:** Implementar `PostgresExceptionTranslator` traduciendo `23P01` → `HorarioOcupadoException`, `23514` (`RN-02`..`RN-10`) → `ReglaNegocioException`, `23001` (`RN-12`) → `ReglaNegocioException`, `23505` → conflicto único.
-- [ ] **Paso 31:** Implementar **Patrón Repository + Unit of Work** (`IUnitOfWork`, `ICitaRepository`, `IPacienteRepository`, `IClinicoRepository`, `IPagoRepository`, `ISeguridadRepository`, `IReporteRepository`) vía `IDbContextFactory` + llamadas parametrizadas seguras a `fn_obtener_horarios_disponibles`, `fn_profesional_tiene_acceso` y `fn_reporte_10_ocupacion_agenda`.
-- [ ] **Paso 32:** Ejecutar suite completa de `IntegrationTests` de Infraestructura (triggers, GiST `23P01`, `fn_profesional_tiene_acceso`, `RN-12`, `RN-11`) + revisión **CodeRabbit MCP**. *(Compuerta: 100 % tests verdes).*
+- [x] **Paso 25:** Implementar `AppDbContext` y registro `AddDbContextFactory<AppDbContext>` con `UseNpgsql` + `EnableRetryOnFailure` en `Infrastructure/DependencyInjection.cs` (con `UtcDateTimeOffsetConverter` global para `timestamptz`).
+- [x] **Paso 26:** Escribir configuraciones Fluent API del esquema `seguridad` (`snake_case`, conversiones enum→string, `jsonb` en auditoría). *(Compuerta: lectura verificada de 4 roles, 16 permisos y 8 cuentas en PG19).*
+- [x] **Paso 27:** Escribir configuraciones Fluent API del esquema `operacion` (catálogos, agenda, pacientes, tutores, citas: `IsConcurrencyToken()` en `version_concurrencia`, `HasTrigger`, `HasSentinel(string.Empty)` para códigos generados).
+- [x] **Paso 28:** Escribir configuraciones Fluent API de finanzas (`cuentas_cobro`, `cuenta_cobro_detalles`, `pagos`) con `HasComputedColumnSql(..., stored: true)` en `total_neto`, `saldo_pendiente` y `subtotal_linea`. *(Compuerta: test transaccional en PG19 verificó recálculo real por triggers + `ReloadAsync()`).*
+- [x] **Paso 29:** Escribir configuraciones Fluent API del esquema `clinico` (8 entidades) y las **10 vistas** (`HasNoKey().ToView(...)`) + 2 ReadModels de funciones (`ToView(null)`).
+- [x] **Paso 30:** Implementar `PostgresExceptionTranslator` traduciendo `23P01` → `HorarioOcupadoException`, `23514` (`RN-02`..`RN-14` / transiciones) → `ReglaNegocioException` / `TransicionCitaInvalidaException`, `23001` (`RN-12`) → `ReglaNegocioException`, `23505` → conflicto único y `DbUpdateConcurrencyException` → `ConflictoConcurrenciaException`.
+- [x] **Paso 31:** Implementar **Patrón Repository + Unit of Work** (`IUnitOfWork`, `IUnitOfWorkFactory`, `ICitaRepository`, `IPacienteRepository`, `IClinicoRepository`, `IPagoRepository`, `ISeguridadRepository`, `IReporteRepository`) vía `IDbContextFactory` + llamadas parametrizadas seguras a `fn_obtener_horarios_disponibles`, `fn_profesional_tiene_acceso` y `fn_reporte_10_ocupacion_agenda`.
+- [x] **Paso 32:** Ejecutar suite completa de `IntegrationTests` de Infraestructura contra PostgreSQL 19 local (`triggers`, GiST `23P01`, `fn_profesional_tiene_acceso`, `RN-08`, `RN-10`, `RN-11`, `RN-12`, `RN-13`, 10 vistas + Reporte 10) + verificación NuGet `0 CVEs`. *(Compuerta: **52/52 UnitTests + 17/17 IntegrationTests verdes**, `0 Warnings / 0 Errors` en Release; CodeRabbit MCP autenticado para PR en `feat/fase-4-infrastructure`).*
 
 ### Fase 5 — Núcleo Transversal: `Argon2id`, Auth Cookie SSR, Rol Activo (`RN-08`), Auditoría (`RN-13`), i18n y Design System (Pasos 33–40)
 - [ ] **Paso 33:** Implementar `IPasswordHashingService` / `Argon2idPasswordHasher` (`Isopoh.Cryptography.Argon2`: `Argon2id`, `m=65536` KiB, `t=3`, `p=1`, salt 16 B, hash 32 B, formato PHC, verificación en tiempo constante y `NeedsRehash`). *(Compuerta: unit tests hash/verify/rehash).*
