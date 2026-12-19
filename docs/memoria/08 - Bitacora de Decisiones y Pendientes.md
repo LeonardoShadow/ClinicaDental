@@ -27,7 +27,8 @@ Regresar a [[00 - Inicio - Clinica Dental]].
 - [x] Creación de `AGENTS.md` en `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\Clinica-Dental-App\AGENTS.md` para que todas las futuras conversaciones lean y actualicen esta bóveda automáticamente.
 - [x] **18/12/2026 — Fase 1 (Pasos 06–08):** Documentadas referencias UX (`docs/diseno/referencias-ux.md`), Sitemap por rol y Tokens Claro/Oscuro (`docs/diseno/sitemap-y-tokens.md`) y generados los **7 wireframes de baja fidelidad en español** (`docs/diseno/wireframes/01_*.png` … `07_*.png`) vía contingencia HTML→PNG (Figma `seat: View`, Mobbin MCP requiere plan pago).
 - [x] **18/12/2026 — Fase 1 (Pasos 09–12):** Wireframes y los **8 mockups de alta fidelidad (Modo Claro + Móvil + Modo Oscuro WCAG AA)** + **5 assets visuales Nano Banana** aprobados por el usuario. Fase 1 100 % completada.
-- [x] **18/12/2026 — Fase 2 (Pasos 13–18):** Creada solución `ClinicaDental.sln` con 7 proyectos `.NET 10.0.402` (`Domain`, `Application`, `Infrastructure`, `Web`, `UnitTests`, `IntegrationTests`, `E2ETests`), `Directory.Build.props`, `.editorconfig`, `.gitignore` estricto, paquetes NuGet en banda `10.0.*` con **0 CVEs / 0 Warnings / 0 Errors**, `user-secrets` inicializado y commit en rama dedicada `feat/fase-1-2-diseno-y-scaffolding`. **Siguiente: Fase 3 — Capa `Domain` (Pasos 19–24).**
+- [x] **18/12/2026 — Fase 2 (Pasos 13–18):** Creada solución `ClinicaDental.sln` con 7 proyectos `.NET 10.0.402` (`Domain`, `Application`, `Infrastructure`, `Web`, `UnitTests`, `IntegrationTests`, `E2ETests`), `Directory.Build.props`, `.editorconfig`, `.gitignore` estricto, paquetes NuGet en banda `10.0.*` con **0 CVEs / 0 Warnings / 0 Errors**, `user-secrets` inicializado y commit en rama dedicada `feat/fase-1-2-diseno-y-scaffolding`.
+- [x] **18/12/2026 — Fase 3 (Pasos 19–24):** Implementada capa `ClinicaDental.Domain` pura en rama `feat/fase-3-domain`: 15 enums tipados + `DomainEnumExtensions`, 7 excepciones semánticas + `OperationResult`, 32 entidades (`seguridad`, `operacion`, `clinico`), 12 ReadModels keyless (10 vistas + 2 funciones helper) y `PiezaFdiValidator` (52 piezas FDI). Compilación completa de `ClinicaDental.sln` con **0 Warnings / 0 Errors** y **42/42** pruebas unitarias verdes en `ClinicaDental.UnitTests`. **Siguiente: Fase 4 — Capa `Infrastructure` (Pasos 25–32).**
 
 ## Logros Completados (18/12/2026)
 - [x] Cierre completo de decisiones técnicas vía `/grill-me` y creación de [[10 - Plan Maestro 71 Pasos]] (**12 Fases y 71 Pasos** con compuertas de calidad) y [[02 - Arquitectura Blazor y Decisiones]]:
@@ -47,6 +48,8 @@ Regresar a [[00 - Inicio - Clinica Dental]].
   - Enviada mediante rama `chore/protect-main-branch` y **Pull Request #1** (`https://github.com/LeonardoShadow/ClinicaDental/pull/1`) para revisión manual.
 - [x] **Skill y regla de prohibición de subagentes sin permiso (`no-unapproved-subagents`):**
   - Creada en el repositorio (`.agents/skills/no-unapproved-subagents/SKILL.md`), de forma global (`~/.gemini/config/skills/no-unapproved-subagents/SKILL.md`) y reforzada en `AGENTS.md`: **prohibido** invocar subagentes (`invoke_subagent`, `define_subagent`, `swarm`, `run_workflow`) sin autorización explícita del usuario.
+- [x] **Diccionario completo de BD (`11 - Diccionario de Datos BD (opcion7).md`) + copia SQL en repo (`docs/sql/`):**
+  - Generado directamente desde el catálogo real de PostgreSQL 19 (`39` tablas, columnas, tipos, defaults, generadas, `PK`/`FK`/`CHECK`/`EXCLUDE`, índices, triggers, `10` vistas y `16` funciones) y sincronizado en `docs/memoria/` + `docs/sql/` para chats nuevos y Cloud Remote Agents.
 
 ## Próximos Pasos Ordenados
 

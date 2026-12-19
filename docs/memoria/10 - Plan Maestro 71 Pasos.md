@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 0 completada + Supabase Cloud inicial desplegado
+estado: Fase 3 completada (24/71 pasos) — Domain puro + 42 tests unitarios verdes
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -79,12 +79,12 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 18:** Actualizar `README.md` técnico inicial en `Clinica-Dental-App` y realizar commit + push limpio de la base de solución al repositorio GitHub. *(Subido en rama dedicada `feat/fase-1-2-diseno-y-scaffolding`).*
 
 ### Fase 3 — Capa `Domain` Pura (Pasos 19–24)
-- [ ] **Paso 19:** Definir enums tipados 1:1 con los `CHECK` de `opcion7`: `RolCodigo`, `ModuloPermiso`, `AccionAuditoria`, `AreaAtencion`, `TipoBloqueo`, `SexoPaciente`, `ParentescoTutor`, `CanalReserva`, `EstadoCita`, `TipoDiagnostico`, `SeveridadDiagnostico`, `EstadoPlanTratamiento`, `EstadoProcedimiento`, `EstadoCuentaCobro`, `MetodoPago`.
-- [ ] **Paso 20:** Definir excepciones semánticas de dominio (`DomainException`, `HorarioOcupadoException`, `ReglaNegocioException`, `TransicionCitaInvalidaException`, `AccesoClinicoDenegadoException`, `RecursoNoEncontradoException`, `ConflictoConcurrenciaException`) y `OperationResult<T>`.
-- [ ] **Paso 21:** Crear entidades de `seguridad`: `Rol`, `Permiso`, `RolPermiso`, `CuentaUsuario`, `UsuarioRol`, `BitacoraAuditoria`.
-- [ ] **Paso 22:** Crear entidades de `operacion` (Portal, Personal, Catálogos y Agenda): `ConfiguracionClinica`, `ContenidoPortal`, `Especialidad`, `Empleado`, `Profesional`, `ProfesionalEspecialidad`, `ServicioOdontologico`, `ProfesionalServicio`, `HorarioLaboral`, `BloqueoAgenda`.
-- [ ] **Paso 23:** Crear entidades de `operacion` (Pacientes, Tutores, Citas y Finanzas): `Paciente`, `Tutor`, `PacienteTutor`, `Cita`, `CitaEstadoHistorial`, `CuentaCobro`, `CuentaCobroDetalle`, `Pago`.
-- [ ] **Paso 24:** Crear entidades de `clinico` (8 tablas), ReadModels keyless para las 10 vistas/helpers y validador puro `PiezaFdiValidator` (permanentes 11–48 y temporales 51–85) con tests unitarios en `UnitTests`. *(Compuerta: `dotnet test UnitTests` verde).*
+- [x] **Paso 19:** Definir enums tipados 1:1 con los `CHECK` de `opcion7`: `RolCodigo`, `ModuloPermiso`, `AccionAuditoria`, `AreaAtencion`, `TipoBloqueo`, `SexoPaciente`, `ParentescoTutor`, `CanalReserva`, `EstadoCita`, `TipoDiagnostico`, `SeveridadDiagnostico`, `EstadoPlanTratamiento`, `EstadoProcedimiento`, `EstadoCuentaCobro`, `MetodoPago` + `DomainEnumExtensions` (conversión exacta `UPPER_SNAKE_CASE`).
+- [x] **Paso 20:** Definir excepciones semánticas de dominio (`DomainException`, `HorarioOcupadoException`, `ReglaNegocioException`, `TransicionCitaInvalidaException`, `AccesoClinicoDenegadoException`, `RecursoNoEncontradoException`, `ConflictoConcurrenciaException`) y `OperationResult` / `OperationResult<T>`.
+- [x] **Paso 21:** Crear entidades de `seguridad`: `Rol`, `Permiso`, `RolPermiso`, `CuentaUsuario`, `UsuarioRol`, `BitacoraAuditoria`.
+- [x] **Paso 22:** Crear entidades de `operacion` (Portal, Personal, Catálogos y Agenda): `ConfiguracionClinica`, `ContenidoPortal`, `Especialidad`, `Empleado`, `Profesional`, `ProfesionalEspecialidad`, `ServicioOdontologico`, `ProfesionalServicio`, `HorarioLaboral`, `BloqueoAgenda`.
+- [x] **Paso 23:** Crear entidades de `operacion` (Pacientes, Tutores, Citas y Finanzas): `Paciente`, `Tutor`, `PacienteTutor`, `Cita`, `CitaEstadoHistorial`, `CuentaCobro`, `CuentaCobroDetalle`, `Pago`.
+- [x] **Paso 24:** Crear entidades de `clinico` (8 tablas), ReadModels keyless para las 10 vistas y 2 funciones helper (`HorarioDisponibleRow`, `Reporte10OcupacionAgendaRow`) y validador puro `PiezaFdiValidator` (permanentes 11–48 y temporales 51–85) con tests unitarios en `UnitTests`. *(Compuerta: `ClinicaDental.sln` = **0 Warnings, 0 Errors**; `UnitTests` = **42/42 verdes** en rama `feat/fase-3-domain`).*
 
 ### Fase 4 — Capa `Infrastructure`: EF Core + Npgsql (`IDbContextFactory`), Repositorios y Tests de Integración BD (Pasos 25–32)
 - [ ] **Paso 25:** Implementar `AppDbContext` y registro `AddDbContextFactory<AppDbContext>` con `UseNpgsql` + `EnableRetryOnFailure` en `Infrastructure/DependencyInjection.cs`.
