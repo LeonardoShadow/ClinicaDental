@@ -1,4 +1,5 @@
 using ClinicaDental.Application.Abstractions.Persistence;
+using ClinicaDental.Application.Abstractions.Security;
 using ClinicaDental.Infrastructure;
 using ClinicaDental.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -35,6 +36,14 @@ public sealed class PostgresTestFixture : IAsyncLifetime
     public IReporteRepository Reportes =>
         ServiceProvider.GetRequiredService<IReporteRepository>();
 
+    public IPasswordHashingService PasswordHasher =>
+        ServiceProvider.GetRequiredService<IPasswordHashingService>();
+
+    public IDevSeedPasswordUpdater SeedPasswordUpdater =>
+        ServiceProvider.GetRequiredService<IDevSeedPasswordUpdater>();
+
+    public string DevSeedPassword { get; private set; } = "Clinica2026!";
+
     private ServiceProvider ServiceProvider =>
         _serviceProvider ?? throw new InvalidOperationException("PostgresTestFixture no inicializado.");
 
@@ -54,6 +63,12 @@ public sealed class PostgresTestFixture : IAsyncLifetime
             throw new InvalidOperationException(
                 "Configure 'ConnectionStrings:DefaultConnection' con dotnet user-secrets en ClinicaDental.IntegrationTests " +
                 "(o variable de entorno CLINICA_DENTAL_CONNECTION_STRING) apuntando a PostgreSQL 19 local (clinica_dental).");
+        }
+
+        string? configuredSeedPwd = configuration["Security:DevSeedPassword"];
+        if (!string.IsNullOrWhiteSpace(configuredSeedPwd))
+        {
+            DevSeedPassword = configuredSeedPwd;
         }
 
         var services = new ServiceCollection();

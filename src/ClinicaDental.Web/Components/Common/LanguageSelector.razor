@@ -1,0 +1,14 @@
+<form method="post" action="/culture/set" class="d-inline-flex align-items-center gap-1" data-testid="language-selector-form">
+    <AntiforgeryToken />
+    <input type="hidden" name="returnUrl" value="@CurrentReturnUrl" />
+    <label for="@SelectId" class="visually-hidden">@Localizer["Language_Label"]</label>
+    <select id="@SelectId"
+            name="culture"
+            class="form-select form-select-sm cd-control-select"
+            aria-label="@Localizer["Language_Label"]"
+            onchange="this.form.submit()">
+        <option value="es" selected="@(CurrentCulture == "es")">ES</option>
+        <option value="en" selected="@(CurrentCulture == "en")">EN</option>
+        <option value="pt" selected="@(CurrentCulture == "pt")">PT</option>
+    </select>
+</form>

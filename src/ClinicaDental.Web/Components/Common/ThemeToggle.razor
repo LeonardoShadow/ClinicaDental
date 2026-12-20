@@ -1,0 +1,9 @@
+<button type="button"
+        class="cd-icon-btn"
+        aria-label="@Localizer["Theme_ToggleLabel"]"
+        aria-pressed="@IsDark.ToString().ToLowerInvariant()"
+        data-testid="theme-toggle-btn"
+        @onclick="ToggleThemeAsync">
+    <span aria-hidden="true">@(IsDark ? "☀" : "☾")</span>
+    <span>@(IsDark ? Localizer["Theme_Light"] : Localizer["Theme_Dark"])</span>
+</button>

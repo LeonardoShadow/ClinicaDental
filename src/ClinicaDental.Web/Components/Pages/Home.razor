@@ -1,7 +1,24 @@
 ﻿@page "/"
+@layout PublicLayout
 
-<PageTitle>Home</PageTitle>
+<PageTitle>@Localizer["Brand_Name"] · @Localizer["Brand_Tagline"]</PageTitle>
 
-<h1>Hello, world!</h1>
-
-Welcome to your new app.
+<section class="cd-surface p-4 p-lg-5 mb-4">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <span class="cd-badge cd-badge-info mb-3">@Localizer["Brand_Tagline"]</span>
+            <h1 class="display-6 fw-bold mb-3">@Localizer["Home_HeroTitle"]</h1>
+            <p class="lead cd-text-secondary mb-4">@Localizer["Home_HeroSubtitle"]</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/reservar" class="btn-cd-primary">@Localizer["Home_HeroPrimaryCta"]</a>
+                <a href="/servicios" class="btn-cd-outline">@Localizer["Home_HeroSecondaryCta"]</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="images/hero_clinica.jpg"
+                 alt="@Localizer["Brand_Name"]"
+                 class="img-fluid rounded-4 shadow-sm w-100"
+                 style="max-height: 360px; object-fit: cover;" />
+        </div>
+    </div>
+</section>

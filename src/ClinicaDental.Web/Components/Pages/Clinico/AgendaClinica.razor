@@ -1,0 +1,11 @@
+@page "/clinico/agenda"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
+
+<PageTitle>@Localizer["Nav_MyClinicalSchedule"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-surface p-4" data-testid="clinical-agenda-page">
+    <span class="cd-badge cd-badge-info mb-2">RN-08 · ODONTOLOGO</span>
+    <h1 class="h4 fw-bold mb-2">@Localizer["Nav_MyClinicalSchedule"]</h1>
+    <p class="cd-text-secondary mb-0">@Localizer["Nav_Section_Clinical"]</p>
+</div>

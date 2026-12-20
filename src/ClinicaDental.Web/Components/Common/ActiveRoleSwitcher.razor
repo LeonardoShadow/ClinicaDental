@@ -1,0 +1,26 @@
+@if (AssignedRoles.Count > 1)
+{
+    <form method="post" action="/auth/switch-role" class="d-inline-flex align-items-center gap-2" data-testid="active-role-switcher">
+        <AntiforgeryToken />
+        <label for="@SelectId" class="small cd-text-secondary mb-0 d-none d-md-inline">@Localizer["RoleSwitcher_Label"]:</label>
+        <select id="@SelectId"
+                name="targetRole"
+                class="form-select form-select-sm cd-control-select"
+                aria-label="@Localizer["RoleSwitcher_SwitchTo"]"
+                onchange="this.form.submit()">
+            @foreach (RolCodigo role in AssignedRoles)
+            {
+                string dbCode = role.ToDbValue();
+                <option value="@dbCode" selected="@(ActiveRole == role)">
+                    @Localizer[$"Role_{dbCode}"]
+                </option>
+            }
+        </select>
+    </form>
+}
+else if (ActiveRole.HasValue)
+{
+    <span class="cd-badge cd-badge-info" data-testid="active-role-badge">
+        @Localizer[$"Role_{ActiveRole.Value.ToDbValue()}"]
+    </span>
+}

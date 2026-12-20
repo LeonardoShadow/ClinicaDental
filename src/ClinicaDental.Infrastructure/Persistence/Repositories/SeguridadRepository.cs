@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using ClinicaDental.Application.Abstractions.Persistence;
 using ClinicaDental.Domain.Entities.Seguridad;
+using ClinicaDental.Domain.Exceptions;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicaDental.Infrastructure.Persistence.Repositories;
@@ -101,9 +102,31 @@ internal sealed class SeguridadRepository : RepositoryBase, ISeguridadRepository
 
         return ExecuteAsync(async context =>
         {
-            context.CuentasUsuario.Update(cuenta);
+            CuentaUsuario? tracked = await context.CuentasUsuario
+                .FirstOrDefaultAsync(u => u.Id == cuenta.Id && u.DeletedAt == null, cancellationToken);
+
+            if (tracked is null)
+            {
+                throw new RecursoNoEncontradoException($"No se encontró la cuenta de usuario '{cuenta.Id}'.");
+            }
+
+            tracked.Email = cuenta.Email;
+            tracked.PasswordHash = cuenta.PasswordHash;
+            tracked.NombreMostrar = cuenta.NombreMostrar;
+            tracked.Telefono = cuenta.Telefono;
+            tracked.IdiomaPreferido = cuenta.IdiomaPreferido;
+            tracked.EmailVerificado = cuenta.EmailVerificado;
+            tracked.DebeCambiarPassword = cuenta.DebeCambiarPassword;
+            tracked.Activo = cuenta.Activo;
+            tracked.IntentosFallidos = cuenta.IntentosFallidos;
+            tracked.BloqueadoHasta = cuenta.BloqueadoHasta;
+            tracked.UltimoAccesoEn = cuenta.UltimoAccesoEn;
+            tracked.UpdatedBy = cuenta.UpdatedBy;
+            tracked.DeletedAt = cuenta.DeletedAt;
+
             await context.SaveChangesAsync(cancellationToken);
-            await context.Entry(cuenta).ReloadAsync(cancellationToken);
+            await context.Entry(tracked).ReloadAsync(cancellationToken);
+            cuenta.UpdatedAt = tracked.UpdatedAt;
         }, cancellationToken);
     }
 

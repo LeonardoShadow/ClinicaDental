@@ -1,6 +1,8 @@
 using ClinicaDental.Application.Abstractions.Persistence;
+using ClinicaDental.Application.Abstractions.Security;
 using ClinicaDental.Infrastructure.Persistence;
 using ClinicaDental.Infrastructure.Persistence.Repositories;
+using ClinicaDental.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,6 +55,8 @@ public static class DependencyInjection
             });
         });
 
+        services.AddSingleton<IPasswordHashingService>(_ => new Argon2idPasswordHasher());
+        services.AddScoped<IDevSeedPasswordUpdater, DevSeedPasswordUpdater>();
         services.AddScoped<IUnitOfWorkFactory, EfUnitOfWorkFactory>();
         services.AddScoped<ISeguridadRepository, SeguridadRepository>();
         services.AddScoped<IPacienteRepository, PacienteRepository>();

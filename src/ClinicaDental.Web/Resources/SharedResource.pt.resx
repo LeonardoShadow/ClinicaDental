@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Brand_Name" xml:space="preserve"><value>Clínica Odontológica Cavero</value></data>
+  <data name="Brand_Tagline" xml:space="preserve"><value>Odontologia Geral e Infantil</value></data>
+  <data name="Nav_Home" xml:space="preserve"><value>Início</value></data>
+  <data name="Nav_Services" xml:space="preserve"><value>Serviços</value></data>
+  <data name="Nav_Professionals" xml:space="preserve"><value>Profissionais</value></data>
+  <data name="Nav_Pediatric" xml:space="preserve"><value>Odontopediatria</value></data>
+  <data name="Nav_BookAppointment" xml:space="preserve"><value>Agendar consulta</value></data>
+  <data name="Nav_MyAppointments" xml:space="preserve"><value>Minhas consultas</value></data>
+  <data name="Nav_MyDependents" xml:space="preserve"><value>Meus dependentes</value></data>
+  <data name="Nav_MyProfile" xml:space="preserve"><value>Meu perfil</value></data>
+  <data name="Nav_ConsolidatedSchedule" xml:space="preserve"><value>Agenda consolidada</value></data>
+  <data name="Nav_PatientsAndTutors" xml:space="preserve"><value>Pacientes e responsáveis</value></data>
+  <data name="Nav_BillingAndPayments" xml:space="preserve"><value>Cobranças e pagamentos (BOB)</value></data>
+  <data name="Nav_MyClinicalSchedule" xml:space="preserve"><value>Minha agenda clínica</value></data>
+  <data name="Nav_ClinicalPatients" xml:space="preserve"><value>Prontuários clínicos</value></data>
+  <data name="Nav_ClinicalHistoryReport" xml:space="preserve"><value>Histórico clínico (Rel. 9)</value></data>
+  <data name="Nav_AdminDashboard" xml:space="preserve"><value>Painel de controle</value></data>
+  <data name="Nav_Reports" xml:space="preserve"><value>Relatórios administrativos</value></data>
+  <data name="Nav_UsersAndRoles" xml:space="preserve"><value>Usuários e funções</value></data>
+  <data name="Nav_ManageProfessionals" xml:space="preserve"><value>Profissionais e serviços</value></data>
+  <data name="Nav_SchedulesAndBlocks" xml:space="preserve"><value>Horários e bloqueios</value></data>
+  <data name="Nav_PortalConfig" xml:space="preserve"><value>Configuração do portal</value></data>
+  <data name="Nav_AuditLog" xml:space="preserve"><value>Auditoria do sistema</value></data>
+  <data name="Nav_Section_Patient" xml:space="preserve"><value>Portal do paciente</value></data>
+  <data name="Nav_Section_Reception" xml:space="preserve"><value>Recepção e caixa</value></data>
+  <data name="Nav_Section_Clinical" xml:space="preserve"><value>Área clínica (RN-08)</value></data>
+  <data name="Nav_Section_Admin" xml:space="preserve"><value>Administração</value></data>
+  <data name="Role_PACIENTE" xml:space="preserve"><value>Paciente</value></data>
+  <data name="Role_SECRETARIA" xml:space="preserve"><value>Secretária</value></data>
+  <data name="Role_ODONTOLOGO" xml:space="preserve"><value>Dentista</value></data>
+  <data name="Role_ADMINISTRADOR" xml:space="preserve"><value>Administrador</value></data>
+  <data name="RoleSwitcher_Label" xml:space="preserve"><value>Função ativa</value></data>
+  <data name="RoleSwitcher_SwitchTo" xml:space="preserve"><value>Alternar função ativa</value></data>
+  <data name="Theme_ToggleLabel" xml:space="preserve"><value>Alternar tema claro ou escuro</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Claro</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Escuro</value></data>
+  <data name="Language_Label" xml:space="preserve"><value>Idioma</value></data>
+  <data name="Auth_Login" xml:space="preserve"><value>Entrar</value></data>
+  <data name="Auth_Logout" xml:space="preserve"><value>Sair</value></data>
+  <data name="Auth_Register" xml:space="preserve"><value>Criar conta</value></data>
+  <data name="Auth_GoToPanel" xml:space="preserve"><value>Ir para meu painel</value></data>
+  <data name="Auth_LoginTitle" xml:space="preserve"><value>Acesso ao sistema</value></data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve"><value>Informe seu e-mail e senha para gerenciar suas consultas ou acessar o painel interno.</value></data>
+  <data name="Auth_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Auth_Password" xml:space="preserve"><value>Senha</value></data>
+  <data name="Auth_ConfirmPassword" xml:space="preserve"><value>Confirmar senha</value></data>
+  <data name="Auth_RememberMe" xml:space="preserve"><value>Manter sessão conectada</value></data>
+  <data name="Auth_NoAccountPrompt" xml:space="preserve"><value>Ainda não tem conta de paciente?</value></data>
+  <data name="Auth_HaveAccountPrompt" xml:space="preserve"><value>Já possui uma conta?</value></data>
+  <data name="Auth_RegisterTitle" xml:space="preserve"><value>Cadastro de paciente</value></data>
+  <data name="Auth_RegisterSubtitle" xml:space="preserve"><value>Crie sua conta para agendar consultas online e gerenciar seus filhos menores como dependentes.</value></data>
+  <data name="Auth_FirstName" xml:space="preserve"><value>Nome</value></data>
+  <data name="Auth_LastName" xml:space="preserve"><value>Sobrenome</value></data>
+  <data name="Auth_BirthDate" xml:space="preserve"><value>Data de nascimento</value></data>
+  <data name="Auth_Phone" xml:space="preserve"><value>Telefone</value></data>
+  <data name="Auth_DocumentId" xml:space="preserve"><value>Documento de identidade</value></data>
+  <data name="Auth_MinorNotice" xml:space="preserve"><value>Menores de 18 anos devem ser cadastrados como dependentes na conta do pai ou responsável (RN-06).</value></data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve"><value>Acesso negado (403)</value></data>
+  <data name="Auth_AccessDeniedMessage" xml:space="preserve"><value>Sua função ativa atual não tem autorização para acessar este recurso.</value></data>
+  <data name="Auth_AccessDeniedRn08Hint" xml:space="preserve"><value>Por privacidade clínica (RN-08), a função Administrador não tem acesso a prontuários clínicos. Se você possui a função Dentista, alterne sua função ativa na barra superior.</value></data>
+  <data name="Auth_Error_AUTH_INVALID_CREDENTIALS" xml:space="preserve"><value>E-mail ou senha inválidos.</value></data>
+  <data name="Auth_Error_AUTH_LOCKED" xml:space="preserve"><value>Conta bloqueada temporariamente após 5 tentativas inválidas. Tente novamente em 15 minutos.</value></data>
+  <data name="Auth_Error_AUTH_NO_ROLES" xml:space="preserve"><value>Sua conta não possui funções ativas atribuídas. Entre em contato com a clínica.</value></data>
+  <data name="Auth_Error_AUTH_EMAIL_EXISTS" xml:space="preserve"><value>Já existe uma conta cadastrada com esse e-mail.</value></data>
+  <data name="Auth_Error_AUTH_MINOR_REQUIRES_TUTOR" xml:space="preserve"><value>Menores de 18 anos devem ser cadastrados como dependentes pelo pai ou responsável (RN-06).</value></data>
+  <data name="Auth_Error_VALIDATION_EMAIL" xml:space="preserve"><value>Informe um endereço de e-mail válido.</value></data>
+  <data name="Auth_Error_VALIDATION_PASSWORD" xml:space="preserve"><value>A senha deve ter pelo menos 8 caracteres.</value></data>
+  <data name="Auth_Error_VALIDATION_PASSWORD_MISMATCH" xml:space="preserve"><value>As senhas não coincidem.</value></data>
+  <data name="Auth_Error_VALIDATION_NAME" xml:space="preserve"><value>Informe nome e sobrenome válidos.</value></data>
+  <data name="Auth_Error_VALIDATION_BIRTHDATE" xml:space="preserve"><value>A data de nascimento informada não é válida.</value></data>
+  <data name="Auth_Error_Generic" xml:space="preserve"><value>Não foi possível concluir a operação. Verifique os dados e tente novamente.</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Common_Confirm" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Fechar</value></data>
+  <data name="Common_BackHome" xml:space="preserve"><value>Voltar ao início</value></data>
+  <data name="Common_NotFoundTitle" xml:space="preserve"><value>Página não encontrada (404)</value></data>
+  <data name="Common_NotFoundMessage" xml:space="preserve"><value>O recurso procurado não existe ou foi movido.</value></data>
+  <data name="Status_Cita_PENDIENTE" xml:space="preserve"><value>Pendente</value></data>
+  <data name="Status_Cita_CONFIRMADA" xml:space="preserve"><value>Confirmada</value></data>
+  <data name="Status_Cita_EN_ESPERA" xml:space="preserve"><value>Em espera</value></data>
+  <data name="Status_Cita_EN_ATENCION" xml:space="preserve"><value>Em atendimento</value></data>
+  <data name="Status_Cita_FINALIZADA" xml:space="preserve"><value>Finalizada</value></data>
+  <data name="Status_Cita_CANCELADA" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="Status_Cita_NO_ASISTIO" xml:space="preserve"><value>Não compareceu</value></data>
+  <data name="Status_Cuenta_PENDIENTE" xml:space="preserve"><value>Pendente</value></data>
+  <data name="Status_Cuenta_PARCIAL" xml:space="preserve"><value>Pagamento parcial</value></data>
+  <data name="Status_Cuenta_PAGADA" xml:space="preserve"><value>Paga</value></data>
+  <data name="Status_Cuenta_ANULADA" xml:space="preserve"><value>Anulada</value></data>
+  <data name="Area_GENERAL" xml:space="preserve"><value>Odontologia Geral</value></data>
+  <data name="Area_INFANTIL" xml:space="preserve"><value>Odontopediatria</value></data>
+  <data name="Home_HeroTitle" xml:space="preserve"><value>Seu sorriso em mãos especialistas</value></data>
+  <data name="Home_HeroSubtitle" xml:space="preserve"><value>Odontologia geral e infantil com agendamento online, acompanhamento clínico seguro e atendimento acolhedor para toda a família.</value></data>
+  <data name="Home_HeroPrimaryCta" xml:space="preserve"><value>Agendar consulta agora</value></data>
+  <data name="Home_HeroSecondaryCta" xml:space="preserve"><value>Ver serviços</value></data>
+  <data name="Footer_Rights" xml:space="preserve"><value>Clínica Odontológica Cavero · Atendimento Odontológico Geral e Infantil</value></data>
+</root>

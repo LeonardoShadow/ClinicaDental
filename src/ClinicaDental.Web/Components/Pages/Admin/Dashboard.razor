@@ -1,0 +1,11 @@
+@page "/admin/dashboard"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
+
+<PageTitle>@Localizer["Nav_AdminDashboard"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-surface p-4" data-testid="admin-dashboard-page">
+    <span class="cd-badge cd-badge-success mb-2">ADMINISTRADOR</span>
+    <h1 class="h4 fw-bold mb-2">@Localizer["Nav_AdminDashboard"]</h1>
+    <p class="cd-text-secondary mb-0">@Localizer["Nav_Section_Admin"]</p>
+</div>
