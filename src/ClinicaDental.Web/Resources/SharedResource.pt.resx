@@ -1266,4 +1266,562 @@
   <data name="Channel_SEGUIMIENTO" xml:space="preserve">
     <value>Acompanhamento</value>
   </data>
+  <data name="Admin_Audit_AllSchemas" xml:space="preserve">
+    <value>Todos os esquemas</value>
+  </data>
+  <data name="Admin_Audit_ClinicalMetadataOnly" xml:space="preserve">
+    <value>Apenas metadados (RN-13)</value>
+  </data>
+  <data name="Admin_Audit_ColAction" xml:space="preserve">
+    <value>Ação</value>
+  </data>
+  <data name="Admin_Audit_ColActor" xml:space="preserve">
+    <value>Ator / Perfil ativo</value>
+  </data>
+  <data name="Admin_Audit_ColPrivacy" xml:space="preserve">
+    <value>Privacidade / IP</value>
+  </data>
+  <data name="Admin_Audit_ColTarget" xml:space="preserve">
+    <value>Esquema / Entidade</value>
+  </data>
+  <data name="Admin_Audit_Empty" xml:space="preserve">
+    <value>Nenhum evento de auditoria corresponde ao filtro selecionado.</value>
+  </data>
+  <data name="Admin_Audit_EventsTitle" xml:space="preserve">
+    <value>Eventos registrados</value>
+  </data>
+  <data name="Admin_Audit_FilterSchema" xml:space="preserve">
+    <value>Esquema de origem</value>
+  </data>
+  <data name="Admin_Audit_Limit" xml:space="preserve">
+    <value>Limite</value>
+  </data>
+  <data name="Admin_Audit_Rn13Notice" xml:space="preserve">
+    <value>O registro de auditoria é imutável e nunca armazena diagnósticos, notas clínicas ou valores do esquema clínico (zero vazamento clínico).</value>
+  </data>
+  <data name="Admin_Audit_SearchPlaceholder" xml:space="preserve">
+    <value>Buscar por entidade, ação, usuário ou descrição...</value>
+  </data>
+  <data name="Admin_Audit_Subtitle" xml:space="preserve">
+    <value>Consulte a rastreabilidade completa das ações de segurança, operação e acessos clínicos autorizados.</value>
+  </data>
+  <data name="Admin_Audit_SystemActor" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="Admin_Audit_Title" xml:space="preserve">
+    <value>Registro de Auditoria</value>
+  </data>
+  <data name="Admin_Common_Active" xml:space="preserve">
+    <value>Ativo</value>
+  </data>
+  <data name="Admin_Common_Inactive" xml:space="preserve">
+    <value>Inativo</value>
+  </data>
+  <data name="Admin_Dash_AllMonths" xml:space="preserve">
+    <value>Todos os meses</value>
+  </data>
+  <data name="Admin_Dash_ChartByChannel" xml:space="preserve">
+    <value>Consultas por canal de reserva</value>
+  </data>
+  <data name="Admin_Dash_ChartIncomeByMethod" xml:space="preserve">
+    <value>Receitas por método de pagamento (BOB)</value>
+  </data>
+  <data name="Admin_Dash_ChartOccupancy" xml:space="preserve">
+    <value>Ocupação da agenda por dentista (%)</value>
+  </data>
+  <data name="Admin_Dash_ChartTopServices" xml:space="preserve">
+    <value>Serviços mais solicitados</value>
+  </data>
+  <data name="Admin_Dash_FilterMonth" xml:space="preserve">
+    <value>Período mensal</value>
+  </data>
+  <data name="Admin_Dash_KpiActivePatients" xml:space="preserve">
+    <value>Pacientes ativos</value>
+  </data>
+  <data name="Admin_Dash_KpiCompleted" xml:space="preserve">
+    <value>Atendimentos realizados</value>
+  </data>
+  <data name="Admin_Dash_KpiIncomeBob" xml:space="preserve">
+    <value>Receitas (BOB)</value>
+  </data>
+  <data name="Admin_Dash_KpiPendingBob" xml:space="preserve">
+    <value>Saldo pendente (BOB)</value>
+  </data>
+  <data name="Admin_Dash_KpiScheduled" xml:space="preserve">
+    <value>Consultas agendadas</value>
+  </data>
+  <data name="Admin_Dash_MonthlySummaryTitle" xml:space="preserve">
+    <value>Resumo operacional e financeiro mensal</value>
+  </data>
+  <data name="Admin_Dash_OpenReports" xml:space="preserve">
+    <value>Ver os 10 relatórios</value>
+  </data>
+  <data name="Admin_Dash_Subtitle" xml:space="preserve">
+    <value>Indicadores operacionais e financeiros da clínica sem exposição de prontuários clínicos (RN-08).</value>
+  </data>
+  <data name="Admin_Dash_Title" xml:space="preserve">
+    <value>Painel Executivo</value>
+  </data>
+  <data name="Admin_Portal_BlockRequiredFields" xml:space="preserve">
+    <value>A chave e o título do bloco são obrigatórios.</value>
+  </data>
+  <data name="Admin_Portal_BlockSavedSuccess" xml:space="preserve">
+    <value>Bloco de conteúdo do portal salvo com sucesso.</value>
+  </data>
+  <data name="Admin_Portal_BlocksTitle" xml:space="preserve">
+    <value>Blocos de conteúdo do portal</value>
+  </data>
+  <data name="Admin_Portal_CancelPolicyHours" xml:space="preserve">
+    <value>Política de cancelamento (horas)</value>
+  </data>
+  <data name="Admin_Portal_ClinicInfoTitle" xml:space="preserve">
+    <value>Informações institucionais da clínica</value>
+  </data>
+  <data name="Admin_Portal_ClinicName" xml:space="preserve">
+    <value>Nome da clínica</value>
+  </data>
+  <data name="Admin_Portal_ClinicNameRequired" xml:space="preserve">
+    <value>O nome da clínica é obrigatório.</value>
+  </data>
+  <data name="Admin_Portal_ColBody" xml:space="preserve">
+    <value>Conteúdo</value>
+  </data>
+  <data name="Admin_Portal_ColKey" xml:space="preserve">
+    <value>Chave</value>
+  </data>
+  <data name="Admin_Portal_ColOrder" xml:space="preserve">
+    <value>Ordem</value>
+  </data>
+  <data name="Admin_Portal_ColTitle" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Admin_Portal_ConfigSavedSuccess" xml:space="preserve">
+    <value>Configuração institucional atualizada com sucesso.</value>
+  </data>
+  <data name="Admin_Portal_EditBlock" xml:space="preserve">
+    <value>Editar bloco</value>
+  </data>
+  <data name="Admin_Portal_HoursText" xml:space="preserve">
+    <value>Texto de horários de atendimento</value>
+  </data>
+  <data name="Admin_Portal_InstitutionalDesc" xml:space="preserve">
+    <value>Descrição institucional</value>
+  </data>
+  <data name="Admin_Portal_NewBlock" xml:space="preserve">
+    <value>Novo bloco</value>
+  </data>
+  <data name="Admin_Portal_NoBlocks" xml:space="preserve">
+    <value>Nenhum bloco de conteúdo configurado.</value>
+  </data>
+  <data name="Admin_Portal_PediatricSection" xml:space="preserve">
+    <value>Texto da seção de odontopediatria</value>
+  </data>
+  <data name="Admin_Portal_SaveConfigButton" xml:space="preserve">
+    <value>Salvar configuração</value>
+  </data>
+  <data name="Admin_Portal_SlotInterval" xml:space="preserve">
+    <value>Intervalo de horários</value>
+  </data>
+  <data name="Admin_Portal_Subtitle" xml:space="preserve">
+    <value>Gerencie os dados públicos de contato, políticas de agendamento e textos do portal.</value>
+  </data>
+  <data name="Admin_Portal_Timezone" xml:space="preserve">
+    <value>Fuso horário</value>
+  </data>
+  <data name="Admin_Portal_Title" xml:space="preserve">
+    <value>Configuração do Portal</value>
+  </data>
+  <data name="Admin_ProfServ_CatalogTitle" xml:space="preserve">
+    <value>Catálogo de serviços odontológicos</value>
+  </data>
+  <data name="Admin_ProfServ_ColArea" xml:space="preserve">
+    <value>Área</value>
+  </data>
+  <data name="Admin_ProfServ_ColCode" xml:space="preserve">
+    <value>Código</value>
+  </data>
+  <data name="Admin_ProfServ_ColDuration" xml:space="preserve">
+    <value>Duração</value>
+  </data>
+  <data name="Admin_ProfServ_ColName" xml:space="preserve">
+    <value>Serviço</value>
+  </data>
+  <data name="Admin_ProfServ_ColPrice" xml:space="preserve">
+    <value>Preço</value>
+  </data>
+  <data name="Admin_ProfServ_EditService" xml:space="preserve">
+    <value>Editar serviço</value>
+  </data>
+  <data name="Admin_ProfServ_MatrixSubtitle" xml:space="preserve">
+    <value>Defina quais serviços cada profissional está habilitado a realizar na agenda e reserva (RN-05).</value>
+  </data>
+  <data name="Admin_ProfServ_MatrixTitle" xml:space="preserve">
+    <value>Matriz Profissional ↔ Serviços</value>
+  </data>
+  <data name="Admin_ProfServ_MatrixUpdatedSuccess" xml:space="preserve">
+    <value>Associação profissional-serviço atualizada.</value>
+  </data>
+  <data name="Admin_ProfServ_NewService" xml:space="preserve">
+    <value>Novo serviço</value>
+  </data>
+  <data name="Admin_ProfServ_NoMatrixData" xml:space="preserve">
+    <value>Não há profissionais ou serviços cadastrados para exibir a matriz.</value>
+  </data>
+  <data name="Admin_ProfServ_NoServices" xml:space="preserve">
+    <value>Nenhum serviço odontológico cadastrado.</value>
+  </data>
+  <data name="Admin_ProfServ_RequiredFields" xml:space="preserve">
+    <value>O código e o nome do serviço são obrigatórios.</value>
+  </data>
+  <data name="Admin_ProfServ_RequiresConsent" xml:space="preserve">
+    <value>Exige consentimento informado</value>
+  </data>
+  <data name="Admin_ProfServ_SavedSuccess" xml:space="preserve">
+    <value>Serviço odontológico salvo com sucesso.</value>
+  </data>
+  <data name="Admin_ProfServ_Subtitle" xml:space="preserve">
+    <value>Gerencie valores em BOB, durações e quais dentistas atendem cada serviço geral ou infantil.</value>
+  </data>
+  <data name="Admin_ProfServ_Title" xml:space="preserve">
+    <value>Profissionais e Serviços</value>
+  </data>
+  <data name="Admin_ProfServ_VisiblePortal" xml:space="preserve">
+    <value>Visível no portal público</value>
+  </data>
+  <data name="Admin_Rbac_AssignPermission" xml:space="preserve">
+    <value>Atribuir permissão</value>
+  </data>
+  <data name="Admin_Rbac_NoPermissions" xml:space="preserve">
+    <value>Nenhuma permissão atribuída a este perfil.</value>
+  </data>
+  <data name="Admin_Rbac_Permission" xml:space="preserve">
+    <value>Permissão do sistema</value>
+  </data>
+  <data name="Admin_Rbac_PermissionAssignedSuccess" xml:space="preserve">
+    <value>Permissão atribuída ao perfil com sucesso.</value>
+  </data>
+  <data name="Admin_Rbac_Role" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Admin_Rbac_SelectPermission" xml:space="preserve">
+    <value>Selecione uma permissão...</value>
+  </data>
+  <data name="Admin_Rbac_Subtitle" xml:space="preserve">
+    <value>Revise as permissões vigentes por perfil. Qualquer tentativa de conceder permissões clínicas a ADMINISTRADOR é bloqueada pela RN-08.</value>
+  </data>
+  <data name="Admin_Rbac_Title" xml:space="preserve">
+    <value>Matriz de Perfis e Permissões (RBAC)</value>
+  </data>
+  <data name="Admin_Reports_ApplyFilters" xml:space="preserve">
+    <value>Aplicar filtros</value>
+  </data>
+  <data name="Admin_Reports_ClearFilters" xml:space="preserve">
+    <value>Limpar</value>
+  </data>
+  <data name="Admin_Reports_ColAvailMin" xml:space="preserve">
+    <value>Min. disponíveis</value>
+  </data>
+  <data name="Admin_Reports_ColBookedMin" xml:space="preserve">
+    <value>Min. reservados</value>
+  </data>
+  <data name="Admin_Reports_ColCancelled" xml:space="preserve">
+    <value>Canceladas</value>
+  </data>
+  <data name="Admin_Reports_ColChannel" xml:space="preserve">
+    <value>Canal de reserva</value>
+  </data>
+  <data name="Admin_Reports_ColCount" xml:space="preserve">
+    <value>Quantidade</value>
+  </data>
+  <data name="Admin_Reports_ColMonth" xml:space="preserve">
+    <value>Mês</value>
+  </data>
+  <data name="Admin_Reports_ColOccupancyPct" xml:space="preserve">
+    <value>% Ocupação</value>
+  </data>
+  <data name="Admin_Reports_ColPaymentsCount" xml:space="preserve">
+    <value>N.º pagamentos</value>
+  </data>
+  <data name="Admin_Reports_ColPediatricVisits" xml:space="preserve">
+    <value>Atendimentos infantis</value>
+  </data>
+  <data name="Admin_Reports_ColRequests" xml:space="preserve">
+    <value>Solicitações</value>
+  </data>
+  <data name="Admin_Reports_ColUniquePatients" xml:space="preserve">
+    <value>Pacientes únicos</value>
+  </data>
+  <data name="Admin_Reports_CsvExportError" xml:space="preserve">
+    <value>Não foi possível iniciar o download do arquivo CSV.</value>
+  </data>
+  <data name="Admin_Reports_CsvExportedSuccess" xml:space="preserve">
+    <value>Relatório exportado para CSV com sucesso.</value>
+  </data>
+  <data name="Admin_Reports_ExportCsv" xml:space="preserve">
+    <value>Exportar CSV</value>
+  </data>
+  <data name="Admin_Reports_FilterFrom" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="Admin_Reports_FilterTo" xml:space="preserve">
+    <value>Até</value>
+  </data>
+  <data name="Admin_Reports_NoData" xml:space="preserve">
+    <value>Não existem dados para os filtros selecionados.</value>
+  </data>
+  <data name="Admin_Reports_RecordsCount" xml:space="preserve">
+    <value>{0} registros</value>
+  </data>
+  <data name="Admin_Reports_Report09ClinicalOnly" xml:space="preserve">
+    <value>O Relatório 09 (Histórico de atendimentos clínicos) pertence ao esquema clínico e é acessível apenas com o perfil ativo ODONTOLOGO.</value>
+  </data>
+  <data name="Admin_Reports_Subtitle" xml:space="preserve">
+    <value>Consulte os relatórios operacionais e financeiros (R01–R08 e R10) com filtros, gráficos interativos e exportação CSV.</value>
+  </data>
+  <data name="Admin_Reports_Tab_R01" xml:space="preserve">
+    <value>Consultas por data e dentista</value>
+  </data>
+  <data name="Admin_Reports_Tab_R02" xml:space="preserve">
+    <value>Pacientes por profissional</value>
+  </data>
+  <data name="Admin_Reports_Tab_R03" xml:space="preserve">
+    <value>Serviços mais solicitados</value>
+  </data>
+  <data name="Admin_Reports_Tab_R04" xml:space="preserve">
+    <value>Receitas por período (BOB)</value>
+  </data>
+  <data name="Admin_Reports_Tab_R05" xml:space="preserve">
+    <value>Saldos pendentes</value>
+  </data>
+  <data name="Admin_Reports_Tab_R06" xml:space="preserve">
+    <value>Cancelamentos e faltas</value>
+  </data>
+  <data name="Admin_Reports_Tab_R07" xml:space="preserve">
+    <value>Pacientes infantis</value>
+  </data>
+  <data name="Admin_Reports_Tab_R08" xml:space="preserve">
+    <value>Consultas por canal</value>
+  </data>
+  <data name="Admin_Reports_Tab_R10" xml:space="preserve">
+    <value>Ocupação da agenda</value>
+  </data>
+  <data name="Admin_Reports_Title" xml:space="preserve">
+    <value>Central de Relatórios</value>
+  </data>
+  <data name="Admin_Sched_AllClinic" xml:space="preserve">
+    <value>Toda a clínica</value>
+  </data>
+  <data name="Admin_Sched_BlockReasonRequired" xml:space="preserve">
+    <value>Informe o motivo do bloqueio de agenda.</value>
+  </data>
+  <data name="Admin_Sched_BlockSavedSuccess" xml:space="preserve">
+    <value>Bloqueio de agenda registrado com sucesso.</value>
+  </data>
+  <data name="Admin_Sched_BlockStatusSuccess" xml:space="preserve">
+    <value>Status do bloqueio atualizado.</value>
+  </data>
+  <data name="Admin_Sched_BlocksTitle" xml:space="preserve">
+    <value>Bloqueios, feriados e férias</value>
+  </data>
+  <data name="Admin_Sched_ColBlockType" xml:space="preserve">
+    <value>Tipo de bloqueio</value>
+  </data>
+  <data name="Admin_Sched_ColDay" xml:space="preserve">
+    <value>Dia</value>
+  </data>
+  <data name="Admin_Sched_ColRange" xml:space="preserve">
+    <value>Horário / Período</value>
+  </data>
+  <data name="Admin_Sched_ColReason" xml:space="preserve">
+    <value>Motivo</value>
+  </data>
+  <data name="Admin_Sched_ColScope" xml:space="preserve">
+    <value>Abrangência</value>
+  </data>
+  <data name="Admin_Sched_EditHour" xml:space="preserve">
+    <value>Editar horário de trabalho</value>
+  </data>
+  <data name="Admin_Sched_EndDate" xml:space="preserve">
+    <value>Data final</value>
+  </data>
+  <data name="Admin_Sched_EndTime" xml:space="preserve">
+    <value>Hora final</value>
+  </data>
+  <data name="Admin_Sched_HourSavedSuccess" xml:space="preserve">
+    <value>Horário de trabalho salvo com sucesso.</value>
+  </data>
+  <data name="Admin_Sched_InvalidTimeRange" xml:space="preserve">
+    <value>Verifique se as datas e horários informados são válidos.</value>
+  </data>
+  <data name="Admin_Sched_NewBlock" xml:space="preserve">
+    <value>Registrar bloqueio ou feriado</value>
+  </data>
+  <data name="Admin_Sched_NewHour" xml:space="preserve">
+    <value>Novo horário de trabalho</value>
+  </data>
+  <data name="Admin_Sched_NoBlocks" xml:space="preserve">
+    <value>Nenhum bloqueio de agenda registrado.</value>
+  </data>
+  <data name="Admin_Sched_NoHours" xml:space="preserve">
+    <value>Nenhum horário de trabalho registrado para este filtro.</value>
+  </data>
+  <data name="Admin_Sched_RegisterBlockButton" xml:space="preserve">
+    <value>Registrar bloqueio</value>
+  </data>
+  <data name="Admin_Sched_StartDate" xml:space="preserve">
+    <value>Data inicial</value>
+  </data>
+  <data name="Admin_Sched_StartTime" xml:space="preserve">
+    <value>Hora inicial</value>
+  </data>
+  <data name="Admin_Sched_Subtitle" xml:space="preserve">
+    <value>Configure jornadas de trabalho por dentista e feriados ou bloqueios de agenda (RN-02).</value>
+  </data>
+  <data name="Admin_Sched_Title" xml:space="preserve">
+    <value>Horários e Bloqueios de Agenda</value>
+  </data>
+  <data name="Admin_Sched_WorkingHoursTitle" xml:space="preserve">
+    <value>Horários de trabalho vigentes</value>
+  </data>
+  <data name="Admin_Users_Activate" xml:space="preserve">
+    <value>Ativar</value>
+  </data>
+  <data name="Admin_Users_AssignButton" xml:space="preserve">
+    <value>Atribuir</value>
+  </data>
+  <data name="Admin_Users_AssignRole" xml:space="preserve">
+    <value>Atribuir perfil</value>
+  </data>
+  <data name="Admin_Users_ColLanguage" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Admin_Users_ColLastLogin" xml:space="preserve">
+    <value>Último acesso</value>
+  </data>
+  <data name="Admin_Users_ColRoles" xml:space="preserve">
+    <value>Perfis</value>
+  </data>
+  <data name="Admin_Users_ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Admin_Users_ColUser" xml:space="preserve">
+    <value>Usuário</value>
+  </data>
+  <data name="Admin_Users_ConfirmActivateMsg" xml:space="preserve">
+    <value>Deseja reativar a conta {0}?</value>
+  </data>
+  <data name="Admin_Users_ConfirmDeactivateMsg" xml:space="preserve">
+    <value>Deseja desativar a conta {0}? O usuário não poderá entrar até ser reativado.</value>
+  </data>
+  <data name="Admin_Users_ConfirmStatusTitle" xml:space="preserve">
+    <value>Confirmar alteração de status</value>
+  </data>
+  <data name="Admin_Users_Deactivate" xml:space="preserve">
+    <value>Desativar</value>
+  </data>
+  <data name="Admin_Users_Empty" xml:space="preserve">
+    <value>Nenhum usuário corresponde a esta busca.</value>
+  </data>
+  <data name="Admin_Users_FailedAttempts" xml:space="preserve">
+    <value>Tentativas falhas</value>
+  </data>
+  <data name="Admin_Users_ListTitle" xml:space="preserve">
+    <value>Contas de usuário</value>
+  </data>
+  <data name="Admin_Users_Rn08Notice" xml:space="preserve">
+    <value>O perfil ADMINISTRADOR nunca pode receber permissões do módulo clínico nem consultar prontuários clínicos.</value>
+  </data>
+  <data name="Admin_Users_RoleAssignedSuccess" xml:space="preserve">
+    <value>Perfil atribuído ao usuário com sucesso.</value>
+  </data>
+  <data name="Admin_Users_SearchPlaceholder" xml:space="preserve">
+    <value>Buscar usuário por nome ou e-mail...</value>
+  </data>
+  <data name="Admin_Users_SelectRole" xml:space="preserve">
+    <value>Adicionar perfil...</value>
+  </data>
+  <data name="Admin_Users_StatusUpdatedSuccess" xml:space="preserve">
+    <value>Status da conta atualizado com sucesso.</value>
+  </data>
+  <data name="Admin_Users_Subtitle" xml:space="preserve">
+    <value>Gerencie contas de acesso, múltiplos perfis e a matriz de permissões do sistema.</value>
+  </data>
+  <data name="Admin_Users_Title" xml:space="preserve">
+    <value>Usuários e Perfis</value>
+  </data>
+  <data name="BlockType_AUSENCIA" xml:space="preserve">
+    <value>Ausência</value>
+  </data>
+  <data name="BlockType_BLOQUEO_CLINICA" xml:space="preserve">
+    <value>Fechamento da clínica</value>
+  </data>
+  <data name="BlockType_CAPACITACION" xml:space="preserve">
+    <value>Treinamento</value>
+  </data>
+  <data name="BlockType_FERIADO" xml:space="preserve">
+    <value>Feriado</value>
+  </data>
+  <data name="BlockType_VACACIONES" xml:space="preserve">
+    <value>Férias</value>
+  </data>
+  <data name="Booking_Date" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Booking_Professional" xml:space="preserve">
+    <value>Profissional</value>
+  </data>
+  <data name="Booking_Service" xml:space="preserve">
+    <value>Serviço</value>
+  </data>
+  <data name="Clin_Report09_LoadButton" xml:space="preserve">
+    <value>Consultar R09</value>
+  </data>
+  <data name="Clin_Report09_Print" xml:space="preserve">
+    <value>Imprimir</value>
+  </data>
+  <data name="Clin_Report09_ResultsTitle" xml:space="preserve">
+    <value>Histórico clínico de atendimentos</value>
+  </data>
+  <data name="Clin_Report09_SelectPatient" xml:space="preserve">
+    <value>Selecione um paciente...</value>
+  </data>
+  <data name="Clin_Report09_Subtitle" xml:space="preserve">
+    <value>Relatório 09 de acesso estritamente clínico para dentistas com vínculo vigente sobre o paciente.</value>
+  </data>
+  <data name="Clin_Report09_Title" xml:space="preserve">
+    <value>Relatório 09 · Histórico Clínico</value>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="Common_Success" xml:space="preserve">
+    <value>Operação concluída</value>
+  </data>
+  <data name="Day_1" xml:space="preserve">
+    <value>Segunda-feira</value>
+  </data>
+  <data name="Day_2" xml:space="preserve">
+    <value>Terça-feira</value>
+  </data>
+  <data name="Day_3" xml:space="preserve">
+    <value>Quarta-feira</value>
+  </data>
+  <data name="Day_4" xml:space="preserve">
+    <value>Quinta-feira</value>
+  </data>
+  <data name="Day_5" xml:space="preserve">
+    <value>Sexta-feira</value>
+  </data>
+  <data name="Day_6" xml:space="preserve">
+    <value>Sábado</value>
+  </data>
+  <data name="Day_7" xml:space="preserve">
+    <value>Domingo</value>
+  </data>
+  <data name="Portal_Specialty" xml:space="preserve">
+    <value>Especialidade</value>
+  </data>
+  <data name="Sec_Agenda_Patient" xml:space="preserve">
+    <value>Paciente</value>
+  </data>
 </root>

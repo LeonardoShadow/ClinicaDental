@@ -1,0 +1,135 @@
+@page "/admin/auditoria"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
+
+<PageTitle>@Localizer["Admin_Audit_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="admin-auditoria-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-success mb-2">@Localizer["Role_ADMINISTRADOR"] · RN-13</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_Audit_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Audit_Subtitle"]</p>
+            </div>
+            <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadAuditAsync" disabled="@IsLoading">
+                @Localizer["Common_Refresh"]
+            </button>
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0 py-2 small" role="status" data-testid="audit-rn13-notice">
+            <strong>RN-13:</strong> @Localizer["Admin_Audit_Rn13Notice"]
+        </div>
+
+        <div class="row g-3 mt-2 align-items-end">
+            <div class="col-12 col-sm-4 col-md-3">
+                <label class="form-label" for="aud-schema">@Localizer["Admin_Audit_FilterSchema"]</label>
+                <select id="aud-schema" class="form-select form-select-sm" value="@SelectedEsquema" @onchange="OnSchemaChangedAsync">
+                    <option value="">@Localizer["Admin_Audit_AllSchemas"]</option>
+                    <option value="seguridad">seguridad</option>
+                    <option value="operacion">operacion</option>
+                    <option value="clinico">clinico</option>
+                </select>
+            </div>
+            <div class="col-6 col-sm-3 col-md-2">
+                <label class="form-label" for="aud-limit">@Localizer["Admin_Audit_Limit"]</label>
+                <select id="aud-limit" class="form-select form-select-sm" value="@SelectedLimite" @onchange="OnLimitChangedAsync">
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                </select>
+            </div>
+            <div class="col-12 col-sm-5 col-md-7">
+                <label class="form-label" for="aud-search">@Localizer["Common_Search"]</label>
+                <input id="aud-search"
+                       type="search"
+                       class="form-control form-control-sm"
+                       placeholder="@Localizer["Admin_Audit_SearchPlaceholder"]"
+                       @bind="SearchTerm"
+                       @bind:event="oninput" />
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        <div class="cd-surface p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">@Localizer["Admin_Audit_EventsTitle"] (@FilteredRegistros.Count)</h2>
+            </div>
+
+            @if (FilteredRegistros.Count == 0)
+            {
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Audit_Empty"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="admin-audit-table">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Billing_PaymentDate"]</th>
+                                <th>@Localizer["Admin_Audit_ColActor"]</th>
+                                <th>@Localizer["Admin_Audit_ColAction"]</th>
+                                <th>@Localizer["Admin_Audit_ColTarget"]</th>
+                                <th>@Localizer["Billing_ItemDescription"]</th>
+                                <th>@Localizer["Admin_Audit_ColPrivacy"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var reg in FilteredRegistros)
+                            {
+                                <tr>
+                                    <td class="small tabular-nums text-nowrap">
+                                        @reg.OcurridoEn.ToOffset(TimeSpan.FromHours(-4)).ToString("dd/MM/yyyy HH:mm:ss")
+                                    </td>
+                                    <td class="small">
+                                        <div class="fw-semibold">@(reg.Usuario?.NombreMostrar ?? reg.Usuario?.Email ?? Localizer["Admin_Audit_SystemActor"])</div>
+                                        @if (!string.IsNullOrWhiteSpace(reg.RolActivo))
+                                        {
+                                            <span class="cd-badge cd-badge-neutral">@reg.RolActivo</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <span class="cd-badge @GetActionBadgeCss(reg.Accion)">@reg.Accion.ToDbValue()</span>
+                                    </td>
+                                    <td class="small">
+                                        <div class="fw-semibold">@reg.EsquemaOrigen.@reg.Entidad</div>
+                                        @if (!string.IsNullOrWhiteSpace(reg.RegistroId))
+                                        {
+                                            <div class="cd-text-secondary tabular-nums text-truncate" style="max-width: 180px;">@reg.RegistroId</div>
+                                        }
+                                    </td>
+                                    <td class="small">
+                                        @(string.IsNullOrWhiteSpace(reg.Descripcion) ? "—" : reg.Descripcion)
+                                    </td>
+                                    <td class="small">
+                                        @if (string.Equals(reg.EsquemaOrigen, "clinico", StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="cd-badge cd-badge-info" data-testid="audit-clinical-redacted">
+                                                @Localizer["Admin_Audit_ClinicalMetadataOnly"]
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="cd-text-secondary">@(reg.IpOrigen ?? "—")</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+</div>

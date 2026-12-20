@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 8 completada (58/71 pasos) — UI Blazor Interna (Secretaría, Odontólogo Clínico y Pagos BOB) + 197 tests verdes (172 Unit/bUnit + 25 Integration PG19)
+estado: Fase 9 completada — Feature Freeze MVP (61/71 pasos) — UI Administración, Dashboard y 10 Reportes ApexCharts + 203 tests verdes (178 Unit/bUnit + 25 Integration PG19)
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -131,9 +131,9 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 58:** Construir `Secretaria/CobrosPagos.razor(.cs)` y `ComprobanteModal.razor(.cs)` (`SECRETARIA` y `ADMINISTRADOR`: cuentas, descuentos, abonos parciales BOB en 4 métodos Caso 10 y comprobante imprimible `@media print`). *(Compuerta: 0 `@code`, 0 EF Core en `Web`, paridad 100 % `.resx`, **172/172 `UnitTests`** + **25/25 `IntegrationTests`** + Release build **0 Warnings / 0 Errors / 0 CVEs** en rama `feat/fase-8-ui-interna-y-pagos`).*
 
 ### Fase 9 — UI Blazor: Administración + Dashboard y 10 Reportes `Blazor-ApexCharts` (Pasos 59–61)
-- [ ] **Paso 59:** Construir `Admin/UsuariosRoles`, `ProfesionalesServicios`, `HorariosBloqueos`, `ConfiguracionPortal` y `Auditoria` (sin fuga clínica).
-- [ ] **Paso 60:** Construir `Admin/Dashboard` (KPIs mensuales + gráficas `Blazor-ApexCharts` Claro/Oscuro) y `Admin/Reportes` (Reportes 1–8 y 10 con filtros y CSV; Reporte 9 exclusivamente clínico). *(Compuerta: Caso 13).*
-- [ ] **Paso 61 — Compuerta Feature Freeze MVP:** Verificación de paridad 100 % de claves `.es/.en/.pt.resx`, `dotnet build --configuration Release` sin warnings y `UnitTests + IntegrationTests` 100 % verdes.
+- [x] **Paso 59:** Construir `Admin/UsuariosRoles`, `ProfesionalesServicios`, `HorariosBloqueos`, `ConfiguracionPortal` y `Auditoria` (sin fuga clínica `RN-13` y bloqueo RBAC `RN-08`).
+- [x] **Paso 60:** Construir `Admin/Dashboard` (KPIs mensuales + 4 gráficas `Blazor-ApexCharts` Claro/Oscuro), `Admin/Reportes` (Reportes 1–8 y 10 con filtros, gráficas y CSV seguro en `/admin/reportes` y `/recepcion/reportes`) y `Odontologo/ReporteHistorialClinico` (Reporte 9 exclusivamente clínico en `/clinico/reporte-historial`). *(Compuerta: Caso 13 + `RN-08` verdes en `bUnit`).*
+- [x] **Paso 61 — Compuerta Feature Freeze MVP:** Verificación de paridad 100 % de claves `.resx` (`default`/`es`/`en`/`pt` = 604/604), **0 `@code`**, **0 EF Core en `Web`**, `dotnet build --configuration Release` **0 Warnings / 0 Errors**, **0 CVEs** y **203/203 tests verdes** (`178 UnitTests` + `25 IntegrationTests` PG19) en rama `feat/fase-9-admin-dashboard-reportes`.
 
 ### Fase 10 — QA Integral, Playwright E2E, Carga `k6`, Accesibilidad y DevSecOps (Pasos 62–66)
 - [ ] **Paso 62:** Suite **Playwright .NET** del **Flujo Completo de Defensa (Sección 22)** en Chromium real (reserva web → confirmación secretaria → llegada → atención odontólogo `ODONTOLOGO` → pago parcial → cambio de Dr. Oscar Cavero a `ADMINISTRADOR` verificando reportes y rechazo `RN-08`), guardando capturas en `docs/evidencias/e2e/`.

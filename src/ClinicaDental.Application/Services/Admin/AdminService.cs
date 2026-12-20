@@ -51,6 +51,95 @@ public sealed class AdminService : IAdminService
         return await uow.Seguridad.GetPermisosActivosAsync(cancellationToken);
     }
 
+    public async Task<IReadOnlyList<Permiso>> ObtenerPermisosPorRolAsync(
+        short rolId,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Seguridad.GetPermisosPorRolAsync(rolId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<Profesional>> ObtenerProfesionalesAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Admin.GetProfesionalesAdminAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ServicioOdontologico>> ObtenerServiciosAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Admin.GetServiciosAdminAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<HorarioLaboral>> ObtenerHorariosLaboralesAsync(
+        Guid? profesionalId,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Admin.GetHorariosLaboralesAdminAsync(profesionalId, cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<BloqueoAgenda>> ObtenerBloqueosAgendaAsync(
+        Guid? profesionalId,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Admin.GetBloqueosAgendaAdminAsync(profesionalId, cancellationToken);
+    }
+
+    public async Task<BloqueoAgenda> CambiarEstadoBloqueoAgendaAsync(
+        Guid bloqueoId,
+        bool activo,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        var actualizado = await uow.Admin.SetBloqueoEstadoAsync(bloqueoId, activo, actor.UsuarioId, cancellationToken);
+
+        await _auditService.LogAsync(
+            new AuditEntryRequest(
+                Accion: AccionAuditoria.Update,
+                EsquemaOrigen: "operacion",
+                Entidad: "bloqueos_agenda",
+                RegistroId: actualizado.Id.ToString(),
+                Descripcion: activo ? "Bloqueo de agenda reactivado." : "Bloqueo de agenda desactivado."),
+            actor.ToAuditContext(),
+            cancellationToken);
+
+        return actualizado;
+    }
+
+    public async Task<ConfiguracionClinica?> ObtenerConfiguracionClinicaAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Admin.GetConfiguracionClinicaAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<ContenidoPortal>> ObtenerContenidosPortalAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ValidarAdmin(actor);
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+        return await uow.Admin.GetContenidosPortalAdminAsync(cancellationToken);
+    }
+
     public async Task AsignarRolAUsuarioAsync(
         Guid usuarioId,
         short rolId,

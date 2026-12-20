@@ -42,9 +42,30 @@
         return setTheme(getTheme() === "dark" ? "light" : "dark");
     }
 
+    function downloadCsv(fileName, csvContent) {
+        const safeName = String(fileName || "reporte.csv")
+            .replace(/[^a-zA-Z0-9._-]/g, "_")
+            .slice(0, 120);
+        const finalName = safeName.toLowerCase().endsWith(".csv") ? safeName : `${safeName}.csv`;
+        const blob = new Blob(["\uFEFF" + String(csvContent || "")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = finalName;
+        link.style.display = "none";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     window.clinicaTheme = {
         get: getTheme,
         set: setTheme,
         toggle: toggleTheme
+    };
+
+    window.clinicaFiles = {
+        downloadCsv: downloadCsv
     };
 })();

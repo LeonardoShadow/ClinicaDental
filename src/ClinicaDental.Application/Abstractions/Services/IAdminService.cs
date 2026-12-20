@@ -46,6 +46,43 @@ public interface IAdminService
         ActorContexto actor,
         CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<Permiso>> ObtenerPermisosPorRolAsync(
+        short rolId,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<Profesional>> ObtenerProfesionalesAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ServicioOdontologico>> ObtenerServiciosAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<HorarioLaboral>> ObtenerHorariosLaboralesAsync(
+        Guid? profesionalId,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<BloqueoAgenda>> ObtenerBloqueosAgendaAsync(
+        Guid? profesionalId,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<BloqueoAgenda> CambiarEstadoBloqueoAgendaAsync(
+        Guid bloqueoId,
+        bool activo,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<ConfiguracionClinica?> ObtenerConfiguracionClinicaAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ContenidoPortal>> ObtenerContenidosPortalAsync(
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
     Task AsignarRolAUsuarioAsync(
         Guid usuarioId,
         short rolId,

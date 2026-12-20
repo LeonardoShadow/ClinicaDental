@@ -1,0 +1,214 @@
+@page "/admin/usuarios"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
+
+<PageTitle>@Localizer["Admin_Users_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="admin-usuarios-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-success mb-2">@Localizer["Role_ADMINISTRADOR"] · RBAC</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_Users_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Users_Subtitle"]</p>
+            </div>
+            <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadDataAsync" disabled="@IsLoading">
+                @Localizer["Common_Refresh"]
+            </button>
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0 py-2 small" role="status" data-testid="admin-rn08-banner">
+            <strong>RN-08:</strong> @Localizer["Admin_Users_Rn08Notice"]
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="admin-users-error">
+            @ErrorMessage
+        </div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        <div class="cd-surface p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <h2 class="h5 fw-bold mb-0">@Localizer["Admin_Users_ListTitle"] (@FilteredUsuarios.Count)</h2>
+                <div style="min-width: 240px;">
+                    <input type="search"
+                           class="form-control form-control-sm"
+                           placeholder="@Localizer["Admin_Users_SearchPlaceholder"]"
+                           @bind="SearchTerm"
+                           @bind:event="oninput"
+                           aria-label="@Localizer["Admin_Users_SearchPlaceholder"]" />
+                </div>
+            </div>
+
+            @if (FilteredUsuarios.Count == 0)
+            {
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Users_Empty"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="admin-users-table">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Admin_Users_ColUser"]</th>
+                                <th>@Localizer["Admin_Users_ColRoles"]</th>
+                                <th>@Localizer["Admin_Users_ColLanguage"]</th>
+                                <th>@Localizer["Admin_Users_ColLastLogin"]</th>
+                                <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                <th class="text-end">@Localizer["Common_Actions"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var usuario in FilteredUsuarios)
+                            {
+                                var rolesAsignados = usuario.UsuarioRoles
+                                    .Where(ur => ur.Rol is not null)
+                                    .Select(ur => ur.Rol!)
+                                    .OrderBy(r => r.Id)
+                                    .ToList();
+                                var rolesDisponibles = Roles
+                                    .Where(r => rolesAsignados.All(ra => ra.Id != r.Id))
+                                    .ToList();
+
+                                <tr data-testid="user-row-@usuario.Id">
+                                    <td>
+                                        <div class="fw-semibold">@usuario.NombreMostrar</div>
+                                        <div class="small cd-text-secondary">@usuario.Email</div>
+                                        @if (usuario.IntentosFallidos > 0)
+                                        {
+                                            <div class="small text-warning">@Localizer["Admin_Users_FailedAttempts"]: @usuario.IntentosFallidos</div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-1 mb-2">
+                                            @foreach (var rol in rolesAsignados)
+                                            {
+                                                <span class="cd-badge @GetRoleBadgeCss(rol.Codigo)">@Localizer[$"Role_{rol.Codigo.ToDbValue()}"]</span>
+                                            }
+                                        </div>
+                                        @if (rolesDisponibles.Count > 0)
+                                        {
+                                            <div class="d-flex gap-1 align-items-center">
+                                                <select class="form-select form-select-sm"
+                                                        style="max-width: 170px;"
+                                                        value="@GetSelectedRoleForUser(usuario.Id)"
+                                                        @onchange="e => OnUserRoleSelectionChanged(usuario.Id, e)"
+                                                        aria-label="@Localizer["Admin_Users_AssignRole"]">
+                                                    <option value="">@Localizer["Admin_Users_SelectRole"]</option>
+                                                    @foreach (var rolOpt in rolesDisponibles)
+                                                    {
+                                                        <option value="@rolOpt.Id">@Localizer[$"Role_{rolOpt.Codigo.ToDbValue()}"]</option>
+                                                    }
+                                                </select>
+                                                <button type="button"
+                                                        class="btn-cd-outline btn-sm"
+                                                        disabled="@(IsProcessing || !HasSelectedRoleForUser(usuario.Id))"
+                                                        @onclick="() => AssignRoleAsync(usuario.Id)">
+                                                    @Localizer["Admin_Users_AssignButton"]
+                                                </button>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td><span class="cd-badge cd-badge-neutral">@usuario.IdiomaPreferido</span></td>
+                                    <td class="small tabular-nums">
+                                        @(usuario.UltimoAccesoEn.HasValue
+                                            ? usuario.UltimoAccesoEn.Value.ToOffset(TimeSpan.FromHours(-4)).ToString("dd/MM/yyyy HH:mm")
+                                            : "—")
+                                    </td>
+                                    <td>
+                                        <span class="cd-badge @(usuario.Activo ? "cd-badge-success" : "cd-badge-danger")">
+                                            @(usuario.Activo ? Localizer["Admin_Common_Active"] : Localizer["Admin_Common_Inactive"])
+                                        </span>
+                                    </td>
+                                    <td class="text-end">
+                                        <button type="button"
+                                                class="btn btn-sm @(usuario.Activo ? "btn-outline-danger" : "btn-outline-success")"
+                                                disabled="@(IsProcessing || IsCurrentUser(usuario.Id))"
+                                                data-testid="toggle-user-@usuario.Id"
+                                                @onclick="() => PromptToggleUserStatus(usuario)">
+                                            @(usuario.Activo ? Localizer["Admin_Users_Deactivate"] : Localizer["Admin_Users_Activate"])
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <div class="cd-surface p-4" data-testid="admin-rbac-panel">
+            <h2 class="h5 fw-bold mb-1">@Localizer["Admin_Rbac_Title"]</h2>
+            <p class="cd-text-secondary small mb-3">@Localizer["Admin_Rbac_Subtitle"]</p>
+
+            <div class="row g-3 align-items-end mb-4">
+                <div class="col-12 col-md-4">
+                    <label class="form-label" for="rbac-role-select">@Localizer["Admin_Rbac_Role"]</label>
+                    <select id="rbac-role-select"
+                            class="form-select"
+                            value="@SelectedRolId"
+                            @onchange="OnSelectedRolChangedAsync"
+                            data-testid="rbac-role-select">
+                        @foreach (var rol in Roles)
+                        {
+                            <option value="@rol.Id">@Localizer[$"Role_{rol.Codigo.ToDbValue()}"] (@rol.Codigo.ToDbValue())</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-md-5">
+                    <label class="form-label" for="rbac-perm-select">@Localizer["Admin_Rbac_Permission"]</label>
+                    <select id="rbac-perm-select"
+                            class="form-select"
+                            @bind="SelectedPermisoId"
+                            data-testid="rbac-perm-select">
+                        <option value="0">@Localizer["Admin_Rbac_SelectPermission"]</option>
+                        @foreach (var permiso in Permisos)
+                        {
+                            <option value="@permiso.Id">[@permiso.Modulo.ToDbValue()] @permiso.Codigo — @permiso.Descripcion</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <button type="button"
+                            class="btn-cd-primary w-100"
+                            disabled="@(IsProcessing || SelectedRolId <= 0 || SelectedPermisoId <= 0)"
+                            data-testid="rbac-assign-perm-btn"
+                            @onclick="AssignPermissionToRoleAsync">
+                        @Localizer["Admin_Rbac_AssignPermission"]
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2" data-testid="rbac-role-permissions">
+                @if (PermisosDelRolSeleccionado.Count == 0)
+                {
+                    <span class="cd-text-secondary small">@Localizer["Admin_Rbac_NoPermissions"]</span>
+                }
+                else
+                {
+                    @foreach (var perm in PermisosDelRolSeleccionado)
+                    {
+                        <span class="cd-badge @(perm.Modulo == ModuloPermiso.Clinico ? "cd-badge-warning" : "cd-badge-info")">
+                            @perm.Modulo.ToDbValue() · @perm.Codigo
+                        </span>
+                    }
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<ConfirmModal IsOpen="@(PendingToggleUser is not null)"
+              Title="@Localizer["Admin_Users_ConfirmStatusTitle"]"
+              Message="@ConfirmToggleMessage"
+              IsDestructive="@(PendingToggleUser?.Activo == true)"
+              OnConfirm="ConfirmToggleUserStatusAsync"
+              OnCancel="CancelToggleUserStatus" />

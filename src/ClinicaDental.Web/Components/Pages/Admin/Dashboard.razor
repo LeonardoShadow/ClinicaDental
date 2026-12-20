@@ -4,8 +4,222 @@
 
 <PageTitle>@Localizer["Nav_AdminDashboard"] · @Localizer["Brand_Name"]</PageTitle>
 
-<div class="cd-surface p-4" data-testid="admin-dashboard-page">
-    <span class="cd-badge cd-badge-success mb-2">ADMINISTRADOR</span>
-    <h1 class="h4 fw-bold mb-2">@Localizer["Nav_AdminDashboard"]</h1>
-    <p class="cd-text-secondary mb-0">@Localizer["Nav_Section_Admin"]</p>
+<div class="d-flex flex-column gap-4" data-testid="admin-dashboard-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-success mb-2">@Localizer["Role_ADMINISTRADOR"] · KPIs</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_Dash_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Dash_Subtitle"]</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <input type="month"
+                       class="form-control form-control-sm"
+                       style="width: 170px;"
+                       value="@SelectedMonthString"
+                       @onchange="OnMonthChangedAsync"
+                       aria-label="@Localizer["Admin_Dash_FilterMonth"]"
+                       data-testid="dashboard-month-filter" />
+                @if (!string.IsNullOrWhiteSpace(SelectedMonthString))
+                {
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="ClearMonthFilterAsync">
+                        @Localizer["Admin_Dash_AllMonths"]
+                    </button>
+                }
+                <a href="/admin/reportes" class="btn-cd-primary btn-sm" data-testid="dashboard-goto-reports">
+                    @Localizer["Admin_Dash_OpenReports"]
+                </a>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadDashboardAsync" disabled="@IsLoading">
+                    @Localizer["Common_Refresh"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="dashboard-error">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        <div class="row g-3" data-testid="dashboard-kpi-grid">
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="cd-surface p-3 h-100">
+                    <div class="small cd-text-secondary">@Localizer["Admin_Dash_KpiActivePatients"]</div>
+                    <div class="h3 fw-bold tabular-nums mb-0 mt-1" data-testid="kpi-patients">@KpiPacientesActivos</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="cd-surface p-3 h-100">
+                    <div class="small cd-text-secondary">@Localizer["Admin_Dash_KpiScheduled"]</div>
+                    <div class="h3 fw-bold tabular-nums mb-0 mt-1" data-testid="kpi-scheduled">@KpiCitasProgramadas</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="cd-surface p-3 h-100">
+                    <div class="small cd-text-secondary">@Localizer["Admin_Dash_KpiCompleted"]</div>
+                    <div class="h3 fw-bold tabular-nums mb-0 mt-1 text-success" data-testid="kpi-completed">@KpiAtencionesRealizadas</div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="cd-surface p-3 h-100">
+                    <div class="small cd-text-secondary">@Localizer["Admin_Dash_KpiIncomeBob"]</div>
+                    <div class="h3 fw-bold tabular-nums mb-0 mt-1" style="color: var(--color-primary);" data-testid="kpi-income">
+                        Bs @KpiIngresosBob.ToString("N2")
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-xl">
+                <div class="cd-surface p-3 h-100">
+                    <div class="small cd-text-secondary">@Localizer["Admin_Dash_KpiPendingBob"]</div>
+                    <div class="h3 fw-bold tabular-nums mb-0 mt-1 text-warning" data-testid="kpi-pending">
+                        Bs @KpiSaldoPendienteBob.ToString("N2")
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-7">
+                <div class="cd-surface p-4 h-100" data-testid="chart-income-by-method">
+                    <h2 class="h6 fw-bold mb-3">@Localizer["Admin_Dash_ChartIncomeByMethod"]</h2>
+                    @if (IngresosPorMetodoChart.Count == 0)
+                    {
+                        <p class="cd-text-secondary small mb-0">@Localizer["Admin_Reports_NoData"]</p>
+                    }
+                    else
+                    {
+                        <ApexChart TItem="ChartDatum"
+                                   Title=""
+                                   Options="BarChartOptions"
+                                   Height="280">
+                            <ApexPointSeries TItem="ChartDatum"
+                                             Items="IngresosPorMetodoChart"
+                                             Name="@Localizer["Admin_Dash_KpiIncomeBob"]"
+                                             SeriesType="SeriesType.Bar"
+                                             XValue="@(e => e.Label)"
+                                             YValue="@(e => e.Value)" />
+                        </ApexChart>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-5">
+                <div class="cd-surface p-4 h-100" data-testid="chart-appointments-channel">
+                    <h2 class="h6 fw-bold mb-3">@Localizer["Admin_Dash_ChartByChannel"]</h2>
+                    @if (CitasPorCanalChart.Count == 0)
+                    {
+                        <p class="cd-text-secondary small mb-0">@Localizer["Admin_Reports_NoData"]</p>
+                    }
+                    else
+                    {
+                        <ApexChart TItem="ChartDatum"
+                                   Title=""
+                                   Options="DonutChartOptions"
+                                   Height="280">
+                            <ApexPointSeries TItem="ChartDatum"
+                                             Items="CitasPorCanalChart"
+                                             Name="@Localizer["Admin_Dash_KpiScheduled"]"
+                                             SeriesType="SeriesType.Donut"
+                                             XValue="@(e => e.Label)"
+                                             YValue="@(e => e.Value)" />
+                        </ApexChart>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="cd-surface p-4 h-100" data-testid="chart-top-services">
+                    <h2 class="h6 fw-bold mb-3">@Localizer["Admin_Dash_ChartTopServices"]</h2>
+                    @if (TopServiciosChart.Count == 0)
+                    {
+                        <p class="cd-text-secondary small mb-0">@Localizer["Admin_Reports_NoData"]</p>
+                    }
+                    else
+                    {
+                        <ApexChart TItem="ChartDatum"
+                                   Title=""
+                                   Options="HorizontalBarOptions"
+                                   Height="280">
+                            <ApexPointSeries TItem="ChartDatum"
+                                             Items="TopServiciosChart"
+                                             Name="@Localizer["Admin_Reports_ColRequests"]"
+                                             SeriesType="SeriesType.Bar"
+                                             XValue="@(e => e.Label)"
+                                             YValue="@(e => e.Value)" />
+                        </ApexChart>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+                <div class="cd-surface p-4 h-100" data-testid="chart-occupancy">
+                    <h2 class="h6 fw-bold mb-3">@Localizer["Admin_Dash_ChartOccupancy"]</h2>
+                    @if (OcupacionPorOdontologoChart.Count == 0)
+                    {
+                        <p class="cd-text-secondary small mb-0">@Localizer["Admin_Reports_NoData"]</p>
+                    }
+                    else
+                    {
+                        <ApexChart TItem="ChartDatum"
+                                   Title=""
+                                   Options="OccupancyChartOptions"
+                                   Height="280">
+                            <ApexPointSeries TItem="ChartDatum"
+                                             Items="OcupacionPorOdontologoChart"
+                                             Name="@Localizer["Admin_Reports_ColOccupancyPct"]"
+                                             SeriesType="SeriesType.Bar"
+                                             XValue="@(e => e.Label)"
+                                             YValue="@(e => e.Value)" />
+                        </ApexChart>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="cd-surface p-4">
+            <h2 class="h5 fw-bold mb-3">@Localizer["Admin_Dash_MonthlySummaryTitle"]</h2>
+            @if (ResumenMensual.Count == 0)
+            {
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Reports_NoData"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="dashboard-monthly-table">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Admin_Reports_ColMonth"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiActivePatients"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiScheduled"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiCompleted"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiIncomeBob"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiPendingBob"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in ResumenMensual)
+                            {
+                                <tr>
+                                    <td class="fw-semibold tabular-nums">
+                                        @(row.PeriodoMes.HasValue ? row.PeriodoMes.Value.ToString("yyyy-MM") : "—")
+                                    </td>
+                                    <td class="text-end tabular-nums">@row.PacientesRegistradosActivos</td>
+                                    <td class="text-end tabular-nums">@row.CitasProgramadas</td>
+                                    <td class="text-end tabular-nums">@row.AtencionesRealizadas</td>
+                                    <td class="text-end tabular-nums fw-semibold">Bs @row.IngresosBob.ToString("N2")</td>
+                                    <td class="text-end tabular-nums">Bs @row.SaldoPendienteTotalBob.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
 </div>

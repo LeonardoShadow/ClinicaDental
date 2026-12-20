@@ -682,7 +682,39 @@ a:hover {
         padding: 1.5rem !important;
     }
 
-    .cd-no-print {
+    .cd-no-print,
+    .no-print {
         display: none !important;
     }
+
+    [data-testid="report09-results"],
+    [data-testid="report09-results"] * {
+        visibility: visible;
+    }
+}
+
+/* ============================================================================
+   Fase 9 — ApexCharts soporte Modo Claro / Modo Oscuro
+   ============================================================================ */
+.apexcharts-canvas text,
+.apexcharts-legend-text {
+    fill: var(--text-secondary) !important;
+    color: var(--text-secondary) !important;
+}
+
+.apexcharts-tooltip {
+    background: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-subtle) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.apexcharts-tooltip-title {
+    background: var(--bg-surface-alt) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    color: var(--text-primary) !important;
+}
+
+.apexcharts-gridline {
+    stroke: var(--border-subtle) !important;
 }

@@ -1,0 +1,226 @@
+@page "/admin/profesionales"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
+
+<PageTitle>@Localizer["Admin_ProfServ_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="admin-profesionales-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-success mb-2">@Localizer["Role_ADMINISTRADOR"] · RN-03 / RN-05</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_ProfServ_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_ProfServ_Subtitle"]</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="button" class="btn-cd-primary btn-sm" @onclick="StartNewService" disabled="@IsProcessing">
+                    @Localizer["Admin_ProfServ_NewService"]
+                </button>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadDataAsync" disabled="@IsLoading">
+                    @Localizer["Common_Refresh"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="admin-profserv-error">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-12 col-xl-7">
+                <div class="cd-surface p-4 h-100">
+                    <h2 class="h5 fw-bold mb-3">@Localizer["Admin_ProfServ_CatalogTitle"] (@Servicios.Count)</h2>
+                    @if (Servicios.Count == 0)
+                    {
+                        <p class="cd-text-secondary mb-0">@Localizer["Admin_ProfServ_NoServices"]</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0" data-testid="admin-services-table">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Admin_ProfServ_ColCode"]</th>
+                                        <th>@Localizer["Admin_ProfServ_ColName"]</th>
+                                        <th>@Localizer["Admin_ProfServ_ColArea"]</th>
+                                        <th class="text-end">@Localizer["Admin_ProfServ_ColDuration"]</th>
+                                        <th class="text-end">@Localizer["Admin_ProfServ_ColPrice"]</th>
+                                        <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                        <th class="text-end">@Localizer["Common_Actions"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var servicio in Servicios)
+                                    {
+                                        <tr>
+                                            <td class="tabular-nums small fw-semibold">@servicio.Codigo</td>
+                                            <td>
+                                                <div class="fw-semibold">@servicio.Nombre</div>
+                                                @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
+                                                {
+                                                    <div class="small cd-text-secondary">@servicio.Descripcion</div>
+                                                }
+                                            </td>
+                                            <td><StatusBadge AreaAtencion="servicio.AreaAtencion" /></td>
+                                            <td class="text-end tabular-nums">@servicio.DuracionMinutos min</td>
+                                            <td class="text-end tabular-nums fw-semibold">Bs @servicio.PrecioReferencial.ToString("N2")</td>
+                                            <td>
+                                                <span class="cd-badge @(servicio.Activo ? "cd-badge-success" : "cd-badge-neutral")">
+                                                    @(servicio.Activo ? Localizer["Admin_Common_Active"] : Localizer["Admin_Common_Inactive"])
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button"
+                                                        class="btn-cd-outline btn-sm"
+                                                        @onclick="() => EditService(servicio)">
+                                                    @Localizer["Common_Edit"]
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+                <div class="cd-surface p-4 h-100" data-testid="admin-service-form">
+                    <h2 class="h5 fw-bold mb-3">
+                        @(EditingServiceId.HasValue ? Localizer["Admin_ProfServ_EditService"] : Localizer["Admin_ProfServ_NewService"])
+                    </h2>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-sm-5">
+                            <label class="form-label" for="srv-codigo">@Localizer["Admin_ProfServ_ColCode"]</label>
+                            <input id="srv-codigo" type="text" class="form-control" maxlength="30" @bind="ServiceCodigo" />
+                        </div>
+                        <div class="col-12 col-sm-7">
+                            <label class="form-label" for="srv-area">@Localizer["Admin_ProfServ_ColArea"]</label>
+                            <select id="srv-area" class="form-select" @bind="ServiceArea">
+                                @foreach (var area in Enum.GetValues<AreaAtencion>())
+                                {
+                                    <option value="@area">@Localizer[$"Area_{area.ToDbValue()}"]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="srv-nombre">@Localizer["Admin_ProfServ_ColName"]</label>
+                            <input id="srv-nombre" type="text" class="form-control" maxlength="140" @bind="ServiceNombre" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="srv-desc">@Localizer["Billing_ItemDescription"]</label>
+                            <textarea id="srv-desc" class="form-control" rows="2" maxlength="500" @bind="ServiceDescripcion"></textarea>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="srv-duracion">@Localizer["Admin_ProfServ_ColDuration"] (min)</label>
+                            <input id="srv-duracion" type="number" class="form-control" min="5" max="480" step="5" @bind="ServiceDuracionMinutos" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="srv-precio">@Localizer["Admin_ProfServ_ColPrice"] (BOB)</label>
+                            <input id="srv-precio" type="number" class="form-control" min="0" step="0.50" @bind="ServicePrecio" />
+                        </div>
+                        <div class="col-12 d-flex flex-column gap-2">
+                            <div class="form-check">
+                                <input id="srv-consent" type="checkbox" class="form-check-input" @bind="ServiceRequiereConsentimiento" />
+                                <label class="form-check-label" for="srv-consent">@Localizer["Admin_ProfServ_RequiresConsent"]</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="srv-visible" type="checkbox" class="form-check-input" @bind="ServiceVisiblePortal" />
+                                <label class="form-check-label" for="srv-visible">@Localizer["Admin_ProfServ_VisiblePortal"]</label>
+                            </div>
+                            <div class="form-check">
+                                <input id="srv-activo" type="checkbox" class="form-check-input" @bind="ServiceActivo" />
+                                <label class="form-check-label" for="srv-activo">@Localizer["Admin_Common_Active"]</label>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex gap-2 pt-2">
+                            <button type="button"
+                                    class="btn-cd-primary"
+                                    disabled="@IsProcessing"
+                                    data-testid="save-service-btn"
+                                    @onclick="SaveServiceAsync">
+                                @Localizer["Common_Save"]
+                            </button>
+                            @if (EditingServiceId.HasValue)
+                            {
+                                <button type="button" class="btn-cd-outline" @onclick="StartNewService" disabled="@IsProcessing">
+                                    @Localizer["Common_Cancel"]
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cd-surface p-4" data-testid="admin-prof-service-matrix">
+            <h2 class="h5 fw-bold mb-1">@Localizer["Admin_ProfServ_MatrixTitle"]</h2>
+            <p class="cd-text-secondary small mb-3">@Localizer["Admin_ProfServ_MatrixSubtitle"]</p>
+
+            @if (Profesionales.Count == 0 || Servicios.Count == 0)
+            {
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_ProfServ_NoMatrixData"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                @foreach (var servicio in Servicios.Where(s => s.Activo))
+                                {
+                                    <th class="text-center small">
+                                        <div>@servicio.Codigo</div>
+                                        <div class="fw-normal cd-text-secondary">@servicio.Nombre</div>
+                                    </th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var prof in Profesionales)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="d-inline-block rounded-circle"
+                                                  style="width: 12px; height: 12px; background-color: @(prof.ColorAgenda ?? "#0F766E");"></span>
+                                            <div>
+                                                <div class="fw-semibold">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</div>
+                                                <div class="small cd-text-secondary">
+                                                    @(prof.EspecialidadPrincipal?.Nombre ?? "—") · @prof.MatriculaProfesional
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    @foreach (var servicio in Servicios.Where(s => s.Activo))
+                                    {
+                                        bool enabled = IsServiceEnabledForProfessional(prof, servicio.Id);
+                                        <td class="text-center">
+                                            <input type="checkbox"
+                                                   class="form-check-input"
+                                                   checked="@enabled"
+                                                   disabled="@IsProcessing"
+                                                   aria-label="@($"{prof.Empleado?.NombreCompleto} - {servicio.Nombre}")"
+                                                   @onchange="e => ToggleProfessionalServiceAsync(prof.Id, servicio.Id, e)" />
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+</div>

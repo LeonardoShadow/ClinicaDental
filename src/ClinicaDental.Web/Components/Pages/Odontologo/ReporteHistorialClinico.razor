@@ -1,0 +1,138 @@
+@page "/clinico/reporte-historial"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
+
+<PageTitle>@Localizer["Clin_Report09_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="clinico-reporte09-page">
+    <div class="cd-surface p-4 no-print">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-info mb-2">RN-08 · @Localizer["Role_ODONTOLOGO"] · R09</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Clin_Report09_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Clin_Report09_Subtitle"]</p>
+            </div>
+            @if (Rows.Count > 0)
+            {
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn-cd-primary btn-sm" @onclick="ExportCsvAsync" data-testid="report09-export-csv">
+                        @Localizer["Admin_Reports_ExportCsv"]
+                    </button>
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="PrintAsync">
+                        @Localizer["Clin_Report09_Print"]
+                    </button>
+                </div>
+            }
+        </div>
+
+        <div class="row g-3 mt-3 align-items-end">
+            <div class="col-12 col-md-5">
+                <label class="form-label" for="r09-search">@Localizer["Clin_Agenda_QuickPatientLookup"]</label>
+                <div class="input-group input-group-sm">
+                    <input id="r09-search"
+                           type="search"
+                           class="form-control"
+                           placeholder="@Localizer["Sec_Patients_SearchPlaceholder"]"
+                           @bind="SearchTerm" />
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="SearchPatientsAsync" disabled="@IsSearching">
+                        @Localizer["Common_Search"]
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-md-5">
+                <label class="form-label" for="r09-patient">@Localizer["Sec_Agenda_Patient"]</label>
+                <select id="r09-patient" class="form-select form-select-sm" @bind="SelectedPacienteIdString" data-testid="report09-patient-select">
+                    <option value="">@Localizer["Clin_Report09_SelectPatient"]</option>
+                    @foreach (var paciente in Pacientes)
+                    {
+                        <option value="@paciente.Id">@paciente.NombreCompleto (@paciente.CodigoPaciente)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-12 col-md-2">
+                <button type="button"
+                        class="btn-cd-primary btn-sm w-100"
+                        disabled="@(IsLoading || string.IsNullOrWhiteSpace(SelectedPacienteIdString))"
+                        data-testid="report09-load-btn"
+                        @onclick="LoadHistoryAsync">
+                    @Localizer["Clin_Report09_LoadButton"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (AccessDenied)
+    {
+        <div class="cd-surface p-4 border-danger" role="alert" data-testid="report09-access-denied">
+            <span class="cd-badge cd-badge-danger mb-2">RN-08 · ACCESO RESTRINGIDO</span>
+            <h2 class="h5 fw-bold mb-1">@Localizer["Clin_Record_AccessDeniedTitle"]</h2>
+            <p class="cd-text-secondary mb-0">@(ErrorMessage ?? Localizer["Clin_Record_AccessDeniedMessage"])</p>
+        </div>
+    }
+    else if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (HasLoaded && !AccessDenied)
+    {
+        <div class="cd-surface p-4" data-testid="report09-results">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h5 fw-bold mb-0">@Localizer["Clin_Report09_ResultsTitle"] (@Rows.Count)</h2>
+                @if (Guid.TryParse(SelectedPacienteIdString, out Guid pacId))
+                {
+                    <a href="/clinico/expediente/@pacId" class="btn-cd-outline btn-sm no-print">
+                        @Localizer["Clin_Agenda_OpenRecord"]
+                    </a>
+                }
+            </div>
+
+            @if (Rows.Count == 0)
+            {
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Reports_NoData"]</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R09">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Billing_PaymentDate"]</th>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                <th>@Localizer["Clin_Attention_Reason"]</th>
+                                <th>@Localizer["Clin_Attention_Diagnoses"]</th>
+                                <th>@Localizer["Clin_Attention_Procedures"]</th>
+                                <th>@Localizer["Clin_Attention_NextSuggestedDate"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in Rows)
+                            {
+                                <tr>
+                                    <td class="small tabular-nums text-nowrap">
+                                        <div>@r.FechaAtencion.ToOffset(TimeSpan.FromHours(-4)).ToString("dd/MM/yyyy HH:mm")</div>
+                                        <div class="cd-text-secondary">@r.NumeroExpediente</div>
+                                    </td>
+                                    <td class="fw-semibold">@r.Odontologo</td>
+                                    <td class="small">
+                                        <div class="fw-semibold">@r.MotivoConsulta</div>
+                                        <div class="cd-text-secondary">@r.EvaluacionClinica</div>
+                                    </td>
+                                    <td class="small">@(string.IsNullOrWhiteSpace(r.DiagnosticosResumen) ? "—" : r.DiagnosticosResumen)</td>
+                                    <td class="small">@(string.IsNullOrWhiteSpace(r.ProcedimientosResumen) ? "—" : r.ProcedimientosResumen)</td>
+                                    <td class="small tabular-nums">
+                                        @(r.FechaProximaCitaSugerida.HasValue ? r.FechaProximaCitaSugerida.Value.ToString("dd/MM/yyyy") : "—")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+</div>

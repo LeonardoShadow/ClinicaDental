@@ -1,0 +1,198 @@
+@page "/admin/portal"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
+
+<PageTitle>@Localizer["Admin_Portal_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="admin-portal-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-success mb-2">@Localizer["Role_ADMINISTRADOR"]</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_Portal_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Portal_Subtitle"]</p>
+            </div>
+            <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadDataAsync" disabled="@IsLoading">
+                @Localizer["Common_Refresh"]
+            </button>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="admin-portal-error">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        @if (Configuracion is not null)
+        {
+            <div class="cd-surface p-4" data-testid="admin-clinic-config-form">
+                <h2 class="h5 fw-bold mb-3">@Localizer["Admin_Portal_ClinicInfoTitle"]</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="cfg-nombre">@Localizer["Admin_Portal_ClinicName"]</label>
+                        <input id="cfg-nombre" type="text" class="form-control" maxlength="160" @bind="Configuracion.NombreClinica" />
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label" for="cfg-tz">@Localizer["Admin_Portal_Timezone"]</label>
+                        <input id="cfg-tz" type="text" class="form-control" maxlength="60" @bind="Configuracion.ZonaHoraria" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label" for="cfg-cancel">@Localizer["Admin_Portal_CancelPolicyHours"]</label>
+                        <input id="cfg-cancel" type="number" class="form-control" min="0" max="168" @bind="Configuracion.PoliticaCancelacionHoras" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="cfg-dir">@Localizer["Patient_Address"]</label>
+                        <input id="cfg-dir" type="text" class="form-control" maxlength="250" @bind="Configuracion.Direccion" />
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label" for="cfg-tel">@Localizer["Auth_Phone"]</label>
+                        <input id="cfg-tel" type="text" class="form-control" maxlength="40" @bind="Configuracion.TelefonoContacto" />
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label" for="cfg-wa">WhatsApp</label>
+                        <input id="cfg-wa" type="text" class="form-control" maxlength="40" @bind="Configuracion.WhatsappContacto" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="cfg-email">@Localizer["Auth_Email"]</label>
+                        <input id="cfg-email" type="email" class="form-control" maxlength="160" @bind="Configuracion.EmailContacto" />
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <label class="form-label" for="cfg-horario">@Localizer["Admin_Portal_HoursText"]</label>
+                        <input id="cfg-horario" type="text" class="form-control" maxlength="250" @bind="Configuracion.HorarioAtencionTexto" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label class="form-label" for="cfg-slot">@Localizer["Admin_Portal_SlotInterval"] (min)</label>
+                        <input id="cfg-slot" type="number" class="form-control" min="5" max="60" step="5" @bind="Configuracion.IntervaloSlotMinutos" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="cfg-desc">@Localizer["Admin_Portal_InstitutionalDesc"]</label>
+                        <textarea id="cfg-desc" class="form-control" rows="3" @bind="Configuracion.DescripcionInstitucional"></textarea>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="cfg-ped">@Localizer["Admin_Portal_PediatricSection"]</label>
+                        <textarea id="cfg-ped" class="form-control" rows="3" @bind="Configuracion.SeccionOdontopediatria"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="button"
+                                class="btn-cd-primary"
+                                disabled="@IsProcessing"
+                                data-testid="save-clinic-config-btn"
+                                @onclick="SaveConfiguracionAsync">
+                            @Localizer["Admin_Portal_SaveConfigButton"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-7">
+                <div class="cd-surface p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 fw-bold mb-0">@Localizer["Admin_Portal_BlocksTitle"] (@Contenidos.Count)</h2>
+                        <button type="button" class="btn-cd-outline btn-sm" @onclick="StartNewBlock">
+                            @Localizer["Admin_Portal_NewBlock"]
+                        </button>
+                    </div>
+
+                    @if (Contenidos.Count == 0)
+                    {
+                        <p class="cd-text-secondary mb-0">@Localizer["Admin_Portal_NoBlocks"]</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0" data-testid="admin-portal-blocks-table">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Admin_Portal_ColKey"]</th>
+                                        <th>@Localizer["Admin_Portal_ColTitle"]</th>
+                                        <th class="text-end">@Localizer["Admin_Portal_ColOrder"]</th>
+                                        <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                        <th class="text-end">@Localizer["Common_Actions"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var bloque in Contenidos)
+                                    {
+                                        <tr>
+                                            <td class="small fw-semibold tabular-nums">@bloque.Clave</td>
+                                            <td>
+                                                <div class="fw-semibold">@bloque.Titulo</div>
+                                                <div class="small cd-text-secondary text-truncate" style="max-width: 280px;">@bloque.Contenido</div>
+                                            </td>
+                                            <td class="text-end tabular-nums">@bloque.Orden</td>
+                                            <td>
+                                                <span class="cd-badge @(bloque.Activo ? "cd-badge-success" : "cd-badge-neutral")">
+                                                    @(GetBlockStatusLabel(bloque.Activo))
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button" class="btn-cd-outline btn-sm" @onclick="() => EditBlock(bloque)">
+                                                    @Localizer["Common_Edit"]
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+                <div class="cd-surface p-4 h-100" data-testid="admin-portal-block-form">
+                    <h2 class="h5 fw-bold mb-3">
+                        @(EditingBlockId.HasValue ? Localizer["Admin_Portal_EditBlock"] : Localizer["Admin_Portal_NewBlock"])
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-8">
+                            <label class="form-label" for="blk-clave">@Localizer["Admin_Portal_ColKey"]</label>
+                            <input id="blk-clave" type="text" class="form-control" maxlength="60" @bind="BlockClave" />
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label" for="blk-orden">@Localizer["Admin_Portal_ColOrder"]</label>
+                            <input id="blk-orden" type="number" class="form-control" min="0" max="999" @bind="BlockOrden" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="blk-titulo">@Localizer["Admin_Portal_ColTitle"]</label>
+                            <input id="blk-titulo" type="text" class="form-control" maxlength="160" @bind="BlockTitulo" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="blk-contenido">@Localizer["Admin_Portal_ColBody"]</label>
+                            <textarea id="blk-contenido" class="form-control" rows="4" @bind="BlockContenido"></textarea>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input id="blk-activo" type="checkbox" class="form-check-input" @bind="BlockActivo" />
+                                <label class="form-check-label" for="blk-activo">@Localizer["Admin_Common_Active"]</label>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex gap-2">
+                            <button type="button"
+                                    class="btn-cd-primary"
+                                    disabled="@IsProcessing"
+                                    data-testid="save-portal-block-btn"
+                                    @onclick="SaveBlockAsync">
+                                @Localizer["Common_Save"]
+                            </button>
+                            @if (EditingBlockId.HasValue)
+                            {
+                                <button type="button" class="btn-cd-outline" @onclick="StartNewBlock" disabled="@IsProcessing">
+                                    @Localizer["Common_Cancel"]
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

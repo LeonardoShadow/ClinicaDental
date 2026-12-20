@@ -4,6 +4,32 @@ namespace ClinicaDental.Application.Abstractions.Persistence;
 
 public interface IAdminRepository
 {
+    Task<IReadOnlyList<Profesional>> GetProfesionalesAdminAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ServicioOdontologico>> GetServiciosAdminAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<HorarioLaboral>> GetHorariosLaboralesAdminAsync(
+        Guid? profesionalId = null,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<BloqueoAgenda>> GetBloqueosAgendaAdminAsync(
+        Guid? profesionalId = null,
+        CancellationToken cancellationToken = default);
+
+    Task<BloqueoAgenda> SetBloqueoEstadoAsync(
+        Guid bloqueoId,
+        bool activo,
+        Guid? updatedBy,
+        CancellationToken cancellationToken = default);
+
+    Task<ConfiguracionClinica?> GetConfiguracionClinicaAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<ContenidoPortal>> GetContenidosPortalAdminAsync(
+        CancellationToken cancellationToken = default);
+
     Task<ServicioOdontologico> UpsertServicioAsync(
         ServicioOdontologico servicio,
         CancellationToken cancellationToken = default);

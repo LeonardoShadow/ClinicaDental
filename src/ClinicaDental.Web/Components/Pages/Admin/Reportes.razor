@@ -1,0 +1,447 @@
+@page "/admin/reportes"
+@page "/recepcion/reportes"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireCajaActiva)]
+
+<PageTitle>@Localizer["Admin_Reports_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="admin-reportes-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-info mb-2">@ActiveRoleLabel · BI &amp; CSV</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_Reports_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Reports_Subtitle"]</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button"
+                        class="btn-cd-primary btn-sm"
+                        disabled="@(IsLoading || CurrentRowCount == 0)"
+                        data-testid="export-csv-btn"
+                        @onclick="ExportCurrentCsvAsync">
+                    @Localizer["Admin_Reports_ExportCsv"]
+                </button>
+                <button type="button"
+                        class="btn-cd-outline btn-sm"
+                        disabled="@IsLoading"
+                        @onclick="LoadSelectedReportAsync">
+                    @Localizer["Common_Refresh"]
+                </button>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3 mb-0 py-2 small" role="status" data-testid="report09-rn08-notice">
+            <strong>RN-08:</strong> @Localizer["Admin_Reports_Report09ClinicalOnly"]
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3" role="tablist" aria-label="@Localizer["Admin_Reports_Title"]" data-testid="report-selector-tabs">
+            @foreach (var tab in ReportTabs)
+            {
+                bool active = SelectedReportCode == tab.Code;
+                <button type="button"
+                        role="tab"
+                        aria-selected="@active"
+                        class="@(active ? "btn-cd-primary btn-sm" : "btn-cd-outline btn-sm")"
+                        data-testid="tab-@tab.Code"
+                        @onclick="() => SelectReportAsync(tab.Code)">
+                    @tab.Code · @Localizer[tab.LabelKey]
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="cd-surface p-4" data-testid="report-filters-panel">
+        <div class="row g-3 align-items-end">
+            @if (UsesDateRange)
+            {
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="rep-desde">@Localizer["Admin_Reports_FilterFrom"]</label>
+                    <input id="rep-desde"
+                           type="date"
+                           class="form-control form-control-sm"
+                           value="@DesdeString"
+                           @onchange="e => DesdeString = e.Value?.ToString() ?? string.Empty" />
+                </div>
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="rep-hasta">@Localizer["Admin_Reports_FilterTo"]</label>
+                    <input id="rep-hasta"
+                           type="date"
+                           class="form-control form-control-sm"
+                           value="@HastaString"
+                           @onchange="e => HastaString = e.Value?.ToString() ?? string.Empty" />
+                </div>
+            }
+
+            @if (UsesMonthFilter)
+            {
+                <div class="col-6 col-md-3">
+                    <label class="form-label" for="rep-mes">@Localizer["Admin_Dash_FilterMonth"]</label>
+                    <input id="rep-mes"
+                           type="month"
+                           class="form-control form-control-sm"
+                           value="@PeriodoMesString"
+                           @onchange="e => PeriodoMesString = e.Value?.ToString() ?? string.Empty" />
+                </div>
+            }
+
+            @if (UsesProfessionalFilter)
+            {
+                <div class="col-12 col-md-3">
+                    <label class="form-label" for="rep-prof">@Localizer["Booking_Professional"]</label>
+                    <select id="rep-prof" class="form-select form-select-sm" @bind="ProfesionalIdString">
+                        <option value="">@Localizer["Sec_Agenda_AllProfessionals"]</option>
+                        @foreach (var prof in Profesionales)
+                        {
+                            <option value="@prof.Id">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</option>
+                        }
+                    </select>
+                </div>
+            }
+
+            @if (UsesAreaFilter)
+            {
+                <div class="col-12 col-md-3">
+                    <label class="form-label" for="rep-area">@Localizer["Admin_ProfServ_ColArea"]</label>
+                    <select id="rep-area" class="form-select form-select-sm" @bind="AreaFilterString">
+                        <option value="">@Localizer["Common_All"]</option>
+                        @foreach (var area in Enum.GetValues<AreaAtencion>())
+                        {
+                            <option value="@area">@Localizer[$"Area_{area.ToDbValue()}"]</option>
+                        }
+                    </select>
+                </div>
+            }
+
+            @if (UsesPaymentMethodFilter)
+            {
+                <div class="col-12 col-md-3">
+                    <label class="form-label" for="rep-metodo">@Localizer["Billing_PaymentMethod"]</label>
+                    <select id="rep-metodo" class="form-select form-select-sm" @bind="MetodoPagoFilterString">
+                        <option value="">@Localizer["Common_All"]</option>
+                        @foreach (var metodo in Enum.GetValues<MetodoPago>())
+                        {
+                            <option value="@metodo">@Localizer[$"PaymentMethod_{metodo.ToDbValue()}"]</option>
+                        }
+                    </select>
+                </div>
+            }
+
+            <div class="col-auto d-flex gap-2">
+                <button type="button"
+                        class="btn-cd-primary btn-sm"
+                        disabled="@IsLoading"
+                        data-testid="apply-report-filters-btn"
+                        @onclick="LoadSelectedReportAsync">
+                    @Localizer["Admin_Reports_ApplyFilters"]
+                </button>
+                <button type="button"
+                        class="btn-cd-outline btn-sm"
+                        disabled="@IsLoading"
+                        @onclick="ClearFiltersAsync">
+                    @Localizer["Admin_Reports_ClearFilters"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="reportes-error">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        @if (ChartData.Count > 0)
+        {
+            <div class="cd-surface p-4" data-testid="report-chart-panel">
+                <h2 class="h6 fw-bold mb-3">@CurrentReportTitle</h2>
+                <ApexChart @key="ChartRenderKey"
+                           TItem="Dashboard.ChartDatum"
+                           Title=""
+                           Options="CurrentChartOptions"
+                           Height="270">
+                    <ApexPointSeries TItem="Dashboard.ChartDatum"
+                                     Items="ChartData"
+                                     Name="@ChartSeriesLabel"
+                                     SeriesType="SeriesType.Bar"
+                                     XValue="@(e => e.Label)"
+                                     YValue="@(e => e.Value)" />
+                </ApexChart>
+            </div>
+        }
+
+        <div class="cd-surface p-4" data-testid="report-table-panel">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h2 class="h5 fw-bold mb-0">@CurrentReportTitle (@CurrentRowCount)</h2>
+                @if (!string.IsNullOrWhiteSpace(SummaryBadgeText))
+                {
+                    <span class="cd-badge cd-badge-success tabular-nums" data-testid="report-summary-badge">@SummaryBadgeText</span>
+                }
+            </div>
+
+            @if (CurrentRowCount == 0)
+            {
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Reports_NoData"]</p>
+            }
+            else if (SelectedReportCode == "R01")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R01">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Date"]</th>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                <th>@Localizer["Portal_Specialty"]</th>
+                                <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColCount"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R01Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums">@r.FechaLocal.ToString("dd/MM/yyyy")</td>
+                                    <td class="fw-semibold">@r.Odontologo</td>
+                                    <td>@r.Especialidad</td>
+                                    <td><span class="cd-badge cd-badge-info">@r.Estado</span></td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.CantidadCitas</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R02")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R02">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                <th>@Localizer["Portal_Specialty"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiCompleted"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColUniquePatients"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R02Rows)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@r.Odontologo</td>
+                                    <td>@r.Especialidad</td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.TotalAtencionesRealizadas</td>
+                                    <td class="text-end tabular-nums">@r.PacientesUnicosAtendidos</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R03")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R03">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Admin_ProfServ_ColCode"]</th>
+                                <th>@Localizer["Booking_Service"]</th>
+                                <th>@Localizer["Admin_ProfServ_ColArea"]</th>
+                                <th class="text-end">@Localizer["Admin_ProfServ_ColPrice"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColRequests"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiCompleted"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColCancelled"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R03Rows)
+                            {
+                                <tr>
+                                    <td class="small tabular-nums">@r.Codigo</td>
+                                    <td class="fw-semibold">@r.Servicio</td>
+                                    <td><span class="cd-badge cd-badge-neutral">@r.AreaAtencion</span></td>
+                                    <td class="text-end tabular-nums">Bs @r.PrecioReferencial.ToString("N2")</td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.TotalSolicitudes</td>
+                                    <td class="text-end tabular-nums text-success">@r.TotalFinalizadas</td>
+                                    <td class="text-end tabular-nums text-danger">@r.TotalCanceladas</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R04")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R04">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Date"]</th>
+                                <th>@Localizer["Billing_PaymentMethod"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColPaymentsCount"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiIncomeBob"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R04Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums">@r.FechaLocal.ToString("dd/MM/yyyy")</td>
+                                    <td><span class="cd-badge cd-badge-info">@LocalizePaymentMethod(r.MetodoPago)</span></td>
+                                    <td class="text-end tabular-nums">@r.CantidadPagos</td>
+                                    <td class="text-end tabular-nums fw-semibold">Bs @r.TotalIngresos.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R05")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R05">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Billing_AccountNumber"]</th>
+                                <th>@Localizer["Sec_Agenda_Patient"]</th>
+                                <th>@Localizer["Auth_Phone"]</th>
+                                <th class="text-end">@Localizer["Billing_NetTotal"]</th>
+                                <th class="text-end">@Localizer["Billing_AccumulatedPaid"]</th>
+                                <th class="text-end">@Localizer["Billing_RemainingBalance"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R05Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums fw-semibold">@r.NumeroCuenta</td>
+                                    <td>
+                                        <div class="fw-semibold">@r.Paciente</div>
+                                        <div class="small cd-text-secondary tabular-nums">@r.CodigoPaciente</div>
+                                    </td>
+                                    <td class="small tabular-nums">@(r.Telefono ?? "—")</td>
+                                    <td class="text-end tabular-nums">Bs @r.TotalNeto.ToString("N2")</td>
+                                    <td class="text-end tabular-nums">Bs @r.TotalPagado.ToString("N2")</td>
+                                    <td class="text-end tabular-nums fw-bold text-warning">Bs @r.SaldoPendiente.ToString("N2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R06")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R06">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Date"]</th>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColCount"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R06Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums">@r.FechaLocal.ToString("dd/MM/yyyy")</td>
+                                    <td class="fw-semibold">@r.Odontologo</td>
+                                    <td><span class="cd-badge cd-badge-danger">@r.Estado</span></td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.Cantidad</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R07")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R07">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Date"]</th>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                <th>@Localizer["Booking_Service"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColPediatricVisits"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColUniquePatients"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R07Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums">@r.FechaLocal.ToString("dd/MM/yyyy")</td>
+                                    <td class="fw-semibold">@r.Odontologo</td>
+                                    <td>@r.Servicio</td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.AtencionesInfantiles</td>
+                                    <td class="text-end tabular-nums">@r.PacientesInfantilesUnicos</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R08")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R08">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Admin_Reports_ColMonth"]</th>
+                                <th>@Localizer["Admin_Reports_ColChannel"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiScheduled"]</th>
+                                <th class="text-end">@Localizer["Admin_Dash_KpiCompleted"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColCancelled"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R08Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums">@r.PeriodoMes.ToString("yyyy-MM")</td>
+                                    <td><span class="cd-badge cd-badge-info">@LocalizeChannel(r.CanalReserva)</span></td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.TotalCitas</td>
+                                    <td class="text-end tabular-nums text-success">@r.CitasFinalizadas</td>
+                                    <td class="text-end tabular-nums text-danger">@r.CitasCanceladas</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else if (SelectedReportCode == "R10")
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0" data-testid="table-R10">
+                        <thead>
+                            <tr>
+                                <th>@Localizer["Booking_Date"]</th>
+                                <th>@Localizer["Booking_Professional"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColAvailMin"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColBookedMin"]</th>
+                                <th class="text-end">@Localizer["Admin_Reports_ColOccupancyPct"]</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var r in R10Rows)
+                            {
+                                <tr>
+                                    <td class="tabular-nums">@r.Fecha.ToString("dd/MM/yyyy")</td>
+                                    <td class="fw-semibold">@r.Odontologo</td>
+                                    <td class="text-end tabular-nums">@r.MinutosDisponibles.ToString("N0") min</td>
+                                    <td class="text-end tabular-nums">@r.MinutosReservados.ToString("N0") min</td>
+                                    <td class="text-end tabular-nums fw-semibold">@r.PorcentajeOcupacion.ToString("N1")%</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    }
+</div>
