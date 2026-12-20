@@ -1,0 +1,231 @@
+@page "/recepcion/pacientes"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireSecretariaActiva)]
+
+<PageTitle>@Localizer["Sec_Patients_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="secretaria-pacientes-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Sec_Patients_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Sec_Patients_Subtitle"]</p>
+            </div>
+            <button type="button"
+                    class="btn-cd-primary btn-sm"
+                    @onclick="StartCreate"
+                    data-testid="btn-nuevo-paciente">
+                @Localizer["Sec_Patients_NewButton"]
+            </button>
+        </div>
+
+        <div class="row g-3 mt-3 align-items-end">
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="pac-search">@Localizer["Common_Search"]</label>
+                <div class="input-group">
+                    <input id="pac-search"
+                           type="text"
+                           class="form-control"
+                           placeholder="@Localizer["Sec_Patients_SearchPlaceholder"]"
+                           @bind="SearchTerm" />
+                    <button type="button" class="btn-cd-outline" @onclick="SearchAsync" disabled="@IsLoading">
+                        @Localizer["Common_Search"]
+                    </button>
+                </div>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="@GetFilterCss(null)" @onclick="() => SetMinorFilterAsync(null)">
+                        @Localizer["Sec_Patients_FilterAll"]
+                    </button>
+                    <button type="button" class="@GetFilterCss(false)" @onclick="() => SetMinorFilterAsync(false)">
+                        @Localizer["Sec_Patients_FilterAdults"]
+                    </button>
+                    <button type="button" class="@GetFilterCss(true)" @onclick="() => SetMinorFilterAsync(true)">
+                        @Localizer["Sec_Patients_FilterMinors"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="pacientes-error">@ErrorMessage</div>
+    }
+
+    @if (IsFormVisible)
+    {
+        <div class="cd-surface p-4" data-testid="paciente-form-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">
+                    @(EditingPacienteId.HasValue ? Localizer["Sec_Patients_EditHeading"] : Localizer["Sec_Patients_CreateHeading"])
+                </h2>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="CloseForm">
+                    @Localizer["Common_Cancel"]
+                </button>
+            </div>
+
+            <EditForm Model="FormModel" OnValidSubmit="SaveAsync">
+                <DataAnnotationsValidator />
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="pac-nombres">@Localizer["Patient_FirstName"]</label>
+                        <InputText id="pac-nombres" class="form-control" @bind-Value="FormModel.Nombres" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="pac-apellidos">@Localizer["Patient_LastName"]</label>
+                        <InputText id="pac-apellidos" class="form-control" @bind-Value="FormModel.Apellidos" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="pac-dob">@Localizer["Patient_BirthDate"]</label>
+                        <InputDate id="pac-dob" class="form-control" @bind-Value="FormModel.FechaNacimiento" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="pac-doc">@Localizer["Patient_DocumentId"]</label>
+                        <InputText id="pac-doc" class="form-control" @bind-Value="FormModel.DocumentoIdentidad" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="pac-sexo">@Localizer["Patient_Sex"]</label>
+                        <InputSelect id="pac-sexo" class="form-select" @bind-Value="FormModel.Sexo">
+                            <option value="">@Localizer["Common_SelectOption"]</option>
+                            @foreach (var sexo in Enum.GetValues<SexoPaciente>())
+                            {
+                                <option value="@sexo">@sexo</option>
+                            }
+                        </InputSelect>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="pac-tel">@Localizer["Patient_Phone"]</label>
+                        <InputText id="pac-tel" class="form-control" @bind-Value="FormModel.Telefono" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="pac-email">@Localizer["Auth_Email"]</label>
+                        <InputText id="pac-email" class="form-control" @bind-Value="FormModel.Email" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="pac-dir">@Localizer["Patient_Address"]</label>
+                        <InputText id="pac-dir" class="form-control" @bind-Value="FormModel.Direccion" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="pac-emerg-nom">@Localizer["Patient_EmergencyName"]</label>
+                        <InputText id="pac-emerg-nom" class="form-control" @bind-Value="FormModel.ContactoEmergenciaNombre" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="pac-emerg-tel">@Localizer["Patient_EmergencyPhone"]</label>
+                        <InputText id="pac-emerg-tel" class="form-control" @bind-Value="FormModel.ContactoEmergenciaTelefono" />
+                    </div>
+                </div>
+
+                @if (!EditingPacienteId.HasValue && IsFormMinor)
+                {
+                    <div class="cd-pediatric-callout p-3 mt-4" data-testid="tutor-section-rn06">
+                        <h3 class="h6 fw-bold mb-2">@Localizer["Sec_Patients_TutorSectionTitle"]</h3>
+                        <p class="small cd-text-secondary mb-3">@Localizer["Sec_Patients_TutorSectionHelp"]</p>
+
+                        <div class="row g-3">
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="tut-nombres">@Localizer["Sec_Patients_TutorFirstName"]</label>
+                                <InputText id="tut-nombres" class="form-control" @bind-Value="FormModel.TutorNombres" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="tut-apellidos">@Localizer["Sec_Patients_TutorLastName"]</label>
+                                <InputText id="tut-apellidos" class="form-control" @bind-Value="FormModel.TutorApellidos" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="tut-parentesco">@Localizer["Patient_Relationship"]</label>
+                                <InputSelect id="tut-parentesco" class="form-select" @bind-Value="FormModel.TutorParentesco">
+                                    @foreach (var p in Enum.GetValues<ParentescoTutor>())
+                                    {
+                                        <option value="@p">@p</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="tut-doc">@Localizer["Patient_DocumentId"]</label>
+                                <InputText id="tut-doc" class="form-control" @bind-Value="FormModel.TutorDocumento" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="tut-tel">@Localizer["Patient_Phone"]</label>
+                                <InputText id="tut-tel" class="form-control" @bind-Value="FormModel.TutorTelefono" />
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <label class="form-label" for="tut-email">@Localizer["Auth_Email"]</label>
+                                <InputText id="tut-email" class="form-control" @bind-Value="FormModel.TutorEmail" />
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+                    <button type="button" class="btn-cd-outline" @onclick="CloseForm">@Localizer["Common_Cancel"]</button>
+                    <button type="submit" class="btn-cd-primary" disabled="@IsSaving" data-testid="btn-guardar-paciente">
+                        @(IsSaving ? Localizer["Common_Saving"] : Localizer["Common_Save"])
+                    </button>
+                </div>
+            </EditForm>
+        </div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (Pacientes.Count == 0)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Sec_Patients_Empty"]</div>
+    }
+    else
+    {
+        <div class="cd-surface p-0 overflow-hidden">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" data-testid="pacientes-table">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Sec_Patients_ColCode"]</th>
+                            <th>@Localizer["Sec_Patients_ColName"]</th>
+                            <th>@Localizer["Patient_DocumentId"]</th>
+                            <th>@Localizer["Patient_BirthDate"]</th>
+                            <th>@Localizer["Patient_Phone"]</th>
+                            <th class="text-end">@Localizer["Common_Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pac in Pacientes)
+                        {
+                            <tr>
+                                <td class="tabular-nums fw-semibold">@pac.CodigoPaciente</td>
+                                <td>
+                                    <div class="fw-semibold">@pac.NombreCompleto</div>
+                                    @if (pac.EsMenor)
+                                    {
+                                        <span class="cd-badge cd-badge-pediatric">@Localizer["Sec_Patients_MinorBadge"]</span>
+                                    }
+                                </td>
+                                <td class="tabular-nums">@(pac.DocumentoIdentidad ?? "—")</td>
+                                <td class="tabular-nums">@pac.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+                                <td class="tabular-nums">@(pac.Telefono ?? "—")</td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
+                                        <button type="button"
+                                                class="btn-cd-outline btn-sm"
+                                                @onclick="() => StartEditAsync(pac.Id)">
+                                            @Localizer["Common_Edit"]
+                                        </button>
+                                        <a href="/recepcion/citas/nueva?pacienteId=@pac.Id" class="btn-cd-outline btn-sm">
+                                            @Localizer["Sec_Agenda_NewAppointment"]
+                                        </a>
+                                        <a href="/recepcion/cobros?pacienteId=@pac.Id" class="btn-cd-outline btn-sm">
+                                            @Localizer["Sec_Agenda_ActionBilling"]
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

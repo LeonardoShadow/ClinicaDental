@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 7 completada (53/71 pasos) — UI Blazor Portal Público, Asistente Reserva 4 pasos y Portal Paciente + 191 tests verdes (166 Unit/bUnit + 25 Integration PG19)
+estado: Fase 8 completada (58/71 pasos) — UI Blazor Interna (Secretaría, Odontólogo Clínico y Pagos BOB) + 197 tests verdes (172 Unit/bUnit + 25 Integration PG19)
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -124,11 +124,11 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 53 — Compuerta Fase 7:** Auditoría de **0 strings quemados**, **0 `@code`**, **0 EF Core en `Web`**, paridad 100 % `.resx` (`es`/`en`/`pt`), **166/166 `UnitTests`** (incl. 9 nuevos `bUnit` Fase 7) + **25/25 `IntegrationTests`** + Release build **0 Warnings / 0 Errors / 0 CVEs** en rama `feat/fase-7-portal-y-paciente`.
 
 ### Fase 8 — UI Blazor Interna: Secretaria + Odontólogo Clínico + Pagos BOB (Pasos 54–58)
-- [ ] **Paso 54:** Construir `Secretaria/AgendaConsolidada.razor(.cs)` y `RecepcionCitas.razor(.cs)` (agenda 3 odontólogos con colores `#2563EB`/`#0D9488`/`#EC4899`, confirmar web Caso 7, flujo `State` y reserva presencial/telefónica).
-- [ ] **Paso 55:** Construir `Secretaria/PacientesTutores.razor(.cs)` (alta/edición de adultos, menores y tutores; cero datos clínicos `RN-08`).
-- [ ] **Paso 56:** Construir `Odontologo/MiAgenda.razor(.cs)` y `ExpedienteClinico.razor(.cs)` (`Iniciar Atención`, antecedentes/alergias, consentimientos, línea de tiempo `vw_reporte_09`, bloqueo por URL directa Caso 12).
-- [ ] **Paso 57:** Construir `Odontologo/RegistrarAtencion.razor(.cs)` (evaluación, diagnósticos CIE + pieza FDI validada, plan, procedimientos, evoluciones, próxima cita y cierre `FINALIZADA`, Caso 9).
-- [ ] **Paso 58:** Construir `Secretaria/CobrosPagos.razor(.cs)` y `ComprobanteModal.razor(.cs)` (`SECRETARIA` y `ADMINISTRADOR`: cuentas, descuentos, abonos parciales BOB en 4 métodos Caso 10 y comprobante imprimible `@media print`).
+- [x] **Paso 54:** Construir `Secretaria/AgendaConsolidada.razor(.cs)` y `RecepcionCitas.razor(.cs)` (agenda 3 odontólogos con colores `#2563EB`/`#0D9488`/`#EC4899`, confirmar web Caso 7, flujo `State` y reserva presencial/telefónica).
+- [x] **Paso 55:** Construir `Secretaria/PacientesTutores.razor(.cs)` (alta/edición de adultos, menores y tutores; cero datos clínicos `RN-08`).
+- [x] **Paso 56:** Construir `Odontologo/MiAgenda.razor(.cs)` y `ExpedienteClinico.razor(.cs)` (`Iniciar Atención`, antecedentes/alergias, consentimientos, línea de tiempo `vw_reporte_09`, bloqueo por URL directa Caso 12).
+- [x] **Paso 57:** Construir `Odontologo/RegistrarAtencion.razor(.cs)` (evaluación, diagnósticos CIE + pieza FDI validada, plan, procedimientos, evoluciones, próxima cita y cierre `FINALIZADA`, Caso 9).
+- [x] **Paso 58:** Construir `Secretaria/CobrosPagos.razor(.cs)` y `ComprobanteModal.razor(.cs)` (`SECRETARIA` y `ADMINISTRADOR`: cuentas, descuentos, abonos parciales BOB en 4 métodos Caso 10 y comprobante imprimible `@media print`). *(Compuerta: 0 `@code`, 0 EF Core en `Web`, paridad 100 % `.resx`, **172/172 `UnitTests`** + **25/25 `IntegrationTests`** + Release build **0 Warnings / 0 Errors / 0 CVEs** en rama `feat/fase-8-ui-interna-y-pagos`).*
 
 ### Fase 9 — UI Blazor: Administración + Dashboard y 10 Reportes `Blazor-ApexCharts` (Pasos 59–61)
 - [ ] **Paso 59:** Construir `Admin/UsuariosRoles`, `ProfesionalesServicios`, `HorariosBloqueos`, `ConfiguracionPortal` y `Auditoria` (sin fuga clínica).

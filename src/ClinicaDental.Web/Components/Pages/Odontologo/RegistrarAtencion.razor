@@ -1,0 +1,231 @@
+@page "/clinico/atencion/{PacienteId:guid}"
+@page "/clinico/atencion/cita/{CitaId:guid}"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
+
+<PageTitle>@Localizer["Clin_Attention_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="registrar-atencion-page">
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (AccessDenied)
+    {
+        <div class="cd-surface p-4 border-danger" role="alert" data-testid="clinical-access-denied">
+            <span class="cd-badge cd-badge-danger mb-2">RN-08 · ACCESO RESTRINGIDO</span>
+            <h1 class="h4 fw-bold mb-2">@Localizer["Clin_Record_AccessDeniedTitle"]</h1>
+            <p class="cd-text-secondary mb-3">@(ErrorMessage ?? Localizer["Clin_Record_AccessDeniedMessage"])</p>
+            <a href="/clinico/agenda" class="btn-cd-primary btn-sm">@Localizer["Clin_Record_BackToAgenda"]</a>
+        </div>
+    }
+    else
+    {
+        <div class="cd-surface p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <span class="cd-badge cd-badge-info mb-2">RN-08 · ODONTOLOGO</span>
+                    <h1 class="h3 fw-bold mb-1">@Localizer["Clin_Attention_Title"]</h1>
+                    <p class="cd-text-secondary mb-0">
+                        @(Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])
+                        @if (CitaActual is not null)
+                        {
+                            <span> · @CitaActual.CodigoReserva · @(CitaActual.Servicio?.Nombre ?? string.Empty)</span>
+                        }
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    @if (ResolvedPacienteId != Guid.Empty)
+                    {
+                        <a href="/clinico/expediente/@ResolvedPacienteId" class="btn-cd-outline btn-sm">
+                            @Localizer["Clin_Agenda_OpenRecord"]
+                        </a>
+                    }
+                    <a href="/clinico/agenda" class="btn-cd-outline btn-sm">@Localizer["Clin_Record_BackToAgenda"]</a>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+        {
+            <div class="alert alert-danger mb-0" role="alert" data-testid="atencion-error">@ErrorMessage</div>
+        }
+
+        <div class="cd-surface p-4 d-flex flex-column gap-4">
+            <div>
+                <h2 class="h5 fw-bold mb-3">@Localizer["Clin_Attention_EvaluationSection"]</h2>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label" for="at-motivo">@Localizer["Clin_Attention_Reason"] *</label>
+                        <input id="at-motivo" type="text" class="form-control" maxlength="500" @bind="MotivoConsulta" />
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="at-eval">@Localizer["Clin_Attention_Evaluation"] *</label>
+                        <textarea id="at-eval" class="form-control" rows="4" @bind="EvaluacionClinica"></textarea>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="at-evo">@Localizer["Clin_Attention_EvolutionObs"]</label>
+                        <textarea id="at-evo" class="form-control" rows="3" @bind="EvolucionObservaciones"></textarea>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="at-ind">@Localizer["Clin_Attention_Instructions"]</label>
+                        <textarea id="at-ind" class="form-control" rows="3" @bind="IndicacionesPaciente"></textarea>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="at-prox">@Localizer["Clin_Attention_NextSuggestedDate"]</label>
+                        <input id="at-prox" type="date" class="form-control" value="@ProximaCitaString" @onchange="HandleProximaCitaChanged" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-top pt-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h2 class="h5 fw-bold mb-0">@Localizer["Clin_Attention_Diagnoses"]</h2>
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="AddDiagnosticoRow" data-testid="btn-add-diagnostico">
+                        + @Localizer["Clin_Attention_AddDiagnosis"]
+                    </button>
+                </div>
+
+                @if (Diagnosticos.Count == 0)
+                {
+                    <p class="small cd-text-secondary mb-0">@Localizer["Clin_Attention_NoDiagnoses"]</p>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-3" data-testid="diagnosticos-list">
+                        @for (int i = 0; i < Diagnosticos.Count; i++)
+                        {
+                            int index = i;
+                            var row = Diagnosticos[index];
+                            <div class="cd-surface-alt p-3">
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-12 col-md-2">
+                                        <label class="form-label small">@Localizer["Clin_Attention_CieCode"]</label>
+                                        <input type="text" class="form-control form-control-sm" maxlength="20" placeholder="K02.1" @bind="row.CodigoCie" />
+                                    </div>
+                                    <div class="col-12 col-md-4">
+                                        <label class="form-label small">@Localizer["Clin_Attention_DiagnosisDesc"] *</label>
+                                        <input type="text" class="form-control form-control-sm" maxlength="300" @bind="row.Descripcion" />
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <label class="form-label small">@Localizer["Clin_Attention_FdiTooth"]</label>
+                                        <input type="number" class="form-control form-control-sm" min="11" max="85" placeholder="11–85" @bind="row.PiezaFdi" />
+                                    </div>
+                                    <div class="col-6 col-md-2">
+                                        <label class="form-label small">@Localizer["Clin_Attention_DiagnosisType"]</label>
+                                        <select class="form-select form-select-sm" @bind="row.Tipo">
+                                            @foreach (var tipo in Enum.GetValues<TipoDiagnostico>())
+                                            {
+                                                <option value="@tipo">@tipo</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-md-2 d-flex justify-content-end">
+                                        <button type="button" class="btn btn-outline-danger btn-sm" @onclick="() => RemoveDiagnosticoRow(index)">
+                                            @Localizer["Common_Remove"]
+                                        </button>
+                                    </div>
+                                </div>
+                                @if (!IsFdiValid(row.PiezaFdi))
+                                {
+                                    <div class="small text-danger mt-1" data-testid="fdi-invalid-warning">
+                                        @Localizer["Clin_Attention_InvalidFdi"]
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="border-top pt-4">
+                <div class="form-check mb-3">
+                    <input id="at-incluir-plan" class="form-check-input" type="checkbox" @bind="IncluirPlanTratamiento" />
+                    <label class="form-check-label fw-semibold" for="at-incluir-plan">
+                        @Localizer["Clin_Attention_IncludePlan"]
+                    </label>
+                </div>
+
+                @if (IncluirPlanTratamiento)
+                {
+                    <div class="cd-surface-alt p-3 d-flex flex-column gap-3" data-testid="plan-tratamiento-panel">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label class="form-label small" for="plan-titulo">@Localizer["Clin_Attention_PlanTitle"] *</label>
+                                <input id="plan-titulo" type="text" class="form-control form-control-sm" maxlength="200" @bind="PlanTitulo" />
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <label class="form-label small" for="plan-desc">@Localizer["Clin_Attention_PlanDescription"]</label>
+                                <input id="plan-desc" type="text" class="form-control form-control-sm" maxlength="500" @bind="PlanDescripcion" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold">@Localizer["Clin_Attention_Procedures"]</span>
+                            <button type="button" class="btn-cd-outline btn-sm" @onclick="AddProcedimientoRow">
+                                + @Localizer["Clin_Attention_AddProcedure"]
+                            </button>
+                        </div>
+
+                        @for (int i = 0; i < Procedimientos.Count; i++)
+                        {
+                            int index = i;
+                            var proc = Procedimientos[index];
+                            <div class="row g-2 align-items-end">
+                                <div class="col-12 col-md-5">
+                                    <label class="form-label small">@Localizer["Sec_Reception_Service"]</label>
+                                    <select class="form-select form-select-sm" @bind="proc.ServicioId">
+                                        <option value="@Guid.Empty">@Localizer["Common_SelectOption"]</option>
+                                        @foreach (var srv in Servicios)
+                                        {
+                                            <option value="@srv.Id">@srv.Nombre</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <label class="form-label small">@Localizer["Clin_Attention_FdiTooth"]</label>
+                                    <input type="number" class="form-control form-control-sm" min="11" max="85" @bind="proc.PiezaFdi" />
+                                </div>
+                                <div class="col-4 col-md-2">
+                                    <label class="form-label small">@Localizer["Billing_Qty"]</label>
+                                    <input type="number" class="form-control form-control-sm" min="1" max="20" @bind="proc.Cantidad" />
+                                </div>
+                                <div class="col-4 col-md-3 d-flex justify-content-end">
+                                    <button type="button" class="btn btn-outline-danger btn-sm" @onclick="() => RemoveProcedimientoRow(index)">
+                                        @Localizer["Common_Remove"]
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="border-top pt-4">
+                <label class="form-label" for="at-nota-adicional">@Localizer["Clin_Record_EvolutionNote"]</label>
+                <textarea id="at-nota-adicional" class="form-control" rows="2" @bind="NotaEvolucionAdicional"></textarea>
+            </div>
+
+            @if (CitaId.HasValue)
+            {
+                <div class="form-check">
+                    <input id="at-finalizar" class="form-check-input" type="checkbox" @bind="FinalizarCita" data-testid="chk-finalizar-cita" />
+                    <label class="form-check-label fw-semibold" for="at-finalizar">
+                        @Localizer["Clin_Attention_FinishAppointment"]
+                    </label>
+                </div>
+            }
+
+            <div class="d-flex justify-content-end gap-2">
+                <a href="/clinico/agenda" class="btn-cd-outline">@Localizer["Common_Cancel"]</a>
+                <button type="button"
+                        class="btn-cd-primary"
+                        disabled="@IsSaving"
+                        @onclick="SubmitAtencionAsync"
+                        data-testid="btn-guardar-atencion">
+                    @(IsSaving ? Localizer["Common_Saving"] : Localizer["Clin_Attention_SaveButton"])
+                </button>
+            </div>
+        </div>
+    }
+</div>
