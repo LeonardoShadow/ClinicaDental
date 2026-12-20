@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 5 completada (40/71 pasos) — Argon2id, Auth Cookie SSR, Rol Activo RN-08, Auditoría RN-13, i18n es/en/pt, Design System + 96 tests verdes (76 Unit/bUnit + 20 Integration PG19)
+estado: Fase 6 completada (48/71 pasos) — Capa Application (State, Strategy, 7 servicios de negocio) + 182 tests verdes (157 Unit/bUnit + 25 Integration PG19 incluyendo Caso 15 concurrencia 25x)
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -107,14 +107,14 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 40:** Construir `PublicLayout`, `InternalLayout`, `NavMenu` filtrado por `active_role`, `ActiveRoleSwitcher`, `ToastContainer`, `ConfirmModal`, `StatusBadge` y páginas `Auth/Login`, `Auth/Registro` y `Auth/AccesoDenegado` (100 % `.razor` + `.razor.cs`). *(Compuerta: 7/7 tests `bUnit` verifican aislamiento del menú en doble rol `RN-08` y componentes comunes; 76/76 Unit + 20/20 Integration verdes, 0 Warnings, 0 CVEs en rama `feat/fase-5-nucleo-transversal`).*
 
 ### Fase 6 — Capa `Application`: Patrones (`State`, `Strategy`) y Servicios de Negocio + Tests (Pasos 41–48)
-- [ ] **Paso 41:** Implementar **Patrón State** (`ICitaState`, los 7 estados concretos y `CitaStateMachine`) sincronizado con `operacion.fn_validar_transicion_cita` (incluyendo reprogramación `CONFIRMADA → PENDIENTE`). *(Compuerta: unit tests matriz 7×7).*
-- [ ] **Paso 42:** Implementar **Patrón Strategy**: `ISlotAvailabilityStrategy` (`EstandarSlotStrategy` + `OdontopediatriaSlotStrategy`) e `IDescuentoStrategy` (`SinDescuento`, `Porcentaje`, `MontoFijo`). *(Compuerta: unit tests casos límite).*
-- [ ] **Paso 43:** Implementar `PortalPublicoService` y `PacienteService` (registro propio y de dependientes menores con vínculo `tutores` + `paciente_tutores` `RN-06`, blindaje BOLA/IDOR `RN-09`). *(Compuerta: Caso 1 + rechazo BOLA/IDOR).*
-- [ ] **Paso 44:** Implementar `CitaService` (slots, creación web/presencial/telefónica `RN-01`..`RN-07`/`RN-15`, flujo de recepción, cancelación respetando `politica_cancelacion_horas`, reprogramación y auditoría). *(Compuerta: Casos 2–8 + test concurrente `Task.WhenAll` de 25 reservas sobre mismo slot → 1 éxito y 24 `HorarioOcupadoException`, Caso 15).*
-- [ ] **Paso 45:** Implementar `ClinicoService` con doble barrera `RN-08` (`active_role == "ODONTOLOGO"` + `fn_profesional_tiene_acceso`), expedientes, consentimientos (tutor en menores), atenciones, diagnósticos CIE/FDI, planes, procedimientos y evoluciones. *(Compuerta: Casos 9 y 12 + cero fuga clínica).*
-- [ ] **Paso 46:** Implementar `PagoService` (cuentas de cobro, ítems, descuentos, abonos parciales/totales BOB en 4 métodos, anulación controlada, comprobante interno y recálculo `RN-10`/`RN-11`). *(Compuerta: Caso 10 exacto Bs 530 − Bs 200 = Bs 330).*
-- [ ] **Paso 47:** Implementar `AdminService` (usuarios/roles sin permiso clínico a Admin, profesionales, servicios, horarios, bloqueos, portal, auditoría) y `ReporteService` (Dashboard + 10 reportes filtrados por `active_role`). *(Compuerta: Casos 11 y 13).*
-- [ ] **Paso 48 — Compuerta Backend:** Corrida completa de `UnitTests` + `IntegrationTests` + revisión estática **CodeRabbit MCP** antes de construir páginas funcionales.
+- [x] **Paso 41:** Implementar **Patrón State** (`ICitaState`, los 7 estados concretos y `CitaStateMachine`) sincronizado con `operacion.fn_validar_transicion_cita` (incluyendo reprogramación `CONFIRMADA → PENDIENTE`). *(Compuerta: unit tests matriz 7×7 — 52/52 verdes).*
+- [x] **Paso 42:** Implementar **Patrón Strategy**: `ISlotAvailabilityStrategy` (`EstandarSlotStrategy` + `OdontopediatriaSlotStrategy`) e `IDescuentoStrategy` (`SinDescuento`, `Porcentaje`, `MontoFijo`). *(Compuerta: unit tests casos límite — 8/8 verdes).*
+- [x] **Paso 43:** Implementar `PortalPublicoService` y `PacienteService` (registro propio y de dependientes menores con vínculo `tutores` + `paciente_tutores` `RN-06`, blindaje BOLA/IDOR `RN-09`). *(Compuerta: Caso 1 + rechazo BOLA/IDOR verdes).*
+- [x] **Paso 44:** Implementar `CitaService` (slots, creación web/presencial/telefónica `RN-01`..`RN-07`/`RN-15`, flujo de recepción, cancelación respetando `politica_cancelacion_horas`, reprogramación y auditoría). *(Compuerta: Casos 2–8 + test concurrente `Task.WhenAll` de 25 reservas sobre mismo slot → 1 éxito y 24 `HorarioOcupadoException`, Caso 15 verde en PG19).*
+- [x] **Paso 45:** Implementar `ClinicoService` con doble barrera `RN-08` (`active_role == "ODONTOLOGO"` + `fn_profesional_tiene_acceso`), expedientes, consentimientos (tutor en menores), atenciones, diagnósticos CIE/FDI, planes, procedimientos y evoluciones. *(Compuerta: Casos 9 y 12 + cero fuga clínica `RN-13` verdes).*
+- [x] **Paso 46:** Implementar `PagoService` (cuentas de cobro, ítems, descuentos, abonos parciales/totales BOB en 4 métodos, anulación controlada, comprobante interno y recálculo `RN-10`/`RN-11`). *(Compuerta: Caso 10 exacto Bs 530 − Bs 200 = Bs 330 verificado en Unit + PG19).*
+- [x] **Paso 47:** Implementar `AdminService` (usuarios/roles sin permiso clínico a Admin, profesionales, servicios, horarios, bloqueos, portal, auditoría + `IAdminRepository`) y `ReporteService` (Dashboard + 10 reportes filtrados por `active_role`). *(Compuerta: Casos 11 y 13 verdes).*
+- [x] **Paso 48 — Compuerta Backend:** Corrida completa de `UnitTests` (**157/157**) + `IntegrationTests` (**25/25** contra PG19) + Release build **0 Warnings / 0 Errors / 0 CVEs** en rama `feat/fase-6-application`. *(Nota: CLI local de CodeRabbit no instalado; listo para revisión vía PR en GitHub / CodeRabbit MCP).*
 
 ### Fase 7 — UI Blazor: Portal Público + Reserva Online + Portal del Paciente (Pasos 49–53)
 - [ ] **Paso 49:** Construir páginas públicas responsive: `Home`, `Servicios` (General/Infantil), `Profesionales` (retratos Nano Banana) y `Odontopediatria`, 100 % desde BD y `.resx` (`es`/`en`/`pt`).

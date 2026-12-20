@@ -8,6 +8,7 @@ public interface IUnitOfWork : IAsyncDisposable
     IClinicoRepository Clinico { get; }
     IPagoRepository Pagos { get; }
     IReporteRepository Reportes { get; }
+    IAdminRepository Admin { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 

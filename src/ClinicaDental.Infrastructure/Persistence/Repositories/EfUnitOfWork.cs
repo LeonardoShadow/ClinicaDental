@@ -23,6 +23,7 @@ internal sealed class EfUnitOfWork : IUnitOfWork
         Clinico = new ClinicoRepository(_context);
         Pagos = new PagoRepository(_context);
         Reportes = new ReporteRepository(_context);
+        Admin = new AdminRepository(_context);
     }
 
     public ISeguridadRepository Seguridad { get; }
@@ -31,6 +32,7 @@ internal sealed class EfUnitOfWork : IUnitOfWork
     public IClinicoRepository Clinico { get; }
     public IPagoRepository Pagos { get; }
     public IReporteRepository Reportes { get; }
+    public IAdminRepository Admin { get; }
 
     public async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {

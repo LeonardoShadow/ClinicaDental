@@ -1,5 +1,7 @@
+using ClinicaDental.Application;
 using ClinicaDental.Application.Abstractions.Persistence;
 using ClinicaDental.Application.Abstractions.Security;
+using ClinicaDental.Application.Abstractions.Services;
 using ClinicaDental.Infrastructure;
 using ClinicaDental.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -42,6 +44,27 @@ public sealed class PostgresTestFixture : IAsyncLifetime
     public IDevSeedPasswordUpdater SeedPasswordUpdater =>
         ServiceProvider.GetRequiredService<IDevSeedPasswordUpdater>();
 
+    public IPortalPublicoService PortalPublicoService =>
+        ServiceProvider.GetRequiredService<IPortalPublicoService>();
+
+    public IPacienteService PacienteService =>
+        ServiceProvider.GetRequiredService<IPacienteService>();
+
+    public ICitaService CitaService =>
+        ServiceProvider.GetRequiredService<ICitaService>();
+
+    public IClinicoService ClinicoService =>
+        ServiceProvider.GetRequiredService<IClinicoService>();
+
+    public IPagoService PagoService =>
+        ServiceProvider.GetRequiredService<IPagoService>();
+
+    public IAdminService AdminService =>
+        ServiceProvider.GetRequiredService<IAdminService>();
+
+    public IReporteService ReporteService =>
+        ServiceProvider.GetRequiredService<IReporteService>();
+
     public string DevSeedPassword { get; private set; } = "Clinica2026!";
 
     private ServiceProvider ServiceProvider =>
@@ -55,7 +78,7 @@ public sealed class PostgresTestFixture : IAsyncLifetime
             .Build();
 
         string? connectionString =
-            configuration.GetConnectionString(DependencyInjection.DefaultConnectionName)
+            configuration.GetConnectionString(ClinicaDental.Infrastructure.DependencyInjection.DefaultConnectionName)
             ?? configuration["CLINICA_DENTAL_CONNECTION_STRING"];
 
         if (string.IsNullOrWhiteSpace(connectionString))
@@ -72,6 +95,7 @@ public sealed class PostgresTestFixture : IAsyncLifetime
         }
 
         var services = new ServiceCollection();
+        services.AddApplication();
         services.AddInfrastructure(connectionString);
         _serviceProvider = services.BuildServiceProvider();
 
