@@ -68,6 +68,7 @@ app.UseAntiforgery();
 
 app.MapStaticAssets();
 app.MapAuthAndCultureEndpoints();
+app.MapClinicaApiEndpoints();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

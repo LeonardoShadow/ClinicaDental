@@ -1,6 +1,7 @@
 @page "/recepcion/cobros"
 @page "/admin/cobros"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireCajaActiva)]
 @using ClinicaDental.Application.Patterns.Strategy
 

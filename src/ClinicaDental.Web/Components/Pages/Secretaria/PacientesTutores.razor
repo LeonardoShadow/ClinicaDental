@@ -1,5 +1,6 @@
 @page "/recepcion/pacientes"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireSecretariaActiva)]
 
 <PageTitle>@Localizer["Sec_Patients_Title"] · @Localizer["Brand_Name"]</PageTitle>

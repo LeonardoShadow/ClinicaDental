@@ -1,5 +1,6 @@
 @page "/admin/auditoria"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
 
 <PageTitle>@Localizer["Admin_Audit_Title"] · @Localizer["Brand_Name"]</PageTitle>

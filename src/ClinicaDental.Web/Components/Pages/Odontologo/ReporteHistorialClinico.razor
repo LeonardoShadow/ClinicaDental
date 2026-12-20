@@ -1,5 +1,6 @@
 @page "/clinico/reporte-historial"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
 
 <PageTitle>@Localizer["Clin_Report09_Title"] · @Localizer["Brand_Name"]</PageTitle>

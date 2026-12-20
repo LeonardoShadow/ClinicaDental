@@ -1,6 +1,7 @@
 @page "/admin/reportes"
 @page "/recepcion/reportes"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireCajaActiva)]
 
 <PageTitle>@Localizer["Admin_Reports_Title"] · @Localizer["Brand_Name"]</PageTitle>

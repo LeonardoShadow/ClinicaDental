@@ -1,5 +1,6 @@
 @page "/admin/profesionales"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
 
 <PageTitle>@Localizer["Admin_ProfServ_Title"] · @Localizer["Brand_Name"]</PageTitle>

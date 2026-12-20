@@ -1,5 +1,6 @@
 @page "/recepcion/agenda"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireSecretariaActiva)]
 
 <PageTitle>@Localizer["Sec_Agenda_Title"] · @Localizer["Brand_Name"]</PageTitle>

@@ -1,5 +1,6 @@
 @page "/admin/dashboard"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
 
 <PageTitle>@Localizer["Nav_AdminDashboard"] · @Localizer["Brand_Name"]</PageTitle>

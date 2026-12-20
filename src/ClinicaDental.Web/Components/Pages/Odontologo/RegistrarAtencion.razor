@@ -1,6 +1,7 @@
 @page "/clinico/atencion/{PacienteId:guid}"
 @page "/clinico/atencion/cita/{CitaId:guid}"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
 
 <PageTitle>@Localizer["Clin_Attention_Title"] · @Localizer["Brand_Name"]</PageTitle>

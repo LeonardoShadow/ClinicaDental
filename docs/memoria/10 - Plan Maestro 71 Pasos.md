@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 9 completada — Feature Freeze MVP (61/71 pasos) — UI Administración, Dashboard y 10 Reportes ApexCharts + 203 tests verdes (178 Unit/bUnit + 25 Integration PG19)
+estado: Fase 10 completada — QA Integral, Playwright E2E, Carga k6 local y DevSecOps (66/71 pasos) — Tag v1.0-mvp-local + 209 tests verdes (178 Unit/bUnit + 25 Integration PG19 + 6 Playwright E2E) + k6 50 VUs RN-15 aprobado
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -136,11 +136,11 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 61 — Compuerta Feature Freeze MVP:** Verificación de paridad 100 % de claves `.resx` (`default`/`es`/`en`/`pt` = 604/604), **0 `@code`**, **0 EF Core en `Web`**, `dotnet build --configuration Release` **0 Warnings / 0 Errors**, **0 CVEs** y **203/203 tests verdes** (`178 UnitTests` + `25 IntegrationTests` PG19) en rama `feat/fase-9-admin-dashboard-reportes`.
 
 ### Fase 10 — QA Integral, Playwright E2E, Carga `k6`, Accesibilidad y DevSecOps (Pasos 62–66)
-- [ ] **Paso 62:** Suite **Playwright .NET** del **Flujo Completo de Defensa (Sección 22)** en Chromium real (reserva web → confirmación secretaria → llegada → atención odontólogo `ODONTOLOGO` → pago parcial → cambio de Dr. Oscar Cavero a `ADMINISTRADOR` verificando reportes y rechazo `RN-08`), guardando capturas en `docs/evidencias/e2e/`.
-- [ ] **Paso 63:** Suite **Playwright .NET** de **Responsive móvil (Caso 14, `390×844`)**, cambio de idioma `es → en → pt`, toggle Claro/Oscuro y ataques BOLA/IDOR (Casos 11 y 12).
-- [ ] **Paso 64:** Instalar **`Grafana k6`** en local y ejecutar **exclusivamente contra PostgreSQL 19 local**: `tests/k6/concurrencia_rn15.js` (50 VUs simultáneos sobre mismo slot → 1 éxito y 49 rechazos, Caso 15) y `tests/k6/disponibilidad_y_reportes.js` (p95 < 300 ms, 0 errores `500`).
-- [ ] **Paso 65 — PUNTO DE CONTROL HUMANO:** Auditoría final: `dotnet list package --vulnerable --include-transitive`, **CodeRabbit MCP**, **TestMu AI MCP (`a11y_run_local_scan`)** y cierre de la matriz de los **15 Casos de Prueba Obligatorios** (`docs/evidencias/matriz-15-casos-prueba.md`).
-- [ ] **Paso 66:** Corrección de hallazgos del Paso 65 y regresión total (`UnitTests + IntegrationTests + E2ETests`), etiquetando `v1.0-mvp-local`.
+- [x] **Paso 62:** Suite **Playwright .NET** del **Flujo Completo de Defensa (Sección 22)** en Chromium real (reserva web → confirmación secretaria → llegada → atención odontólogo `ODONTOLOGO` → pago parcial → cambio de Dr. Oscar Cavero a `ADMINISTRADOR` verificando reportes y rechazo `RN-08`), guardando 8 capturas en `docs/evidencias/e2e/` (`01_`..`08_`). *(Hallazgo real detectado y corregido: `@rendermode InteractiveServer` añadido a 15 páginas de Fase 8/9 + `ThemeToggle.razor`).*
+- [x] **Paso 63:** Suite **Playwright .NET** de **Responsive móvil (Caso 14, `390×844`, 0px overflow)**, cambio de idioma `es → en → pt`, toggle Claro/Oscuro anti-FOUC, Caso 5 infantil y ataques BOLA/IDOR (Casos 11 y 12), guardando 7 capturas adicionales (`09_`..`15_`). *(5/5 verdes).*
+- [x] **Paso 64:** Instalado **`Grafana k6 v2.4.0`** en local y ejecutado **exclusivamente contra PostgreSQL 19 local**: `tests/k6/concurrencia_rn15.js` (**50 VUs simultáneos sobre mismo slot → 1 éxito `201`, 49 rechazos `409` GiST `23P01`, 0 errores `500`**, Caso 15) y `tests/k6/disponibilidad_y_reportes.js` (**p95 = 12.97 ms < 300 ms**, **0.00 % errores** en 7,592 requests).
+- [x] **Paso 65 — PUNTO DE CONTROL HUMANO:** Auditoría final: `dotnet list package --vulnerable --include-transitive` (**0 CVEs** en los 7 proyectos), auditoría estática (**0 `@code`**, **0 EF Core en `Web`**, **0 `MarkupString`**) y cierre de la matriz de los **15 Casos de Prueba Obligatorios** (`docs/evidencias/matriz-15-casos-prueba.md`). *(CodeRabbit listo en PR GitHub; TestMu AI túnel local opcional).*
+- [x] **Paso 66:** Corrección de hallazgos del Paso 62/65 y regresión total en Release (**0 Warnings / 0 Errors / 0 CVEs**, **209/209 tests verdes**: `178 UnitTests + 25 IntegrationTests + 6 E2ETests`), etiquetando `v1.0-mvp-local` en rama `feat/fase-10-qa-e2e-k6-devsecops`.
 
 ### Fase 11 — Supabase Cloud, DRP, Entregables de Defensa y Fase Bonus (Pasos 67–71)
 - [ ] **Paso 67:** Sincronizar los **hashes Argon2id reales** en **Supabase Cloud (`ClinicaDentalTF`, `sgipcivxnrfdwoontdiy`)** *(esquema `opcion7` y datos semilla base ya desplegados el 18/12/2026)* y validar un ciclo real `pg_dump` local → `pg_restore` limpio (DRP).

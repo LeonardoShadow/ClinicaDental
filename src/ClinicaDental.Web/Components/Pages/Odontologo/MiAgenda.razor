@@ -1,6 +1,7 @@
 @page "/clinico/agenda"
 @page "/clinico/pacientes"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
 
 <PageTitle>@Localizer["Clin_Agenda_Title"] · @Localizer["Brand_Name"]</PageTitle>

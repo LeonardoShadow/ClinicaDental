@@ -1,5 +1,6 @@
 @page "/admin/horarios"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
 
 <PageTitle>@Localizer["Admin_Sched_Title"] · @Localizer["Brand_Name"]</PageTitle>

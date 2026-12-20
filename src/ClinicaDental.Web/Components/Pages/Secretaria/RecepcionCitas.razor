@@ -1,6 +1,7 @@
 @page "/recepcion/citas"
 @page "/recepcion/citas/nueva"
 @layout InternalLayout
+@rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireSecretariaActiva)]
 
 <PageTitle>@Localizer["Sec_Reception_Title"] · @Localizer["Brand_Name"]</PageTitle>
