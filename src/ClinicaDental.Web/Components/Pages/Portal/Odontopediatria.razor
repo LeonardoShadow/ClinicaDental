@@ -1,0 +1,96 @@
+@page "/odontopediatria"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Nav_Pediatric"] · @Localizer["Brand_Name"]</PageTitle>
+
+<section class="cd-pediatric-banner p-4 p-lg-5 mb-4" data-testid="odontopediatria-page">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <span class="cd-badge cd-badge-pediatric mb-3">@Localizer["Home_PediatricHighlightBadge"]</span>
+            <h1 class="h2 fw-bold mb-3">@Localizer["Pediatric_PageTitle"]</h1>
+            <p class="cd-text-secondary mb-4">
+                @(string.IsNullOrWhiteSpace(Resumen?.Configuracion?.SeccionOdontopediatria)
+                    ? Localizer["Pediatric_PageSubtitle"].Value
+                    : Resumen.Configuracion.SeccionOdontopediatria)
+            </p>
+            <a href="/reservar?area=INFANTIL" class="btn-cd-primary" data-testid="pediatric-cta-reservar">
+                @Localizer["Pediatric_BookChildCta"]
+            </a>
+        </div>
+        <div class="col-lg-6">
+            <img src="@PortalAssetHelper.PediatricImage"
+                 alt="@Localizer["Nav_Pediatric"]"
+                 class="img-fluid rounded-4 shadow-sm w-100"
+                 style="max-height: 320px; object-fit: cover;" />
+        </div>
+    </div>
+</section>
+
+<section class="cd-surface p-4 mb-4" data-testid="pediatric-rn06-info">
+    <h2 class="h5 fw-bold mb-2">@Localizer["Pediatric_Rn06Title"]</h2>
+    <p class="cd-text-secondary small mb-0">@Localizer["Pediatric_Rn06Description"]</p>
+</section>
+
+<section class="mb-4" data-testid="pediatric-services">
+    <h2 class="h4 fw-bold mb-3">@Localizer["Pediatric_ServicesTitle"]</h2>
+    @if (PediatricServices.Count == 0)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Services_Empty"]</div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var servicio in PediatricServices)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="cd-card-interactive p-4 h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <StatusBadge AreaAtencion="AreaAtencion.Infantil" />
+                            <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
+                        </div>
+                        <h3 class="h6 fw-bold mb-2">@servicio.Nombre</h3>
+                        @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
+                        {
+                            <p class="cd-text-secondary small mb-3 flex-grow-1">@servicio.Descripcion</p>
+                        }
+                        <div class="d-flex justify-content-between align-items-center pt-2 mt-auto" style="border-top: 1px solid var(--border-subtle);">
+                            <strong class="tabular-nums">@PortalAssetHelper.FormatBs(servicio.PrecioReferencial)</strong>
+                            <a href="@($"/reservar?servicioId={servicio.Id}")" class="btn-cd-primary btn-sm">
+                                @Localizer["Services_BookThis"]
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>
+
+<section class="mb-4" data-testid="pediatric-specialists">
+    <h2 class="h4 fw-bold mb-3">@Localizer["Pediatric_SpecialistsTitle"]</h2>
+    <div class="row g-3">
+        @foreach (var prof in PediatricProfessionals)
+        {
+            <div class="col-md-6 col-lg-4">
+                <article class="cd-surface p-4 h-100 d-flex flex-column"
+                         style="@($"border-top: 4px solid {PortalAssetHelper.ResolveAccentColor(prof)};")">
+                    <img src="@PortalAssetHelper.ResolveProfessionalPhoto(prof)"
+                         alt="@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)"
+                         class="cd-portrait-frame mb-3" />
+                    <h3 class="h5 fw-bold mb-1">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</h3>
+                    @if (prof.EspecialidadPrincipal is not null)
+                    {
+                        <span class="small fw-semibold mb-2" style="color: var(--color-pediatric);">@prof.EspecialidadPrincipal.Nombre</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(prof.Biografia))
+                    {
+                        <p class="cd-text-secondary small mb-3 flex-grow-1">@prof.Biografia</p>
+                    }
+                    <a href="@($"/reservar?profesionalId={prof.Id}&area=INFANTIL")" class="btn-cd-primary btn-sm w-100 text-center mt-auto">
+                        @Localizer["Professionals_BookWith"]
+                    </a>
+                </article>
+            </div>
+        }
+    </div>
+</section>

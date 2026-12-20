@@ -29,6 +29,23 @@ public sealed class ApplicationServicesIntegrationTests(PostgresTestFixture fixt
         // Lunes 2027-01-11 09:00 America/La_Paz (horario laboral activo de Dr. Oscar)
         var slotInicio = new DateTimeOffset(2027, 1, 11, 9, 0, 0, TimeSpan.FromHours(-4));
 
+        // Pre-limpieza idempotente por si una corrida anterior fue interrumpida antes del finally.
+        var existentes = await fixture.CitaService.ObtenerAgendaAsync(
+            slotInicio.AddMinutes(-1),
+            slotInicio.AddMinutes(31),
+            OscarProfesionalId,
+            estado: null,
+            secretaria);
+
+        foreach (var previa in existentes.Where(c => c.Estado is EstadoCita.Pendiente or EstadoCita.Confirmada))
+        {
+            await fixture.CitaService.CambiarEstadoCitaAsync(
+                previa.Id,
+                EstadoCita.Cancelada,
+                "Pre-limpieza idempotente test concurrencia Caso 15",
+                secretaria);
+        }
+
         var tareas = Enumerable.Range(0, 25)
             .Select(_ => Task.Run(async () =>
             {

@@ -1,5 +1,6 @@
 using System.Security.Claims;
 using ClinicaDental.Application.Abstractions.Security;
+using ClinicaDental.Application.Common;
 using ClinicaDental.Application.Security;
 using ClinicaDental.Domain.Enums;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -75,6 +76,19 @@ public static class AuthClaimsPrincipalFactory
 
     public static bool HasMultipleRoles(this ClaimsPrincipal? principal) =>
         GetAssignedRoles(principal).Count > 1;
+
+    public static ActorContexto? ToActorContexto(this ClaimsPrincipal? principal)
+    {
+        Guid? usuarioId = principal.GetUsuarioId();
+        string? activeRole = principal.GetActiveRoleDbValue();
+
+        if (!usuarioId.HasValue || string.IsNullOrWhiteSpace(activeRole))
+        {
+            return null;
+        }
+
+        return new ActorContexto(usuarioId.Value, activeRole);
+    }
 
     public static bool TryParseRoleDbValue(string? value, out RolCodigo role)
     {

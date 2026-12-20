@@ -107,4 +107,136 @@
   <data name="Home_HeroPrimaryCta" xml:space="preserve"><value>Reservar cita ahora</value></data>
   <data name="Home_HeroSecondaryCta" xml:space="preserve"><value>Ver servicios</value></data>
   <data name="Footer_Rights" xml:space="preserve"><value>Clínica Dental Cavero · Atención Odontológica General e Infantil</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Cargando información...</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="Common_Saving" xml:space="preserve"><value>Guardando...</value></data>
+  <data name="Common_Back" xml:space="preserve"><value>Volver</value></data>
+  <data name="Common_Next" xml:space="preserve"><value>Continuar</value></data>
+  <data name="Common_Minutes" xml:space="preserve"><value>min</value></data>
+  <data name="Common_All" xml:space="preserve"><value>Todos</value></data>
+  <data name="Common_Search" xml:space="preserve"><value>Buscar...</value></data>
+  <data name="Common_Optional" xml:space="preserve"><value>Opcional</value></data>
+  <data name="Common_YearsOld" xml:space="preserve"><value>años</value></data>
+  <data name="Common_UnexpectedError" xml:space="preserve"><value>Ocurrió un error inesperado al procesar tu solicitud.</value></data>
+  <data name="Common_SelectOption" xml:space="preserve"><value>Seleccionar...</value></data>
+  <data name="Home_FeaturedServicesTitle" xml:space="preserve"><value>Servicios destacados</value></data>
+  <data name="Home_FeaturedServicesSubtitle" xml:space="preserve"><value>Tratamientos de odontología general y especializada con tiempos claros y precios transparentes en bolivianos.</value></data>
+  <data name="Home_ViewAllServices" xml:space="preserve"><value>Explorar catálogo completo</value></data>
+  <data name="Home_TeamTitle" xml:space="preserve"><value>Nuestro equipo profesional</value></data>
+  <data name="Home_TeamSubtitle" xml:space="preserve"><value>Odontólogos titulados dedicados a la salud bucal de adultos y niños.</value></data>
+  <data name="Home_ViewAllProfessionals" xml:space="preserve"><value>Conocer al equipo</value></data>
+  <data name="Home_PediatricHighlightBadge" xml:space="preserve"><value>Área infantil especializada</value></data>
+  <data name="Home_PediatricHighlightTitle" xml:space="preserve"><value>Odontopediatría cálida y sin miedo</value></data>
+  <data name="Home_PediatricHighlightCta" xml:space="preserve"><value>Conocer odontopediatría</value></data>
+  <data name="Home_ContactTitle" xml:space="preserve"><value>Ubicación y horarios de atención</value></data>
+  <data name="Home_ContactAddress" xml:space="preserve"><value>Dirección</value></data>
+  <data name="Home_ContactPhone" xml:space="preserve"><value>Teléfono</value></data>
+  <data name="Home_ContactHours" xml:space="preserve"><value>Horario de atención</value></data>
+  <data name="Home_ContactEmail" xml:space="preserve"><value>Correo de contacto</value></data>
+  <data name="Services_PageTitle" xml:space="preserve"><value>Catálogo de servicios odontológicos</value></data>
+  <data name="Services_PageSubtitle" xml:space="preserve"><value>Filtra por área de atención y elige el procedimiento que necesitas para ver horarios disponibles al instante.</value></data>
+  <data name="Services_SearchPlaceholder" xml:space="preserve"><value>Buscar servicio por nombre o código...</value></data>
+  <data name="Services_ConsentRequired" xml:space="preserve"><value>Requiere consentimiento informado</value></data>
+  <data name="Services_BookThis" xml:space="preserve"><value>Reservar este servicio</value></data>
+  <data name="Services_Empty" xml:space="preserve"><value>No se encontraron servicios con los filtros seleccionados.</value></data>
+  <data name="Professionals_PageTitle" xml:space="preserve"><value>Equipo de profesionales</value></data>
+  <data name="Professionals_PageSubtitle" xml:space="preserve"><value>Conoce la especialidad, matrícula profesional y servicios habilitados de cada odontólogo.</value></data>
+  <data name="Professionals_License" xml:space="preserve"><value>Matrícula</value></data>
+  <data name="Professionals_EnabledServices" xml:space="preserve"><value>Servicios habilitados</value></data>
+  <data name="Professionals_BookWith" xml:space="preserve"><value>Agendar con este profesional</value></data>
+  <data name="Professionals_Empty" xml:space="preserve"><value>No hay profesionales visibles en este momento.</value></data>
+  <data name="Pediatric_PageTitle" xml:space="preserve"><value>Odontopediatría — Atención Infantil</value></data>
+  <data name="Pediatric_PageSubtitle" xml:space="preserve"><value>Cuidamos la sonrisa de los más pequeños en un entorno amigable, con especialistas certificados en odontología pediátrica (RN-05).</value></data>
+  <data name="Pediatric_BookChildCta" xml:space="preserve"><value>Reservar cita infantil</value></data>
+  <data name="Pediatric_Rn06Title" xml:space="preserve"><value>¿Cómo agendar para tu hijo o hija menor de 18 años?</value></data>
+  <data name="Pediatric_Rn06Description" xml:space="preserve"><value>Por seguridad clínica y legal (RN-06), los menores de edad siempre se vinculan a la cuenta de su padre, madre o tutor legal. Puedes explorar horarios libremente y registrar a tu hijo como dependiente al confirmar la reserva.</value></data>
+  <data name="Pediatric_ServicesTitle" xml:space="preserve"><value>Servicios de odontopediatría</value></data>
+  <data name="Pediatric_SpecialistsTitle" xml:space="preserve"><value>Especialistas en odontología infantil</value></data>
+  <data name="SlotPicker_DateLabel" xml:space="preserve"><value>Fecha de la cita</value></data>
+  <data name="SlotPicker_AvailableTitle" xml:space="preserve"><value>Horarios disponibles</value></data>
+  <data name="SlotPicker_Loading" xml:space="preserve"><value>Consultando disponibilidad real...</value></data>
+  <data name="SlotPicker_Empty" xml:space="preserve"><value>No hay horarios disponibles para la fecha seleccionada. Prueba con otro día hábil.</value></data>
+  <data name="SlotPicker_Refresh" xml:space="preserve"><value>Actualizar horarios</value></data>
+  <data name="Booking_PageTitle" xml:space="preserve"><value>Reservar cita en línea</value></data>
+  <data name="Booking_PageSubtitle" xml:space="preserve"><value>Explora servicios, profesionales y horarios reales sin compromiso. Solo te pediremos iniciar sesión al confirmar tu cita.</value></data>
+  <data name="Booking_Step1" xml:space="preserve"><value>Servicio</value></data>
+  <data name="Booking_Step2" xml:space="preserve"><value>Profesional</value></data>
+  <data name="Booking_Step3" xml:space="preserve"><value>Fecha y hora</value></data>
+  <data name="Booking_Step4" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="Booking_Step1Title" xml:space="preserve"><value>1. Selecciona el servicio odontológico</value></data>
+  <data name="Booking_Step2Title" xml:space="preserve"><value>2. Elige al profesional habilitado</value></data>
+  <data name="Booking_Step3Title" xml:space="preserve"><value>3. Elige fecha y horario disponible</value></data>
+  <data name="Booking_Step4Title" xml:space="preserve"><value>4. Confirma tu reserva</value></data>
+  <data name="Booking_NoProfessionalsForService" xml:space="preserve"><value>No hay profesionales habilitados disponibles para este servicio.</value></data>
+  <data name="Booking_SummaryTitle" xml:space="preserve"><value>Resumen de tu cita</value></data>
+  <data name="Booking_SummaryService" xml:space="preserve"><value>Servicio</value></data>
+  <data name="Booking_SummaryProfessional" xml:space="preserve"><value>Profesional</value></data>
+  <data name="Booking_SummaryDateTime" xml:space="preserve"><value>Fecha y hora</value></data>
+  <data name="Booking_SummaryPrice" xml:space="preserve"><value>Precio referencial</value></data>
+  <data name="Booking_AuthGateTitle" xml:space="preserve"><value>Inicia sesión o crea tu cuenta para confirmar</value></data>
+  <data name="Booking_AuthGateSubtitle" xml:space="preserve"><value>Conservaremos el servicio, profesional y horario que acabas de elegir.</value></data>
+  <data name="Booking_AuthTabLogin" xml:space="preserve"><value>Ya tengo cuenta</value></data>
+  <data name="Booking_AuthTabRegister" xml:space="preserve"><value>Crear cuenta nueva</value></data>
+  <data name="Booking_WhoIsAppointmentFor" xml:space="preserve"><value>¿Para quién es esta cita?</value></data>
+  <data name="Booking_ForMe" xml:space="preserve"><value>Para mí</value></data>
+  <data name="Booking_ForMinor" xml:space="preserve"><value>Para mi hijo(a) menor</value></data>
+  <data name="Booking_SelectDependent" xml:space="preserve"><value>Selecciona al dependiente menor</value></data>
+  <data name="Booking_NoDependentsYet" xml:space="preserve"><value>Aún no tienes dependientes menores registrados. Registra uno aquí mismo para continuar.</value></data>
+  <data name="Booking_AddNewMinorToggle" xml:space="preserve"><value>Registrar nuevo dependiente menor</value></data>
+  <data name="Booking_ReasonLabel" xml:space="preserve"><value>Motivo de consulta inicial</value></data>
+  <data name="Booking_ReasonPlaceholder" xml:space="preserve"><value>Ej. Control preventivo, dolor en muela, limpieza...</value></data>
+  <data name="Booking_ConfirmButton" xml:space="preserve"><value>Confirmar reserva</value></data>
+  <data name="Booking_SlotConflictError" xml:space="preserve"><value>El horario seleccionado acaba de ser ocupado por otro paciente (RN-15). Actualizamos los horarios disponibles para que elijas otro.</value></data>
+  <data name="Booking_NonPatientRoleNotice" xml:space="preserve"><value>Tu sesión actual tiene un rol interno activo. Para reservar como paciente, inicia sesión con una cuenta de paciente o usa la agenda de recepción.</value></data>
+  <data name="Booking_SuccessTitle" xml:space="preserve"><value>¡Tu cita fue registrada correctamente!</value></data>
+  <data name="Booking_SuccessSubtitle" xml:space="preserve"><value>La clínica confirmará tu reserva a la brevedad. Guarda tu código de reserva.</value></data>
+  <data name="Booking_ReservationCode" xml:space="preserve"><value>Código de reserva</value></data>
+  <data name="Booking_GoToMyAppointments" xml:space="preserve"><value>Ver mis citas</value></data>
+  <data name="Booking_BookAnother" xml:space="preserve"><value>Reservar otra cita</value></data>
+  <data name="Patient_AppointmentsTitle" xml:space="preserve"><value>Mis citas y de mis dependientes</value></data>
+  <data name="Patient_AppointmentsSubtitle" xml:space="preserve"><value>Consulta el estado de tus reservas, cancela respetando la política de anticipación o reprograma en un nuevo horario.</value></data>
+  <data name="Patient_FilterAll" xml:space="preserve"><value>Todas</value></data>
+  <data name="Patient_FilterMine" xml:space="preserve"><value>Propias</value></data>
+  <data name="Patient_FilterDependents" xml:space="preserve"><value>Dependientes</value></data>
+  <data name="Patient_AppointmentsEmpty" xml:space="preserve"><value>Aún no tienes citas registradas en esta vista.</value></data>
+  <data name="Patient_DependentTag" xml:space="preserve"><value>Dependiente menor</value></data>
+  <data name="Patient_CancelAppointment" xml:space="preserve"><value>Cancelar cita</value></data>
+  <data name="Patient_RescheduleAppointment" xml:space="preserve"><value>Reprogramar</value></data>
+  <data name="Patient_CancelModalTitle" xml:space="preserve"><value>Confirmar cancelación de cita</value></data>
+  <data name="Patient_CancelModalMessage" xml:space="preserve"><value>¿Estás seguro de cancelar esta cita? Recuerda que debe hacerse dentro de las horas de anticipación permitidas por la clínica.</value></data>
+  <data name="Patient_CancelReasonLabel" xml:space="preserve"><value>Motivo de cancelación (opcional)</value></data>
+  <data name="Patient_CancelSuccess" xml:space="preserve"><value>La cita fue cancelada correctamente.</value></data>
+  <data name="Patient_RescheduleTitle" xml:space="preserve"><value>Reprogramar cita</value></data>
+  <data name="Patient_RescheduleReasonLabel" xml:space="preserve"><value>Motivo de reprogramación (opcional)</value></data>
+  <data name="Patient_RescheduleConfirm" xml:space="preserve"><value>Confirmar nuevo horario</value></data>
+  <data name="Patient_RescheduleSuccess" xml:space="preserve"><value>Tu cita fue reprogramada y volvió a estado Pendiente para confirmación.</value></data>
+  <data name="Patient_DependentsTitle" xml:space="preserve"><value>Mis dependientes menores</value></data>
+  <data name="Patient_DependentsSubtitle" xml:space="preserve"><value>Administra a tus hijos o menores a cargo vinculados a tu cuenta para reservar citas de odontopediatría (RN-06).</value></data>
+  <data name="Patient_DependentsEmpty" xml:space="preserve"><value>Todavía no has registrado dependientes menores.</value></data>
+  <data name="Patient_RegisterDependentTitle" xml:space="preserve"><value>Registrar nuevo dependiente menor</value></data>
+  <data name="Patient_RegisterDependentButton" xml:space="preserve"><value>Registrar dependiente</value></data>
+  <data name="Patient_RegisterDependentSuccess" xml:space="preserve"><value>Dependiente menor registrado y vinculado correctamente.</value></data>
+  <data name="Patient_Relationship" xml:space="preserve"><value>Parentesco</value></data>
+  <data name="Patient_Sex" xml:space="preserve"><value>Sexo</value></data>
+  <data name="Patient_TutorInfoTitle" xml:space="preserve"><value>Datos del tutor responsable (primera vez)</value></data>
+  <data name="Patient_TutorDocument" xml:space="preserve"><value>CI del tutor</value></data>
+  <data name="Patient_TutorPhone" xml:space="preserve"><value>Teléfono del tutor</value></data>
+  <data name="Patient_ProfileTitle" xml:space="preserve"><value>Mi perfil de paciente</value></data>
+  <data name="Patient_ProfileSubtitle" xml:space="preserve"><value>Mantén actualizados tus datos personales, contacto de emergencia e idioma preferido entre dispositivos.</value></data>
+  <data name="Patient_PatientCode" xml:space="preserve"><value>Código de paciente</value></data>
+  <data name="Patient_Address" xml:space="preserve"><value>Dirección</value></data>
+  <data name="Patient_EmergencyName" xml:space="preserve"><value>Contacto de emergencia (nombre)</value></data>
+  <data name="Patient_EmergencyPhone" xml:space="preserve"><value>Contacto de emergencia (teléfono)</value></data>
+  <data name="Patient_LanguagePreferenceTitle" xml:space="preserve"><value>Idioma preferido de la cuenta</value></data>
+  <data name="Patient_LanguagePreferenceHint" xml:space="preserve"><value>El cambio de idioma se sincroniza automáticamente con tu cuenta en todos tus dispositivos.</value></data>
+  <data name="Patient_ProfileSaved" xml:space="preserve"><value>Tus datos de perfil fueron actualizados correctamente.</value></data>
+  <data name="Parentesco_PADRE" xml:space="preserve"><value>Padre</value></data>
+  <data name="Parentesco_MADRE" xml:space="preserve"><value>Madre</value></data>
+  <data name="Parentesco_TUTOR_LEGAL" xml:space="preserve"><value>Tutor legal</value></data>
+  <data name="Parentesco_ABUELO" xml:space="preserve"><value>Abuelo/a</value></data>
+  <data name="Parentesco_OTRO" xml:space="preserve"><value>Otro</value></data>
+  <data name="Sexo_M" xml:space="preserve"><value>Masculino</value></data>
+  <data name="Sexo_F" xml:space="preserve"><value>Femenino</value></data>
+  <data name="Sexo_O" xml:space="preserve"><value>Otro</value></data>
+  <data name="Sexo_N" xml:space="preserve"><value>Prefiero no indicar</value></data>
 </root>

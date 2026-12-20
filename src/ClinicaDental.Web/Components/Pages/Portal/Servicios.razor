@@ -1,0 +1,97 @@
+@page "/servicios"
+@layout PublicLayout
+@rendermode InteractiveServer
+
+<PageTitle>@Localizer["Nav_Services"] · @Localizer["Brand_Name"]</PageTitle>
+
+<section class="mb-4" data-testid="servicios-page">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">@Localizer["Services_PageTitle"]</h1>
+            <p class="cd-text-secondary mb-0">@Localizer["Services_PageSubtitle"]</p>
+        </div>
+        <a href="/reservar" class="btn-cd-primary">@Localizer["Nav_BookAppointment"]</a>
+    </div>
+
+    <div class="cd-surface p-3 mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-7">
+                <div class="d-flex flex-wrap gap-2" role="group" aria-label="@Localizer["Nav_Services"]">
+                    <button type="button"
+                            class="@GetAreaButtonCss(null)"
+                            data-testid="filter-area-all"
+                            @onclick="() => SelectArea(null)">
+                        @Localizer["Common_All"]
+                    </button>
+                    <button type="button"
+                            class="@GetAreaButtonCss(AreaAtencion.General)"
+                            data-testid="filter-area-general"
+                            @onclick="() => SelectArea(AreaAtencion.General)">
+                        @Localizer["Area_GENERAL"]
+                    </button>
+                    <button type="button"
+                            class="@GetAreaButtonCss(AreaAtencion.Infantil)"
+                            data-testid="filter-area-infantil"
+                            @onclick="() => SelectArea(AreaAtencion.Infantil)">
+                        @Localizer["Area_INFANTIL"]
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <label for="servicios-search" class="visually-hidden">@Localizer["Common_Search"]</label>
+                <input id="servicios-search"
+                       type="search"
+                       class="form-control"
+                       placeholder="@Localizer["Services_SearchPlaceholder"]"
+                       value="@SearchTerm"
+                       @oninput="HandleSearchInput"
+                       data-testid="servicios-search" />
+            </div>
+        </div>
+    </div>
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (FilteredServices.Count == 0)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary" data-testid="servicios-empty">
+            @Localizer["Services_Empty"]
+        </div>
+    }
+    else
+    {
+        <div class="row g-3" data-testid="servicios-grid">
+            @foreach (var servicio in FilteredServices)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="cd-card-interactive p-4 h-100 d-flex flex-column" data-testid="servicio-card">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <StatusBadge AreaAtencion="servicio.AreaAtencion" />
+                            <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
+                        </div>
+                        <h2 class="h5 fw-bold mb-1">@servicio.Nombre</h2>
+                        <div class="small cd-text-secondary tabular-nums mb-2">@servicio.Codigo</div>
+                        @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
+                        {
+                            <p class="cd-text-secondary small mb-3 flex-grow-1">@servicio.Descripcion</p>
+                        }
+                        @if (servicio.RequiereConsentimiento)
+                        {
+                            <div class="small mb-3">
+                                <span class="cd-badge cd-badge-neutral">@Localizer["Services_ConsentRequired"]</span>
+                            </div>
+                        }
+                        <div class="d-flex justify-content-between align-items-center pt-3 mt-auto" style="border-top: 1px solid var(--border-subtle);">
+                            <strong class="fs-5 tabular-nums">@PortalAssetHelper.FormatBs(servicio.PrecioReferencial)</strong>
+                            <a href="@($"/reservar?servicioId={servicio.Id}")" class="btn-cd-primary btn-sm">
+                                @Localizer["Services_BookThis"]
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 6 completada (48/71 pasos) — Capa Application (State, Strategy, 7 servicios de negocio) + 182 tests verdes (157 Unit/bUnit + 25 Integration PG19 incluyendo Caso 15 concurrencia 25x)
+estado: Fase 7 completada (53/71 pasos) — UI Blazor Portal Público, Asistente Reserva 4 pasos y Portal Paciente + 191 tests verdes (166 Unit/bUnit + 25 Integration PG19)
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -117,11 +117,11 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 48 — Compuerta Backend:** Corrida completa de `UnitTests` (**157/157**) + `IntegrationTests` (**25/25** contra PG19) + Release build **0 Warnings / 0 Errors / 0 CVEs** en rama `feat/fase-6-application`. *(Nota: CLI local de CodeRabbit no instalado; listo para revisión vía PR en GitHub / CodeRabbit MCP).*
 
 ### Fase 7 — UI Blazor: Portal Público + Reserva Online + Portal del Paciente (Pasos 49–53)
-- [ ] **Paso 49:** Construir páginas públicas responsive: `Home`, `Servicios` (General/Infantil), `Profesionales` (retratos Nano Banana) y `Odontopediatria`, 100 % desde BD y `.resx` (`es`/`en`/`pt`).
-- [ ] **Paso 50:** Construir `SlotPicker.razor(.cs)` y asistente `ReservarCita.razor(.cs)` en 4 pasos (exploración libre + Login/Registro integrado al confirmar + `"Para mí"` / `"Para mi hijo(a) menor"` + manejo `23P01`). *(Compuerta: `bUnit` Caso 5 + conflicto `23P01`).*
-- [ ] **Paso 51:** Construir `Paciente/MisCitas.razor(.cs)` (propias y dependientes, cancelar según política, reprogramar con `SlotPicker`).
-- [ ] **Paso 52:** Construir `Paciente/MisDependientes.razor(.cs)` y `Paciente/Perfil.razor(.cs)` (dependientes menores vinculados + `idioma_preferido`).
-- [ ] **Paso 53 — Compuerta Fase 7:** Auditoría de 0 strings quemados en `Public/` y `Paciente/`, tests `bUnit` y responsive 375px / 768px / 1440px en Claro/Oscuro.
+- [x] **Paso 49:** Construir páginas públicas responsive: `Home`, `Portal/Servicios` (General/Infantil + búsqueda), `Portal/Profesionales` (retratos Nano Banana) y `Portal/Odontopediatria` (guía `RN-06` + `RN-05`), 100 % desde BD y `.resx` (`es`/`en`/`pt`).
+- [x] **Paso 50:** Construir `Common/SlotPicker.razor(.cs)` y asistente `Portal/ReservarCita.razor(.cs)` en 4 pasos (exploración libre + Login/Registro integrado al confirmar conservando el slot en `returnUrl` + `"Para mí"` / `"Para mi hijo(a) menor"` + manejo `23P01`). *(Compuerta: `bUnit` Caso 5 + conflicto `23P01` + anon auth gate verdes).*
+- [x] **Paso 51:** Construir `Paciente/MisCitas.razor(.cs)` (propias y dependientes, cancelar con `ConfirmModal` según política, reprogramar con `SlotPicker`).
+- [x] **Paso 52:** Construir `Paciente/MisDependientes.razor(.cs)` y `Paciente/Perfil.razor(.cs)` (dependientes menores vinculados `RN-06` + `idioma_preferido` sincronizado).
+- [x] **Paso 53 — Compuerta Fase 7:** Auditoría de **0 strings quemados**, **0 `@code`**, **0 EF Core en `Web`**, paridad 100 % `.resx` (`es`/`en`/`pt`), **166/166 `UnitTests`** (incl. 9 nuevos `bUnit` Fase 7) + **25/25 `IntegrationTests`** + Release build **0 Warnings / 0 Errors / 0 CVEs** en rama `feat/fase-7-portal-y-paciente`.
 
 ### Fase 8 — UI Blazor Interna: Secretaria + Odontólogo Clínico + Pagos BOB (Pasos 54–58)
 - [ ] **Paso 54:** Construir `Secretaria/AgendaConsolidada.razor(.cs)` y `RecepcionCitas.razor(.cs)` (agenda 3 odontólogos con colores `#2563EB`/`#0D9488`/`#EC4899`, confirmar web Caso 7, flujo `State` y reserva presencial/telefónica).

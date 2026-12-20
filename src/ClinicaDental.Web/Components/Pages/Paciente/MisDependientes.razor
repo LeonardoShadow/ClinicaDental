@@ -1,0 +1,150 @@
+@page "/paciente/dependientes"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequirePacienteActivo)]
+@rendermode InteractiveServer
+
+<PageTitle>@Localizer["Nav_MyDependents"] · @Localizer["Brand_Name"]</PageTitle>
+
+<section data-testid="paciente-dependientes-page">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1">@Localizer["Patient_DependentsTitle"]</h1>
+        <p class="cd-text-secondary small mb-0">@Localizer["Patient_DependentsSubtitle"]</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="cd-surface p-4 h-100">
+                <h2 class="h5 fw-bold mb-3">@Localizer["Nav_MyDependents"]</h2>
+
+                @if (IsLoading)
+                {
+                    <div class="p-3 text-center cd-text-secondary small">@Localizer["Common_Loading"]</div>
+                }
+                else if (Dependientes.Count == 0)
+                {
+                    <div class="cd-surface-alt p-4 text-center cd-text-secondary small" data-testid="dependientes-empty">
+                        @Localizer["Patient_DependentsEmpty"]
+                    </div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-3" data-testid="dependientes-list">
+                        @foreach (var dep in Dependientes)
+                        {
+                            int edad = PortalAssetHelper.CalculateAge(dep.FechaNacimiento, DateOnly.FromDateTime(DateTime.Today));
+                            <article class="cd-surface-alt p-3" data-testid="@($"dependiente-card-{dep.Id}")">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="fw-bold">@dep.NombreCompleto</span>
+                                            <span class="cd-badge cd-badge-pediatric tabular-nums">@edad @Localizer["Common_YearsOld"]</span>
+                                        </div>
+                                        <div class="small cd-text-secondary tabular-nums">
+                                            @dep.CodigoPaciente · @Localizer["Auth_BirthDate"]: @dep.FechaNacimiento.ToString("dd/MM/yyyy")
+                                        </div>
+                                        @if (!string.IsNullOrWhiteSpace(dep.DocumentoIdentidad))
+                                        {
+                                            <div class="small cd-text-secondary tabular-nums">
+                                                @Localizer["Auth_DocumentId"]: @dep.DocumentoIdentidad
+                                            </div>
+                                        }
+                                    </div>
+                                    <a href="/reservar?area=INFANTIL" class="btn-cd-outline btn-sm">
+                                        @Localizer["Pediatric_BookChildCta"]
+                                    </a>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="cd-surface p-4">
+                <h2 class="h5 fw-bold mb-3">@Localizer["Patient_RegisterDependentTitle"]</h2>
+
+                @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+                {
+                    <div class="alert alert-danger py-2 px-3 small mb-3" role="alert" data-testid="dependiente-error">
+                        @ErrorMessage
+                    </div>
+                }
+
+                <form @onsubmit="HandleRegisterDependentAsync" @onsubmit:preventDefault="true" data-testid="dependiente-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="dep-nombres" class="form-label">@Localizer["Auth_FirstName"]</label>
+                            <input id="dep-nombres" class="form-control" maxlength="80" required @bind="Nombres" data-testid="dep-nombres" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dep-apellidos" class="form-label">@Localizer["Auth_LastName"]</label>
+                            <input id="dep-apellidos" class="form-control" maxlength="80" required @bind="Apellidos" data-testid="dep-apellidos" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dep-nacimiento" class="form-label">@Localizer["Auth_BirthDate"]</label>
+                            <input id="dep-nacimiento"
+                                   type="date"
+                                   class="form-control tabular-nums"
+                                   min="@MinMinorBirthDate"
+                                   max="@MaxTodayDate"
+                                   required
+                                   @bind="FechaNacimiento"
+                                   data-testid="dep-nacimiento" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dep-parentesco" class="form-label">@Localizer["Patient_Relationship"]</label>
+                            <select id="dep-parentesco" class="form-select" @bind="Parentesco" data-testid="dep-parentesco">
+                                @foreach (ParentescoTutor par in Enum.GetValues<ParentescoTutor>())
+                                {
+                                    <option value="@par">@Localizer[$"Parentesco_{par.ToDbValue()}"]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dep-documento" class="form-label">
+                                @Localizer["Auth_DocumentId"] <span class="cd-text-secondary fw-normal">(@Localizer["Common_Optional"])</span>
+                            </label>
+                            <input id="dep-documento" class="form-control" maxlength="30" @bind="DocumentoIdentidad" />
+                        </div>
+                        <div class="col-md-6">
+                            <label for="dep-sexo" class="form-label">
+                                @Localizer["Patient_Sex"] <span class="cd-text-secondary fw-normal">(@Localizer["Common_Optional"])</span>
+                            </label>
+                            <select id="dep-sexo" class="form-select" @bind="SelectedSexoValue">
+                                <option value="">@Localizer["Common_SelectOption"]</option>
+                                @foreach (SexoPaciente sexo in Enum.GetValues<SexoPaciente>())
+                                {
+                                    <option value="@sexo.ToDbValue()">@Localizer[$"Sexo_{sexo.ToDbValue()}"]</option>
+                                }
+                            </select>
+                        </div>
+
+                        @if (Dependientes.Count == 0)
+                        {
+                            <div class="col-12">
+                                <hr class="my-2" style="border-color: var(--border-subtle);" />
+                                <div class="small fw-semibold mb-2">@Localizer["Patient_TutorInfoTitle"]</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="dep-tut-doc" class="form-label">@Localizer["Patient_TutorDocument"]</label>
+                                <input id="dep-tut-doc" class="form-control" maxlength="30" required @bind="TutorDocumento" data-testid="dep-tutor-doc" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="dep-tut-tel" class="form-label">@Localizer["Patient_TutorPhone"]</label>
+                                <input id="dep-tut-tel" type="tel" class="form-control" maxlength="30" required @bind="TutorTelefono" data-testid="dep-tutor-tel" />
+                            </div>
+                        }
+                    </div>
+
+                    <button type="submit"
+                            class="btn-cd-primary w-100 mt-4"
+                            disabled="@IsSubmitting"
+                            data-testid="dep-submit-btn">
+                        @(IsSubmitting ? Localizer["Common_Saving"].Value : Localizer["Patient_RegisterDependentButton"].Value)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
