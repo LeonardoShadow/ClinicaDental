@@ -71,7 +71,7 @@
                                     <span class="cd-badge cd-badge-pediatric">@Localizer["Patient_DependentTag"]</span>
                                 }
                             </div>
-                            <h2 class="h5 fw-bold mb-1">@(item.Cita.Servicio?.Nombre ?? item.Cita.CodigoReserva)</h2>
+                            <h2 class="h5 fw-bold mb-1">@CatalogLocalizationHelper.ServiceName(item.Cita.Servicio, Localizer, item.Cita.CodigoReserva)</h2>
                             <div class="small cd-text-secondary mb-1">
                                 <strong>@item.PatientName</strong>
                                 @if (item.Cita.Profesional?.Empleado is not null)

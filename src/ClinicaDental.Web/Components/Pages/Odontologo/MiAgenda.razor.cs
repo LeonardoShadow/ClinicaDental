@@ -26,7 +26,7 @@ public partial class MiAgenda : ComponentBase
     private ICitaService CitaService { get; set; } = default!;
 
     [Inject]
-    private IPacienteService PacienteService { get; set; } = default!;
+    private IClinicoService ClinicoService { get; set; } = default!;
 
     [Inject]
     private NavigationManager NavigationManager { get; set; } = default!;
@@ -141,10 +141,8 @@ public partial class MiAgenda : ComponentBase
         ErrorMessage = null;
         try
         {
-            FoundPatients = await PacienteService.BuscarPacientesAsync(
+            FoundPatients = await ClinicoService.ObtenerPacientesAutorizadosAsync(
                 string.IsNullOrWhiteSpace(PatientSearchTerm) ? null : PatientSearchTerm.Trim(),
-                soloMenores: null,
-                limite: 10,
                 _actor);
         }
         catch (DomainException ex)

@@ -258,7 +258,7 @@
                                             @foreach (var proc in plan.Procedimientos)
                                             {
                                                 <li>
-                                                    @(proc.Servicio?.Nombre ?? Localizer["Common_NotAvailable"])
+                                                    @CatalogLocalizationHelper.ServiceName(proc.Servicio, Localizer, Localizer["Common_NotAvailable"])
                                                     @if (proc.PiezaDentalFdi.HasValue)
                                                     {
                                                         <span> (FDI @proc.PiezaDentalFdi.Value)</span>

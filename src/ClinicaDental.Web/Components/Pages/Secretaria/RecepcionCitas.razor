@@ -123,7 +123,7 @@
                             <option value="">@Localizer["Common_SelectOption"]</option>
                             @foreach (var srv in Servicios)
                             {
-                                <option value="@srv.Id">@srv.Nombre (Bs @srv.PrecioReferencial.ToString("N2"))</option>
+                                <option value="@srv.Id">@CatalogLocalizationHelper.ServiceName(srv, Localizer) (Bs @srv.PrecioReferencial.ToString("N2"))</option>
                             }
                         </select>
                     </div>
@@ -198,7 +198,7 @@
                                 </div>
                                 <div class="small">
                                     <strong>@(cita.Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])</strong>
-                                    · @(cita.Servicio?.Nombre ?? string.Empty)
+                                    · @CatalogLocalizationHelper.ServiceName(cita.Servicio, Localizer)
                                 </div>
                                 <div class="small cd-text-secondary">
                                     @(cita.Profesional?.Empleado?.NombreCompleto ?? string.Empty)

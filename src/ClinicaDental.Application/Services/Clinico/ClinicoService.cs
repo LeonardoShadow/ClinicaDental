@@ -35,6 +35,44 @@ public sealed class ClinicoService : IClinicoService
         _timeProvider = timeProvider;
     }
 
+    public async Task<IReadOnlyList<Paciente>> ObtenerPacientesAutorizadosAsync(
+        string? busqueda,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        if (!actor.EsOdontologo)
+        {
+            throw new AccesoClinicoDenegadoException(
+                "RN-08: El acceso a historias clínicas está restringido exclusivamente al rol activo ODONTOLOGO.");
+        }
+
+        await using var uow = await _uowFactory.CreateAsync(cancellationToken);
+
+        var profesionales = await uow.Citas.GetProfesionalesActivosAsync(soloVisiblesPortal: false, cancellationToken);
+        var profesional = profesionales.FirstOrDefault(p => p.Empleado?.UsuarioId == actor.UsuarioId)
+            ?? throw new AccesoClinicoDenegadoException(
+                "RN-08: No se encontró un perfil profesional odontológico activo para el usuario.");
+
+        var candidatos = await uow.Pacientes.SearchAsync(
+            string.IsNullOrWhiteSpace(busqueda) ? null : busqueda.Trim(),
+            soloMenores: null,
+            limite: 200,
+            cancellationToken);
+
+        var autorizados = new List<Paciente>();
+        foreach (var paciente in candidatos)
+        {
+            if (await uow.Clinico.ProfesionalTieneAccesoAsync(profesional.Id, paciente.Id, cancellationToken))
+            {
+                autorizados.Add(paciente);
+            }
+        }
+
+        return autorizados;
+    }
+
     public async Task<ExpedienteResumenDto> ObtenerExpedienteCompletoAsync(
         Guid pacienteId,
         ActorContexto actor,

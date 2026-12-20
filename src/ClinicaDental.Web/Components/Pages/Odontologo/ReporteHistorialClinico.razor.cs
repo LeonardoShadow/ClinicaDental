@@ -29,7 +29,7 @@ public partial class ReporteHistorialClinico : ComponentBase
     private IReporteService ReporteService { get; set; } = default!;
 
     [Inject]
-    private IPacienteService PacienteService { get; set; } = default!;
+    private IClinicoService ClinicoService { get; set; } = default!;
 
     [Inject]
     private ToastService ToastService { get; set; } = default!;
@@ -79,10 +79,8 @@ public partial class ReporteHistorialClinico : ComponentBase
 
         try
         {
-            Pacientes = await PacienteService.BuscarPacientesAsync(
+            Pacientes = await ClinicoService.ObtenerPacientesAutorizadosAsync(
                 string.IsNullOrWhiteSpace(SearchTerm) ? null : SearchTerm.Trim(),
-                null,
-                50,
                 _actor);
         }
         catch (DomainException ex)

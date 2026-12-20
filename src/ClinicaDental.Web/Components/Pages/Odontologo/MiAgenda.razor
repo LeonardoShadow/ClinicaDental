@@ -1,5 +1,4 @@
 @page "/clinico/agenda"
-@page "/clinico/pacientes"
 @layout InternalLayout
 @rendermode InteractiveServer
 @attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
@@ -108,7 +107,7 @@
                                 @(cita.Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])
                             </div>
                             <div class="small cd-text-secondary">
-                                @(cita.Servicio?.Nombre ?? Localizer["Common_NotAvailable"])
+                                @CatalogLocalizationHelper.ServiceName(cita.Servicio, Localizer, Localizer["Common_NotAvailable"])
                                 @if (!string.IsNullOrWhiteSpace(cita.MotivoConsultaInicial))
                                 {
                                     <span> · @cita.MotivoConsultaInicial</span>

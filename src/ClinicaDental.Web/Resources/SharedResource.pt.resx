@@ -340,7 +340,7 @@
     <value>Tratamentos de odontologia geral e especializada com duração clara e preços transparentes em bolivianos.</value>
   </data>
   <data name="Home_ViewAllServices" xml:space="preserve">
-    <value>Explorar catálogo completo</value>
+    <value>Ver catálogo completo</value>
   </data>
   <data name="Home_TeamTitle" xml:space="preserve">
     <value>Nossa equipe profissional</value>
@@ -1823,5 +1823,110 @@
   </data>
   <data name="Sec_Agenda_Patient" xml:space="preserve">
     <value>Paciente</value>
+  </data>
+  <data name="Catalog_Service_SER-01_Name" xml:space="preserve">
+    <value>Consulta odontológica</value>
+  </data>
+  <data name="Catalog_Service_SER-01_Desc" xml:space="preserve">
+    <value>Avaliação inicial, diagnóstico geral e plano de tratamento.</value>
+  </data>
+  <data name="Catalog_Service_SER-02_Name" xml:space="preserve">
+    <value>Limpeza dentária</value>
+  </data>
+  <data name="Catalog_Service_SER-02_Desc" xml:space="preserve">
+    <value>Profilaxia com ultrassom e polimento dentário completo.</value>
+  </data>
+  <data name="Catalog_Service_SER-03_Name" xml:space="preserve">
+    <value>Restauração dentária</value>
+  </data>
+  <data name="Catalog_Service_SER-03_Desc" xml:space="preserve">
+    <value>Obturação estética com resina fotopolimerizável por dente.</value>
+  </data>
+  <data name="Catalog_Service_SER-04_Name" xml:space="preserve">
+    <value>Extração dentária simples</value>
+  </data>
+  <data name="Catalog_Service_SER-04_Desc" xml:space="preserve">
+    <value>Exodontia simples com anestesia local e controle pós-operatório.</value>
+  </data>
+  <data name="Catalog_Service_SER-05_Name" xml:space="preserve">
+    <value>Avaliação de saúde bucal</value>
+  </data>
+  <data name="Catalog_Service_SER-05_Desc" xml:space="preserve">
+    <value>Controle preventivo periódico e detecção precoce de cáries.</value>
+  </data>
+  <data name="Catalog_Service_SER-06_Name" xml:space="preserve">
+    <value>Clareamento dental</value>
+  </data>
+  <data name="Catalog_Service_SER-06_Desc" xml:space="preserve">
+    <value>Clareamento dental clínico em consultório.</value>
+  </data>
+  <data name="Catalog_Service_SER-07_Name" xml:space="preserve">
+    <value>Consulta odontopediátrica</value>
+  </data>
+  <data name="Catalog_Service_SER-07_Desc" xml:space="preserve">
+    <value>Avaliação bucodental especializada para pacientes infantis.</value>
+  </data>
+  <data name="Catalog_Service_SER-08_Name" xml:space="preserve">
+    <value>Aplicação de flúor infantil</value>
+  </data>
+  <data name="Catalog_Service_SER-08_Desc" xml:space="preserve">
+    <value>Aplicação tópica preventiva de flúor em gel/verniz para crianças.</value>
+  </data>
+  <data name="Catalog_Service_SER-09_Name" xml:space="preserve">
+    <value>Selamento de fóssulas e fissuras</value>
+  </data>
+  <data name="Catalog_Service_SER-09_Desc" xml:space="preserve">
+    <value>Aplicação de selante protetor em molares decíduos ou permanentes.</value>
+  </data>
+  <data name="Catalog_Service_SER-10_Name" xml:space="preserve">
+    <value>Restauração dentária infantil</value>
+  </data>
+  <data name="Catalog_Service_SER-10_Desc" xml:space="preserve">
+    <value>Restauração conservadora em dentes decíduos ou permanentes.</value>
+  </data>
+  <data name="Catalog_Specialty_ODONTOLOGIA_GENERAL" xml:space="preserve">
+    <value>Odontologia Geral</value>
+  </data>
+  <data name="Catalog_Specialty_ODONTOPEDIATRIA" xml:space="preserve">
+    <value>Odontopediatria</value>
+  </data>
+  <data name="Catalog_Prof_MAT-OD-1001_Bio" xml:space="preserve">
+    <value>Cirurgião-dentista com mais de 10 anos de experiência em odontologia geral e estética dental.</value>
+  </data>
+  <data name="Catalog_Prof_MAT-OD-1002_Bio" xml:space="preserve">
+    <value>Especialista em prevenção, profilaxia, restaurações estéticas e saúde bucal integral.</value>
+  </data>
+  <data name="Catalog_Prof_MAT-OD-1003_Bio" xml:space="preserve">
+    <value>Odontopediatra dedicada ao cuidado odontológico infantil preventivo e restaurador.</value>
+  </data>
+  <data name="Catalog_PortalBlock_BIENVENIDA_Title" xml:space="preserve">
+    <value>Seu sorriso em mãos especialistas</value>
+  </data>
+  <data name="Catalog_PortalBlock_BIENVENIDA_Body" xml:space="preserve">
+    <value>Agende sua consulta odontológica on-line de forma rápida e segura, escolhendo o horário disponível com o profissional de sua preferência.</value>
+  </data>
+  <data name="Catalog_PortalBlock_ODONTOPEDIATRIA_Title" xml:space="preserve">
+    <value>Especialistas em Odontologia Infantil</value>
+  </data>
+  <data name="Catalog_PortalBlock_ODONTOPEDIATRIA_Body" xml:space="preserve">
+    <value>Oferecemos atendimento especializado para crianças e adolescentes com a Dra. Gabriela Rojas. Pais ou responsáveis podem cadastrar seus filhos e agendar consultas pelo portal.</value>
+  </data>
+  <data name="Catalog_Clinic_Description" xml:space="preserve">
+    <value>Clínica odontológica especializada em saúde bucal integral para adultos e crianças, com agendamento de consultas on-line.</value>
+  </data>
+  <data name="Catalog_Clinic_PediatricSection" xml:space="preserve">
+    <value>Área especializada em odontopediatria projetada para oferecer atendimento seguro, preventivo e sem medo para crianças e adolescentes.</value>
+  </data>
+  <data name="Catalog_Clinic_Hours" xml:space="preserve">
+    <value>Segunda a Sexta 08:00–12:00 / 14:00–18:30 · Sábados 08:30–12:30</value>
+  </data>
+  <data name="Clin_Records_Title" xml:space="preserve">
+    <value>Prontuários clínicos autorizados</value>
+  </data>
+  <data name="Clin_Records_Subtitle" xml:space="preserve">
+    <value>Apenas pacientes com vínculo clínico vigente ou autorização ativa são exibidos (RN-08).</value>
+  </data>
+  <data name="Clin_Records_Empty" xml:space="preserve">
+    <value>Nenhum paciente autorizado corresponde à busca.</value>
   </data>
 </root>

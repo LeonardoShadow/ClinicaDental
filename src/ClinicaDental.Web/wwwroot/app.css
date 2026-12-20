@@ -718,3 +718,30 @@ a:hover {
 .apexcharts-gridline {
     stroke: var(--border-subtle) !important;
 }
+
+/* ============================================================================
+   Tablas Bootstrap 5 adaptadas a Modo Claro / Modo Oscuro
+   ============================================================================ */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-subtle);
+    --bs-table-striped-bg: var(--bg-surface-alt);
+    --bs-table-striped-color: var(--text-primary);
+    --bs-table-hover-bg: var(--bg-surface-alt);
+    --bs-table-hover-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.table > :not(caption) > * > * {
+    background-color: var(--bs-table-bg);
+    color: var(--bs-table-color);
+    border-bottom-color: var(--border-subtle);
+}
+
+.table thead th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.82rem;
+    border-bottom: 1px solid var(--border-subtle);
+}

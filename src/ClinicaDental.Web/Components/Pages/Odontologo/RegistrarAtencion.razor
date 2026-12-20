@@ -31,7 +31,7 @@
                         @(Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])
                         @if (CitaActual is not null)
                         {
-                            <span> · @CitaActual.CodigoReserva · @(CitaActual.Servicio?.Nombre ?? string.Empty)</span>
+                            <span> · @CitaActual.CodigoReserva · @CatalogLocalizationHelper.ServiceName(CitaActual.Servicio, Localizer)</span>
                         }
                     </p>
                 </div>
@@ -179,7 +179,7 @@
                                         <option value="@Guid.Empty">@Localizer["Common_SelectOption"]</option>
                                         @foreach (var srv in Servicios)
                                         {
-                                            <option value="@srv.Id">@srv.Nombre</option>
+                                            <option value="@srv.Id">@CatalogLocalizationHelper.ServiceName(srv, Localizer)</option>
                                         }
                                     </select>
                                 </div>

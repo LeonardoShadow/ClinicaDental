@@ -46,7 +46,7 @@
                         @if (prof.EspecialidadPrincipal is not null)
                         {
                             <div class="small fw-semibold mb-1" style="color: var(--color-primary);">
-                                @prof.EspecialidadPrincipal.Nombre
+                                @CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer)
                             </div>
                         }
 
@@ -56,7 +56,7 @@
 
                         @if (!string.IsNullOrWhiteSpace(prof.Biografia))
                         {
-                            <p class="cd-text-secondary small mb-3">@prof.Biografia</p>
+                            <p class="cd-text-secondary small mb-3">@CatalogLocalizationHelper.ProfessionalBio(prof, Localizer)</p>
                         }
 
                         @{
@@ -74,7 +74,7 @@
                                 <div class="d-flex flex-wrap gap-1">
                                     @foreach (var srv in serviciosHabilitados)
                                     {
-                                        <span class="cd-badge cd-badge-neutral">@srv.Nombre</span>
+                                        <span class="cd-badge cd-badge-neutral">@CatalogLocalizationHelper.ServiceName(srv, Localizer)</span>
                                     }
                                 </div>
                             </div>

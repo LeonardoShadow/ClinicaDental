@@ -65,9 +65,15 @@ public partial class ReservarCita : ComponentBase
 
     protected ServicioOdontologico? SelectedServicio { get; private set; }
     protected Profesional? SelectedProfesional { get; private set; }
-    protected DateOnly SelectedDate { get; private set; } = DateOnly.FromDateTime(DateTime.Today.AddDays(1));
+    protected DateOnly SelectedDate { get; private set; } = ResolveDefaultBookingDate();
     protected HorarioDisponibleRow? SelectedSlot { get; private set; }
     protected int SlotRefreshTrigger { get; private set; }
+    protected IReadOnlyList<(DateTimeOffset Inicio, DateTimeOffset Fin)> PatientOccupiedIntervals { get; private set; } = [];
+
+    protected IReadOnlyList<(DateTimeOffset Inicio, DateTimeOffset Fin)> ActiveExcludedIntervals =>
+        SelectedServicio?.AreaAtencion == AreaAtencion.Infantil
+            ? []
+            : PatientOccupiedIntervals;
 
     protected bool IsAuthenticated { get; private set; }
     protected bool IsActivePatient { get; private set; }
@@ -323,15 +329,22 @@ public partial class ReservarCita : ComponentBase
                 _actor);
 
             ToastService.ShowSuccess(Localizer["Booking_SuccessTitle"], CreatedCita.CodigoReserva);
+            await RefreshPatientOccupiedIntervalsAsync();
         }
-        catch (HorarioOcupadoException)
+        catch (HorarioOcupadoException ex)
         {
-            // RN-15: conflicto concurrente 23P01 -> limpiar slot, refrescar y volver al paso 3.
-            ErrorMessage = Localizer["Booking_SlotConflictError"];
+            // RN-01 / RN-15: distinguir solape del propio paciente vs horario ocupado del profesional y refrescar.
+            bool isPatientOverlap = !string.IsNullOrWhiteSpace(ex.Message)
+                && ex.Message.Contains("paciente", StringComparison.OrdinalIgnoreCase);
+
+            ErrorMessage = isPatientOverlap
+                ? ex.Message
+                : Localizer["Booking_SlotConflictError"].Value;
             SelectedSlot = null;
+            await RefreshPatientOccupiedIntervalsAsync();
             SlotRefreshTrigger++;
             CurrentStep = 3;
-            ToastService.ShowWarning(Localizer["Booking_Step3"], Localizer["Booking_SlotConflictError"]);
+            ToastService.ShowWarning(Localizer["Booking_Step3"], ErrorMessage);
         }
         catch (DomainException ex)
         {
@@ -437,8 +450,43 @@ public partial class ReservarCita : ComponentBase
                 {
                     TutorTelefono = PerfilPropio.Telefono ?? string.Empty;
                 }
+
+                await RefreshPatientOccupiedIntervalsAsync();
             }
         }
+    }
+
+    private async Task RefreshPatientOccupiedIntervalsAsync()
+    {
+        if (!IsActivePatient || _actor is null || PerfilPropio is null)
+        {
+            PatientOccupiedIntervals = [];
+            return;
+        }
+
+        try
+        {
+            IReadOnlyList<Cita> citas = await CitaService.ObtenerCitasPacienteAsync(PerfilPropio.Id, _actor);
+            PatientOccupiedIntervals = citas
+                .Where(c => c.Estado is not EstadoCita.Cancelada and not EstadoCita.NoAsistio)
+                .Select(c => (c.FechaHoraInicio, c.FechaHoraFin))
+                .ToList();
+        }
+        catch (DomainException)
+        {
+            PatientOccupiedIntervals = [];
+        }
+    }
+
+    private static DateOnly ResolveDefaultBookingDate()
+    {
+        DateOnly candidate = DateOnly.FromDateTime(DateTime.Today.AddDays(1));
+        if (candidate.DayOfWeek == DayOfWeek.Sunday)
+        {
+            candidate = candidate.AddDays(1);
+        }
+
+        return candidate;
     }
 
     private void PrepareStep4Defaults()

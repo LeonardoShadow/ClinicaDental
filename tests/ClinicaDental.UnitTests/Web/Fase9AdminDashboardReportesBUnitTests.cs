@@ -27,6 +27,7 @@ public sealed class Fase9AdminDashboardReportesBUnitTests : BunitContext
     private readonly IReporteService _reporteService = Substitute.For<IReporteService>();
     private readonly IPortalPublicoService _portalService = Substitute.For<IPortalPublicoService>();
     private readonly IPacienteService _pacienteService = Substitute.For<IPacienteService>();
+    private readonly IClinicoService _clinicoService = Substitute.For<IClinicoService>();
 
     private readonly Guid _adminUserId = Guid.Parse("20000000-0000-4000-8000-000000000001");
     private readonly Guid _odontologoUserId = Guid.Parse("20000000-0000-4000-8000-000000000003");
@@ -47,6 +48,7 @@ public sealed class Fase9AdminDashboardReportesBUnitTests : BunitContext
         Services.AddSingleton(_reporteService);
         Services.AddSingleton(_portalService);
         Services.AddSingleton(_pacienteService);
+        Services.AddSingleton(_clinicoService);
 
         _portalService.ObtenerProfesionalesPublicosAsync(Arg.Any<Guid?>(), Arg.Any<AreaAtencion?>(), Arg.Any<CancellationToken>())
             .Returns([
@@ -247,7 +249,7 @@ public sealed class Fase9AdminDashboardReportesBUnitTests : BunitContext
     [Fact]
     public async Task ReporteHistorialClinico_BloqueaPacienteSinAutorizacionClinica_RN08()
     {
-        _pacienteService.BuscarPacientesAsync(Arg.Any<string?>(), Arg.Any<bool?>(), Arg.Any<int>(), Arg.Any<ActorContexto>(), Arg.Any<CancellationToken>())
+        _clinicoService.ObtenerPacientesAutorizadosAsync(Arg.Any<string?>(), Arg.Any<ActorContexto>(), Arg.Any<CancellationToken>())
             .Returns([
                 new PacienteEntity
                 {

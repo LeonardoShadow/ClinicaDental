@@ -2,17 +2,40 @@
     "use strict";
 
     const STORAGE_KEY = "clinica-theme";
+    const COOKIE_MAX_AGE_SECONDS = 31536000;
+    let enhancedNavigationBound = false;
 
     function normalize(theme) {
         return theme === "dark" ? "dark" : "light";
     }
 
-    function getTheme() {
-        const current = document.documentElement.getAttribute("data-theme");
-        if (current === "dark" || current === "light") {
-            return current;
+    function readCookieTheme() {
+        try {
+            const entries = document.cookie ? document.cookie.split(";") : [];
+            for (let i = 0; i < entries.length; i += 1) {
+                const pair = entries[i].trim();
+                if (pair.startsWith(`${STORAGE_KEY}=`)) {
+                    const value = decodeURIComponent(pair.slice(STORAGE_KEY.length + 1));
+                    if (value === "dark" || value === "light") {
+                        return value;
+                    }
+                }
+            }
+        } catch {
+            // Cookies no accesibles.
         }
+        return null;
+    }
 
+    function writeCookieTheme(theme) {
+        try {
+            document.cookie = `${STORAGE_KEY}=${theme}; path=/; max-age=${COOKIE_MAX_AGE_SECONDS}; SameSite=Lax`;
+        } catch {
+            // Cookies bloqueadas por el navegador.
+        }
+    }
+
+    function readStoredTheme() {
         try {
             const saved = window.localStorage.getItem(STORAGE_KEY);
             if (saved === "dark" || saved === "light") {
@@ -22,9 +45,27 @@
             // Almacenamiento bloqueado por el navegador.
         }
 
+        const cookieTheme = readCookieTheme();
+        if (cookieTheme) {
+            return cookieTheme;
+        }
+
         return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
             : "light";
+    }
+
+    function applyStoredTheme() {
+        const theme = readStoredTheme();
+        if (document.documentElement.getAttribute("data-theme") !== theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+        }
+        writeCookieTheme(theme);
+        return theme;
+    }
+
+    function getTheme() {
+        return applyStoredTheme();
     }
 
     function setTheme(theme) {
@@ -35,12 +76,28 @@
         } catch {
             // Almacenamiento bloqueado por el navegador.
         }
+        writeCookieTheme(next);
         return next;
     }
 
     function toggleTheme() {
-        return setTheme(getTheme() === "dark" ? "light" : "dark");
+        return setTheme(readStoredTheme() === "dark" ? "light" : "dark");
     }
+
+    function bindBlazorEnhancedNavigation() {
+        if (enhancedNavigationBound) {
+            return;
+        }
+        if (window.Blazor && typeof window.Blazor.addEventListener === "function") {
+            window.Blazor.addEventListener("enhancedload", applyStoredTheme);
+            enhancedNavigationBound = true;
+        }
+    }
+
+    applyStoredTheme();
+    bindBlazorEnhancedNavigation();
+    document.addEventListener("DOMContentLoaded", bindBlazorEnhancedNavigation);
+    window.addEventListener("load", bindBlazorEnhancedNavigation);
 
     function downloadCsv(fileName, csvContent) {
         const safeName = String(fileName || "reporte.csv")

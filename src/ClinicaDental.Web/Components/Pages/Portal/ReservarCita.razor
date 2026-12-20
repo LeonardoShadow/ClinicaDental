@@ -92,10 +92,10 @@
                                 <StatusBadge AreaAtencion="servicio.AreaAtencion" />
                                 <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
                             </div>
-                            <div class="fw-bold mb-1">@servicio.Nombre</div>
+                            <div class="fw-bold mb-1">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</div>
                             @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
                             {
-                                <div class="small cd-text-secondary mb-2 flex-grow-1">@servicio.Descripcion</div>
+                                <div class="small cd-text-secondary mb-2 flex-grow-1">@CatalogLocalizationHelper.ServiceDescription(servicio, Localizer)</div>
                             }
                             <div class="fw-semibold tabular-nums mt-auto" style="color: var(--color-primary);">
                                 @PortalAssetHelper.FormatBs(servicio.PrecioReferencial)
@@ -146,7 +146,7 @@
                                         <div class="fw-bold">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</div>
                                         @if (prof.EspecialidadPrincipal is not null)
                                         {
-                                            <div class="small" style="color: var(--color-primary);">@prof.EspecialidadPrincipal.Nombre</div>
+                                            <div class="small" style="color: var(--color-primary);">@CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer)</div>
                                         }
                                         <div class="small cd-text-secondary tabular-nums">@Localizer["Professionals_License"]: @prof.MatriculaProfesional</div>
                                     </div>
@@ -174,7 +174,8 @@
                         SelectedDateChanged="HandleDateChanged"
                         SelectedSlot="SelectedSlot"
                         SelectedSlotChanged="HandleSlotSelected"
-                        RefreshTrigger="SlotRefreshTrigger" />
+                        RefreshTrigger="SlotRefreshTrigger"
+                        ExcludedIntervals="ActiveExcludedIntervals" />
 
             <div class="d-flex justify-content-end mt-4">
                 <button type="button"
@@ -202,7 +203,7 @@
                     <dl class="row small mb-0">
                         <dt class="col-5 cd-text-secondary mb-2">@Localizer["Booking_SummaryService"]</dt>
                         <dd class="col-7 fw-semibold mb-2">
-                            @SelectedServicio.Nombre
+                            @CatalogLocalizationHelper.ServiceName(SelectedServicio, Localizer)
                             <div class="mt-1"><StatusBadge AreaAtencion="SelectedServicio.AreaAtencion" /></div>
                         </dd>
 

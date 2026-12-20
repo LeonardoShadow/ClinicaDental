@@ -71,11 +71,11 @@
                             <StatusBadge AreaAtencion="servicio.AreaAtencion" />
                             <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
                         </div>
-                        <h2 class="h5 fw-bold mb-1">@servicio.Nombre</h2>
+                        <h2 class="h5 fw-bold mb-1">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</h2>
                         <div class="small cd-text-secondary tabular-nums mb-2">@servicio.Codigo</div>
                         @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
                         {
-                            <p class="cd-text-secondary small mb-3 flex-grow-1">@servicio.Descripcion</p>
+                            <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ServiceDescription(servicio, Localizer)</p>
                         }
                         @if (servicio.RequiereConsentimiento)
                         {

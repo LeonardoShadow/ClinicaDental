@@ -2,6 +2,7 @@ using ClinicaDental.Application.Abstractions.Services;
 using ClinicaDental.Domain.Entities.Operacion;
 using ClinicaDental.Domain.Enums;
 using ClinicaDental.Web.Resources;
+using ClinicaDental.Web.Services;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.Localization;
 
@@ -37,8 +38,11 @@ public partial class Servicios : ComponentBase
                 string term = SearchTerm.Trim();
                 query = query.Where(s =>
                     s.Nombre.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || CatalogLocalizationHelper.ServiceName(s, Localizer).Contains(term, StringComparison.OrdinalIgnoreCase)
                     || s.Codigo.Contains(term, StringComparison.OrdinalIgnoreCase)
-                    || (s.Descripcion is not null && s.Descripcion.Contains(term, StringComparison.OrdinalIgnoreCase)));
+                    || (s.Descripcion is not null && s.Descripcion.Contains(term, StringComparison.OrdinalIgnoreCase))
+                    || (CatalogLocalizationHelper.ServiceDescription(s, Localizer) is { } locDesc
+                        && locDesc.Contains(term, StringComparison.OrdinalIgnoreCase)));
             }
 
             return query.ToList();

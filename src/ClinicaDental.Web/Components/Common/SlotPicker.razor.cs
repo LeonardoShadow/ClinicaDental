@@ -37,6 +37,9 @@ public partial class SlotPicker : ComponentBase
     [Parameter]
     public int RefreshTrigger { get; set; }
 
+    [Parameter]
+    public IReadOnlyList<(DateTimeOffset Inicio, DateTimeOffset Fin)>? ExcludedIntervals { get; set; }
+
     protected string DateInputId { get; } = $"slot-date-{Guid.NewGuid():N}";
     protected bool IsLoading { get; private set; }
     protected string? ErrorMessage { get; private set; }
@@ -111,10 +114,16 @@ public partial class SlotPicker : ComponentBase
 
         try
         {
-            Slots = await CitaService.ObtenerHorariosDisponiblesAsync(
+            IReadOnlyList<HorarioDisponibleRow> rawSlots = await CitaService.ObtenerHorariosDisponiblesAsync(
                 ProfesionalId,
                 ServicioId,
                 SelectedDate);
+
+            Slots = ExcludedIntervals is { Count: > 0 } excluded
+                ? rawSlots
+                    .Where(slot => !excluded.Any(ex => slot.FechaHoraInicio < ex.Fin && ex.Inicio < slot.FechaHoraFin))
+                    .ToList()
+                : rawSlots;
 
             if (SelectedSlot is not null
                 && !Slots.Any(s => s.FechaHoraInicio == SelectedSlot.FechaHoraInicio))

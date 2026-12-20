@@ -9,9 +9,7 @@
             <span class="cd-badge cd-badge-info mb-3">@Localizer["Brand_Tagline"]</span>
             <h1 class="display-6 fw-bold mb-3">@Localizer["Home_HeroTitle"]</h1>
             <p class="lead cd-text-secondary mb-4">
-                @(string.IsNullOrWhiteSpace(Resumen?.Configuracion?.DescripcionInstitucional)
-                    ? Localizer["Home_HeroSubtitle"].Value
-                    : Resumen.Configuracion.DescripcionInstitucional)
+                @CatalogLocalizationHelper.ClinicDescription(Resumen?.Configuracion, Localizer)
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <a href="/reservar" class="btn-cd-primary" data-testid="home-cta-reservar">@Localizer["Home_HeroPrimaryCta"]</a>
@@ -35,8 +33,8 @@
             {
                 <div class="col-md-4">
                     <article class="cd-surface p-4 h-100">
-                        <h2 class="h5 fw-bold mb-2">@bloque.Titulo</h2>
-                        <p class="cd-text-secondary small mb-0">@bloque.Contenido</p>
+                        <h2 class="h5 fw-bold mb-2">@CatalogLocalizationHelper.PortalBlockTitle(bloque, Localizer)</h2>
+                        <p class="cd-text-secondary small mb-0">@CatalogLocalizationHelper.PortalBlockBody(bloque, Localizer)</p>
                     </article>
                 </div>
             }
@@ -62,10 +60,10 @@
                         <StatusBadge AreaAtencion="servicio.AreaAtencion" />
                         <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
                     </div>
-                    <h3 class="h6 fw-bold mb-2">@servicio.Nombre</h3>
+                    <h3 class="h6 fw-bold mb-2">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</h3>
                     @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
                     {
-                        <p class="cd-text-secondary small mb-3 flex-grow-1">@servicio.Descripcion</p>
+                        <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ServiceDescription(servicio, Localizer)</p>
                     }
                     <div class="d-flex justify-content-between align-items-center pt-2 mt-auto" style="border-top: 1px solid var(--border-subtle);">
                         <strong class="tabular-nums">@PortalAssetHelper.FormatBs(servicio.PrecioReferencial)</strong>
@@ -89,9 +87,7 @@
             <span class="cd-badge cd-badge-pediatric mb-2">@Localizer["Home_PediatricHighlightBadge"]</span>
             <h2 class="h3 fw-bold mb-2">@Localizer["Home_PediatricHighlightTitle"]</h2>
             <p class="cd-text-secondary mb-3">
-                @(string.IsNullOrWhiteSpace(Resumen?.Configuracion?.SeccionOdontopediatria)
-                    ? Localizer["Pediatric_PageSubtitle"].Value
-                    : Resumen.Configuracion.SeccionOdontopediatria)
+                @CatalogLocalizationHelper.PediatricSection(Resumen?.Configuracion, Localizer)
             </p>
             <div class="d-flex flex-wrap gap-2">
                 <a href="/odontopediatria" class="btn-cd-primary">@Localizer["Home_PediatricHighlightCta"]</a>
@@ -121,11 +117,11 @@
                     <h3 class="h6 fw-bold mb-1">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</h3>
                     @if (prof.EspecialidadPrincipal is not null)
                     {
-                        <span class="small fw-semibold mb-2" style="color: var(--color-primary);">@prof.EspecialidadPrincipal.Nombre</span>
+                        <span class="small fw-semibold mb-2" style="color: var(--color-primary);">@CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer)</span>
                     }
                     @if (!string.IsNullOrWhiteSpace(prof.Biografia))
                     {
-                        <p class="cd-text-secondary small mb-3 flex-grow-1">@prof.Biografia</p>
+                        <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ProfessionalBio(prof, Localizer)</p>
                     }
                     <a href="@($"/reservar?profesionalId={prof.Id}")" class="btn-cd-outline btn-sm w-100 text-center mt-auto">
                         @Localizer["Professionals_BookWith"]
@@ -166,7 +162,7 @@
             {
                 <div class="col-md-6 col-lg-3">
                     <div class="fw-semibold mb-1">@Localizer["Home_ContactHours"]</div>
-                    <div class="cd-text-secondary">@config.HorarioAtencionTexto</div>
+                    <div class="cd-text-secondary">@CatalogLocalizationHelper.ClinicHours(config, Localizer)</div>
                 </div>
             }
         </div>

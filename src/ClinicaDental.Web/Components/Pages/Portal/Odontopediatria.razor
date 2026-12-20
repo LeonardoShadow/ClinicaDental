@@ -9,9 +9,7 @@
             <span class="cd-badge cd-badge-pediatric mb-3">@Localizer["Home_PediatricHighlightBadge"]</span>
             <h1 class="h2 fw-bold mb-3">@Localizer["Pediatric_PageTitle"]</h1>
             <p class="cd-text-secondary mb-4">
-                @(string.IsNullOrWhiteSpace(Resumen?.Configuracion?.SeccionOdontopediatria)
-                    ? Localizer["Pediatric_PageSubtitle"].Value
-                    : Resumen.Configuracion.SeccionOdontopediatria)
+                @CatalogLocalizationHelper.PediatricSection(Resumen?.Configuracion, Localizer)
             </p>
             <a href="/reservar?area=INFANTIL" class="btn-cd-primary" data-testid="pediatric-cta-reservar">
                 @Localizer["Pediatric_BookChildCta"]
@@ -48,10 +46,10 @@
                             <StatusBadge AreaAtencion="AreaAtencion.Infantil" />
                             <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
                         </div>
-                        <h3 class="h6 fw-bold mb-2">@servicio.Nombre</h3>
+                        <h3 class="h6 fw-bold mb-2">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</h3>
                         @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
                         {
-                            <p class="cd-text-secondary small mb-3 flex-grow-1">@servicio.Descripcion</p>
+                            <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ServiceDescription(servicio, Localizer)</p>
                         }
                         <div class="d-flex justify-content-between align-items-center pt-2 mt-auto" style="border-top: 1px solid var(--border-subtle);">
                             <strong class="tabular-nums">@PortalAssetHelper.FormatBs(servicio.PrecioReferencial)</strong>
@@ -80,11 +78,11 @@
                     <h3 class="h5 fw-bold mb-1">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</h3>
                     @if (prof.EspecialidadPrincipal is not null)
                     {
-                        <span class="small fw-semibold mb-2" style="color: var(--color-pediatric);">@prof.EspecialidadPrincipal.Nombre</span>
+                        <span class="small fw-semibold mb-2" style="color: var(--color-pediatric);">@CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer)</span>
                     }
                     @if (!string.IsNullOrWhiteSpace(prof.Biografia))
                     {
-                        <p class="cd-text-secondary small mb-3 flex-grow-1">@prof.Biografia</p>
+                        <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ProfessionalBio(prof, Localizer)</p>
                     }
                     <a href="@($"/reservar?profesionalId={prof.Id}&area=INFANTIL")" class="btn-cd-primary btn-sm w-100 text-center mt-auto">
                         @Localizer["Professionals_BookWith"]

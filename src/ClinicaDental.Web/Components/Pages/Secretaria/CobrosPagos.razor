@@ -113,7 +113,7 @@
                             <option value="@Guid.Empty">@Localizer["Common_SelectOption"]</option>
                             @foreach (var srv in Servicios)
                             {
-                                <option value="@srv.Id">@srv.Nombre (Bs @srv.PrecioReferencial.ToString("N2"))</option>
+                                <option value="@srv.Id">@CatalogLocalizationHelper.ServiceName(srv, Localizer) (Bs @srv.PrecioReferencial.ToString("N2"))</option>
                             }
                         </select>
                     </div>

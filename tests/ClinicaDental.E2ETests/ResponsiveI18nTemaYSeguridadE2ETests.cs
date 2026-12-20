@@ -48,16 +48,22 @@ public sealed class ResponsiveI18nTemaYSeguridadE2ETests(E2EWebServerFixture fix
         await page.GotoAsync("/", new PageGotoOptions { WaitUntil = WaitUntilState.NetworkIdle });
         Assert.Equal("es", await page.GetAttributeAsync("html", "lang"));
 
-        // Cambiar idioma a Inglés (en)
+        // Cambiar idioma a Inglés (en) y verificar que tanto UI como catálogo/portal se traduzcan
         await page.SelectOptionAsync("[data-testid='language-selector-form'] select[name='culture']", "en");
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         Assert.Equal("en", await page.GetAttributeAsync("html", "lang"));
+        string enBody = await page.InnerTextAsync("main");
+        Assert.Contains("Teeth whitening", enBody, StringComparison.Ordinal);
+        Assert.Contains("Pediatric Dentistry Specialists", enBody, StringComparison.Ordinal);
         await fixture.SaveScreenshotAsync(page, "11_portal_en.png", fullPage: false);
 
-        // Cambiar idioma a Portugués (pt)
+        // Cambiar idioma a Portugués (pt) y verificar que catálogo/portal se traduzcan
         await page.SelectOptionAsync("[data-testid='language-selector-form'] select[name='culture']", "pt");
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         Assert.Equal("pt", await page.GetAttributeAsync("html", "lang"));
+        string ptBody = await page.InnerTextAsync("main");
+        Assert.Contains("Clareamento dental", ptBody, StringComparison.Ordinal);
+        Assert.Contains("Especialistas em Odontologia Infantil", ptBody, StringComparison.Ordinal);
         await fixture.SaveScreenshotAsync(page, "12_portal_pt.png", fullPage: false);
 
         // Volver a Español (es)
@@ -76,6 +82,21 @@ public sealed class ResponsiveI18nTemaYSeguridadE2ETests(E2EWebServerFixture fix
 
         await page.ReloadAsync(new PageReloadOptions { WaitUntil = WaitUntilState.NetworkIdle });
         Assert.Equal("dark", await page.GetAttributeAsync("html", "data-theme"));
+
+        // Navegar entre páginas mediante Blazor Enhanced Navigation y confirmar que el tema oscuro y el botón se mantienen sincronizados
+        string[] navLinks = ["/servicios", "/profesionales", "/odontopediatria", "/reservar"];
+        foreach (string href in navLinks)
+        {
+            await page.ClickAsync($"header nav a[href='{href}']");
+            await page.WaitForURLAsync($"**{href}", new PageWaitForURLOptions { Timeout = 10_000 });
+            await page.WaitForSelectorAsync("h1");
+            await page.WaitForFunctionAsync(
+                "() => document.documentElement.getAttribute('data-theme') === 'dark'");
+
+            Assert.Equal("dark", await page.GetAttributeAsync("html", "data-theme"));
+            Assert.Equal("true", await page.GetAttributeAsync("[data-testid='theme-toggle-btn']", "aria-pressed"));
+        }
+
         await fixture.SaveScreenshotAsync(page, "13_portal_modo_oscuro.png", fullPage: false);
     }
 

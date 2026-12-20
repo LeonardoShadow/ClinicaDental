@@ -64,10 +64,10 @@
                                         <tr>
                                             <td class="tabular-nums small fw-semibold">@servicio.Codigo</td>
                                             <td>
-                                                <div class="fw-semibold">@servicio.Nombre</div>
+                                                <div class="fw-semibold">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</div>
                                                 @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
                                                 {
-                                                    <div class="small cd-text-secondary">@servicio.Descripcion</div>
+                                                    <div class="small cd-text-secondary">@CatalogLocalizationHelper.ServiceDescription(servicio, Localizer)</div>
                                                 }
                                             </td>
                                             <td><StatusBadge AreaAtencion="servicio.AreaAtencion" /></td>
@@ -183,7 +183,7 @@
                                 {
                                     <th class="text-center small">
                                         <div>@servicio.Codigo</div>
-                                        <div class="fw-normal cd-text-secondary">@servicio.Nombre</div>
+                                        <div class="fw-normal cd-text-secondary">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</div>
                                     </th>
                                 }
                             </tr>
@@ -199,7 +199,7 @@
                                             <div>
                                                 <div class="fw-semibold">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</div>
                                                 <div class="small cd-text-secondary">
-                                                    @(prof.EspecialidadPrincipal?.Nombre ?? "—") · @prof.MatriculaProfesional
+                                                    @CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer, "—") · @prof.MatriculaProfesional
                                                 </div>
                                             </div>
                                         </div>

@@ -1,5 +1,6 @@
 using ClinicaDental.Application.Common;
 using ClinicaDental.Domain.Entities.Clinico;
+using ClinicaDental.Domain.Entities.Operacion;
 using ClinicaDental.Domain.Enums;
 using ClinicaDental.Domain.ReadModels;
 
@@ -70,6 +71,11 @@ public sealed record RegistrarEvolucionRequest(
 
 public interface IClinicoService
 {
+    Task<IReadOnlyList<Paciente>> ObtenerPacientesAutorizadosAsync(
+        string? busqueda,
+        ActorContexto actor,
+        CancellationToken cancellationToken = default);
+
     Task<ExpedienteResumenDto> ObtenerExpedienteCompletoAsync(
         Guid pacienteId,
         ActorContexto actor,

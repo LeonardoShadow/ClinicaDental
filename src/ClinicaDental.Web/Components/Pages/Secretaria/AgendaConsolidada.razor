@@ -204,7 +204,7 @@
                                     <span class="cd-doctor-dot me-1" style="background-color: @GetSafeColor(cita.Profesional?.ColorAgenda);"></span>
                                     @GetProfesionalName(cita.Profesional)
                                 </span>
-                                <span>@(cita.Servicio?.Nombre ?? Localizer["Common_NotAvailable"])</span>
+                                <span>@CatalogLocalizationHelper.ServiceName(cita.Servicio, Localizer, Localizer["Common_NotAvailable"])</span>
                                 <span class="tabular-nums">Bs @cita.PrecioAcordado.ToString("N2")</span>
                             </div>
                             @if (!string.IsNullOrWhiteSpace(cita.MotivoConsultaInicial))

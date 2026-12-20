@@ -1,0 +1,104 @@
+@page "/clinico/pacientes"
+@layout InternalLayout
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
+
+<PageTitle>@Localizer["Clin_Records_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="clinical-records-list-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-info mb-2">RN-08 · @Localizer["Role_ODONTOLOGO"]</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Clin_Records_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Clin_Records_Subtitle"]</p>
+            </div>
+            <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadAuthorizedPatientsAsync" disabled="@IsLoading">
+                @Localizer["Common_Refresh"]
+            </button>
+        </div>
+
+        <div class="row g-3 mt-3 align-items-end">
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="clin-rec-search">@Localizer["Clin_Agenda_QuickPatientLookup"]</label>
+                <div class="input-group">
+                    <input id="clin-rec-search"
+                           type="search"
+                           class="form-control"
+                           placeholder="@Localizer["Sec_Patients_SearchPlaceholder"]"
+                           @bind="SearchTerm"
+                           data-testid="clin-records-search" />
+                    <button type="button" class="btn-cd-primary" @onclick="LoadAuthorizedPatientsAsync" disabled="@IsLoading">
+                        @Localizer["Common_Search"]
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="clin-records-error">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (AuthorizedPatients.Count == 0)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary" data-testid="clin-records-empty">
+            @Localizer["Clin_Records_Empty"]
+        </div>
+    }
+    else
+    {
+        <div class="cd-surface p-4" data-testid="clin-records-table">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>@Localizer["Sec_Patients_ColCode"]</th>
+                            <th>@Localizer["Sec_Patients_ColName"]</th>
+                            <th>@Localizer["Auth_DocumentId"]</th>
+                            <th>@Localizer["Auth_Phone"]</th>
+                            <th class="text-end">@Localizer["Common_Actions"]</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var pac in AuthorizedPatients)
+                        {
+                            int edad = PortalAssetHelper.CalculateAge(pac.FechaNacimiento, DateOnly.FromDateTime(DateTime.Today));
+                            <tr data-testid="@($"clin-record-row-{pac.CodigoPaciente}")">
+                                <td class="tabular-nums small fw-semibold">@pac.CodigoPaciente</td>
+                                <td>
+                                    <div class="fw-semibold d-flex align-items-center gap-2">
+                                        <span>@pac.NombreCompleto</span>
+                                        <span class="cd-badge @(pac.EsMenor ? "cd-badge-pediatric" : "cd-badge-neutral") tabular-nums">
+                                            @edad @Localizer["Common_YearsOld"]
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="tabular-nums small cd-text-secondary">@(string.IsNullOrWhiteSpace(pac.DocumentoIdentidad) ? "—" : pac.DocumentoIdentidad)</td>
+                                <td class="tabular-nums small cd-text-secondary">@(string.IsNullOrWhiteSpace(pac.Telefono) ? "—" : pac.Telefono)</td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex flex-wrap gap-2 justify-content-end">
+                                        <a href="/clinico/expediente/@pac.Id"
+                                           class="btn-cd-primary btn-sm"
+                                           data-testid="@($"btn-open-record-{pac.CodigoPaciente}")">
+                                            @Localizer["Clin_Agenda_OpenRecord"]
+                                        </a>
+                                        <a href="/clinico/reporte-historial?pacienteId=@pac.Id"
+                                           class="btn-cd-outline btn-sm">
+                                            @Localizer["Nav_ClinicalHistoryReport"]
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>
