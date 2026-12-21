@@ -15,8 +15,10 @@ coverage/
 
 # Secretos y configuracion local (PROHIBIDO subir a Git)
 appsettings.Development.json
+appsettings.Production.json
 appsettings.*.local.json
 **/appsettings.Development.json
+**/appsettings.Production.json
 .env
 .env.*
 secrets.json
