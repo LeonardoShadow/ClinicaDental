@@ -1,0 +1,66 @@
+@if (IsOpen && Comprobante is not null)
+{
+    <div class="cd-receipt-backdrop" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title" data-testid="comprobante-modal">
+        <div class="cd-receipt-card cd-printable-receipt">
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                <div>
+                    <div class="small text-uppercase fw-bold cd-text-secondary">@Localizer["Brand_Name"]</div>
+                    <h2 id="receipt-modal-title" class="h5 fw-bold mb-0">@Localizer["Billing_ReceiptTitle"]</h2>
+                </div>
+                <span class="cd-badge cd-badge-success tabular-nums" data-testid="receipt-number">
+                    @Comprobante.NumeroComprobante
+                </span>
+            </div>
+
+            <dl class="row small mb-3">
+                <dt class="col-5 cd-text-secondary">@Localizer["Billing_AccountNumber"]</dt>
+                <dd class="col-7 fw-semibold tabular-nums mb-1">@Comprobante.NumeroCuenta</dd>
+
+                <dt class="col-5 cd-text-secondary">@Localizer["Sec_Patients_ColName"]</dt>
+                <dd class="col-7 fw-semibold mb-1">@Comprobante.NombrePaciente</dd>
+
+                <dt class="col-5 cd-text-secondary">@Localizer["Billing_PaymentDate"]</dt>
+                <dd class="col-7 tabular-nums mb-1">@Comprobante.FechaPago.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+
+                <dt class="col-5 cd-text-secondary">@Localizer["Billing_PaymentMethod"]</dt>
+                <dd class="col-7 mb-1">@Localizer[$"PaymentMethod_{Comprobante.MetodoPago.ToDbValue()}"]</dd>
+
+                @if (!string.IsNullOrWhiteSpace(Comprobante.ReferenciaOperacion))
+                {
+                    <dt class="col-5 cd-text-secondary">@Localizer["Billing_Reference"]</dt>
+                    <dd class="col-7 tabular-nums mb-1">@Comprobante.ReferenciaOperacion</dd>
+                }
+            </dl>
+
+            <div class="cd-surface-alt p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">@Localizer["Billing_AmountPaid"]</span>
+                    <span class="h4 fw-bold mb-0 tabular-nums" data-testid="receipt-amount">
+                        Bs @Comprobante.MontoPagado.ToString("N2") (@Comprobante.Moneda)
+                    </span>
+                </div>
+                <div class="d-flex justify-content-between small cd-text-secondary">
+                    <span>@Localizer["Billing_NetTotal"]</span>
+                    <span class="tabular-nums">Bs @Comprobante.TotalCuentaNeto.ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between small cd-text-secondary">
+                    <span>@Localizer["Billing_AccumulatedPaid"]</span>
+                    <span class="tabular-nums">Bs @Comprobante.TotalPagadoAcumulado.ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between small fw-bold mt-1 pt-1 border-top">
+                    <span>@Localizer["Billing_RemainingBalance"]</span>
+                    <span class="tabular-nums" data-testid="receipt-balance">Bs @Comprobante.SaldoPendienteActual.ToString("N2")</span>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 cd-no-print">
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="HandleCloseAsync" data-testid="btn-close-receipt">
+                    @Localizer["Common_Close"]
+                </button>
+                <button type="button" class="btn-cd-primary btn-sm" @onclick="PrintAsync" data-testid="btn-print-receipt">
+                    @Localizer["Billing_PrintReceipt"]
+                </button>
+            </div>
+        </div>
+    </div>
+}

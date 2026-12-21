@@ -1,0 +1,85 @@
+@page "/auth/registro"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Auth_RegisterTitle"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-auth-wrapper-wide">
+    <div class="cd-surface p-4 p-md-5">
+        <div class="mb-4">
+            <h1 class="h3 fw-bold mb-2">@Localizer["Auth_RegisterTitle"]</h1>
+            <p class="cd-text-secondary small mb-0">@Localizer["Auth_RegisterSubtitle"]</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ErrorMessage))
+        {
+            <div class="alert alert-danger py-2 px-3 small" role="alert" data-testid="register-error">
+                @ErrorMessage
+            </div>
+        }
+
+        <div class="cd-surface-alt p-3 mb-4 small cd-text-secondary">
+            @Localizer["Auth_MinorNotice"]
+        </div>
+
+        <form method="post" action="/auth/register" data-testid="register-form">
+            <AntiforgeryToken />
+            @if (!string.IsNullOrEmpty(ReturnUrl))
+            {
+                <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+            }
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="reg-nombres" class="form-label">@Localizer["Auth_FirstName"]</label>
+                    <input id="reg-nombres" name="nombres" type="text" class="form-control" maxlength="80" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-apellidos" class="form-label">@Localizer["Auth_LastName"]</label>
+                    <input id="reg-apellidos" name="apellidos" type="text" class="form-control" maxlength="80" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-nacimiento" class="form-label">@Localizer["Auth_BirthDate"]</label>
+                    <input id="reg-nacimiento" name="fechaNacimiento" type="date" class="form-control" max="@MaxAdultBirthDate" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-documento" class="form-label">@Localizer["Auth_DocumentId"]</label>
+                    <input id="reg-documento" name="documentoIdentidad" type="text" class="form-control" maxlength="30" />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-email" class="form-label">@Localizer["Auth_Email"]</label>
+                    <input id="reg-email" name="email" type="email" class="form-control" autocomplete="email" maxlength="150" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-telefono" class="form-label">@Localizer["Auth_Phone"]</label>
+                    <input id="reg-telefono" name="telefono" type="tel" class="form-control" maxlength="30" />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-password" class="form-label">@Localizer["Auth_Password"]</label>
+                    <input id="reg-password" name="password" type="password" class="form-control" autocomplete="new-password" minlength="8" maxlength="256" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label for="reg-confirm" class="form-label">@Localizer["Auth_ConfirmPassword"]</label>
+                    <input id="reg-confirm" name="confirmPassword" type="password" class="form-control" autocomplete="new-password" minlength="8" maxlength="256" required />
+                </div>
+            </div>
+
+            <button type="submit" class="btn-cd-primary w-100 mt-4" data-testid="register-submit">
+                @Localizer["Auth_Register"]
+            </button>
+        </form>
+
+        <hr class="my-4" style="border-color: var(--border-subtle);" />
+
+        <p class="text-center small cd-text-secondary mb-0">
+            @Localizer["Auth_HaveAccountPrompt"]
+            <a href="/auth/login" class="fw-semibold">@Localizer["Auth_Login"]</a>
+        </p>
+    </div>
+</div>

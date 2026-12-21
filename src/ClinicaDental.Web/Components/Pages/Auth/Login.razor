@@ -1,0 +1,69 @@
+@page "/auth/login"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Auth_LoginTitle"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-auth-wrapper">
+    <div class="cd-surface p-4 p-md-5">
+        <div class="mb-4 text-center">
+            <span class="cd-brand-mark mx-auto mb-3" style="width: 48px; height: 48px; font-size: 1.15rem;" aria-hidden="true">CD</span>
+            <h1 class="h3 fw-bold mb-2">@Localizer["Auth_LoginTitle"]</h1>
+            <p class="cd-text-secondary small mb-0">@Localizer["Auth_LoginSubtitle"]</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ErrorMessage))
+        {
+            <div class="alert alert-danger py-2 px-3 small" role="alert" data-testid="login-error">
+                @ErrorMessage
+            </div>
+        }
+
+        <form method="post" action="/auth/login" data-testid="login-form">
+            <AntiforgeryToken />
+            @if (!string.IsNullOrEmpty(ReturnUrl))
+            {
+                <input type="hidden" name="returnUrl" value="@ReturnUrl" />
+            }
+
+            <div class="mb-3">
+                <label for="login-email" class="form-label">@Localizer["Auth_Email"]</label>
+                <input id="login-email"
+                       name="email"
+                       type="email"
+                       class="form-control"
+                       autocomplete="username"
+                       maxlength="150"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label for="login-password" class="form-label">@Localizer["Auth_Password"]</label>
+                <input id="login-password"
+                       name="password"
+                       type="password"
+                       class="form-control"
+                       autocomplete="current-password"
+                       maxlength="256"
+                       required />
+            </div>
+
+            <div class="form-check mb-4">
+                <input id="login-remember" name="rememberMe" type="checkbox" value="true" class="form-check-input" />
+                <label for="login-remember" class="form-check-label small cd-text-secondary">
+                    @Localizer["Auth_RememberMe"]
+                </label>
+            </div>
+
+            <button type="submit" class="btn-cd-primary w-100" data-testid="login-submit">
+                @Localizer["Auth_Login"]
+            </button>
+        </form>
+
+        <hr class="my-4" style="border-color: var(--border-subtle);" />
+
+        <p class="text-center small cd-text-secondary mb-0">
+            @Localizer["Auth_NoAccountPrompt"]
+            <a href="/auth/registro" class="fw-semibold">@Localizer["Auth_Register"]</a>
+        </p>
+    </div>
+</div>

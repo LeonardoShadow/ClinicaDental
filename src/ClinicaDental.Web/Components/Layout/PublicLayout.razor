@@ -1,0 +1,51 @@
+@inherits LayoutComponentBase
+
+<div class="cd-public-shell">
+    <header class="cd-public-header">
+        <div class="container py-2 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a href="/" class="cd-brand">
+                <span class="cd-brand-mark" aria-hidden="true">CD</span>
+                <span>
+                    <span class="d-block lh-1">@Localizer["Brand_Name"]</span>
+                    <small class="cd-text-secondary fw-normal" style="font-size: 0.74rem;">@Localizer["Brand_Tagline"]</small>
+                </span>
+            </a>
+
+            <nav class="d-flex flex-wrap align-items-center gap-1" aria-label="Navegación pública">
+                <NavLink href="/" Match="NavLinkMatch.All" class="cd-public-nav-link">@Localizer["Nav_Home"]</NavLink>
+                <NavLink href="/servicios" class="cd-public-nav-link">@Localizer["Nav_Services"]</NavLink>
+                <NavLink href="/profesionales" class="cd-public-nav-link">@Localizer["Nav_Professionals"]</NavLink>
+                <NavLink href="/odontopediatria" class="cd-public-nav-link">@Localizer["Nav_Pediatric"]</NavLink>
+                <NavLink href="/reservar" class="cd-public-nav-link">@Localizer["Nav_BookAppointment"]</NavLink>
+            </nav>
+
+            <div class="d-flex align-items-center gap-2">
+                <LanguageSelector />
+                <ThemeToggle />
+
+                <AuthorizeView>
+                    <Authorized>
+                        <a href="@DashboardHref" class="btn-cd-primary btn-sm">@Localizer["Auth_GoToPanel"]</a>
+                    </Authorized>
+                    <NotAuthorized>
+                        <a href="/auth/login" class="btn-cd-outline btn-sm">@Localizer["Auth_Login"]</a>
+                        <a href="/auth/registro" class="btn-cd-primary btn-sm d-none d-sm-inline-block">@Localizer["Auth_Register"]</a>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-4 flex-grow-1">
+        @Body
+    </main>
+
+    <footer class="cd-public-footer">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>@Localizer["Footer_Rights"]</span>
+            <span class="small">BOB · ES / EN / PT</span>
+        </div>
+    </footer>
+
+    <ToastContainer />
+</div>

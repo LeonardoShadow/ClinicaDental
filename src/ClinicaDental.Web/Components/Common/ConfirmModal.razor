@@ -1,0 +1,23 @@
+@if (IsOpen)
+{
+    <div class="cd-modal-backdrop" role="presentation" data-testid="confirm-modal">
+        <div class="cd-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="@TitleId">
+            <h2 id="@TitleId" class="h5 fw-bold mb-2">@Title</h2>
+            <p class="cd-text-secondary mb-4">@Message</p>
+            <div class="d-flex justify-content-end gap-2">
+                <button type="button"
+                        class="btn-cd-outline"
+                        data-testid="confirm-modal-cancel"
+                        @onclick="HandleCancelAsync">
+                    @(CancelText ?? Localizer["Common_Cancel"])
+                </button>
+                <button type="button"
+                        class="@ConfirmButtonCss"
+                        data-testid="confirm-modal-confirm"
+                        @onclick="HandleConfirmAsync">
+                    @(ConfirmText ?? Localizer["Common_Confirm"])
+                </button>
+            </div>
+        </div>
+    </div>
+}

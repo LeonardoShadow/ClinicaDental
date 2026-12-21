@@ -1,0 +1,19 @@
+@if (Messages.Count > 0)
+{
+    <div class="cd-toast-stack" aria-live="polite" aria-atomic="true" data-testid="toast-container">
+        @foreach (ToastMessage toast in Messages)
+        {
+            <div class="cd-toast @GetToastCssClass(toast.Level)" role="status" data-testid="toast-item">
+                <div>
+                    <div class="fw-semibold small">@toast.Title</div>
+                    <div class="small cd-text-secondary">@toast.Message</div>
+                </div>
+                <button type="button"
+                        class="btn-close btn-sm"
+                        aria-label="@Localizer["Common_Close"]"
+                        @onclick="() => Dismiss(toast.Id)">
+                </button>
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,21 @@
+@page "/auth/acceso-denegado"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Auth_AccessDeniedTitle"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-auth-wrapper-wide">
+    <div class="cd-surface p-4 p-md-5 text-center" data-testid="access-denied-page">
+        <span class="cd-badge cd-badge-danger mb-3">HTTP 403</span>
+        <h1 class="h3 fw-bold mb-3">@Localizer["Auth_AccessDeniedTitle"]</h1>
+        <p class="cd-text-secondary mb-3">@Localizer["Auth_AccessDeniedMessage"]</p>
+
+        <div class="cd-surface-alt p-3 text-start small cd-text-secondary mb-4">
+            @Localizer["Auth_AccessDeniedRn08Hint"]
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3">
+            <ActiveRoleSwitcher />
+            <a href="/" class="btn-cd-primary">@Localizer["Common_BackHome"]</a>
+        </div>
+    </div>
+</div>

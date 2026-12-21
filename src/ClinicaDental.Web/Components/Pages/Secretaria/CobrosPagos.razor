@@ -1,0 +1,388 @@
+@page "/recepcion/cobros"
+@page "/admin/cobros"
+@layout InternalLayout
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireCajaActiva)]
+@using ClinicaDental.Application.Patterns.Strategy
+
+<PageTitle>@Localizer["Billing_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="cobros-pagos-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Billing_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Billing_Subtitle"]</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button"
+                        class="btn-cd-primary btn-sm"
+                        @onclick="ToggleCreatePanel"
+                        data-testid="btn-nueva-cuenta">
+                    @Localizer["Billing_NewAccount"]
+                </button>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadPendingAccountsAsync" disabled="@IsLoading">
+                    @Localizer["Common_Refresh"]
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-3 align-items-end">
+            <div class="col-12 col-md-6">
+                <label class="form-label" for="billing-search-patient">@Localizer["Billing_FilterByPatient"]</label>
+                <div class="input-group">
+                    <input id="billing-search-patient"
+                           type="text"
+                           class="form-control"
+                           placeholder="@Localizer["Sec_Patients_SearchPlaceholder"]"
+                           @bind="PatientSearchTerm" />
+                    <button type="button" class="btn-cd-outline" @onclick="SearchPatientsAsync">
+                        @Localizer["Common_Search"]
+                    </button>
+                </div>
+            </div>
+            @if (FilteredPatient is not null)
+            {
+                <div class="col-12 col-md-6 d-flex align-items-center gap-2">
+                    <span class="cd-badge cd-badge-info">@FilteredPatient.NombreCompleto</span>
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="ClearPatientFilterAsync">
+                        @Localizer["Billing_ShowAllPending"]
+                    </button>
+                </div>
+            }
+        </div>
+
+        @if (FoundPatients.Count > 0)
+        {
+            <div class="mt-3 pt-3 border-top d-flex flex-wrap gap-2">
+                @foreach (var pac in FoundPatients)
+                {
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="() => SelectFilterPatientAsync(pac)">
+                        @pac.NombreCompleto (@pac.CodigoPaciente)
+                    </button>
+                }
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="billing-error">@ErrorMessage</div>
+    }
+
+    @if (IsCreatePanelOpen)
+    {
+        <div class="cd-surface p-4 d-flex flex-column gap-3" data-testid="crear-cuenta-panel">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="h5 fw-bold mb-0">@Localizer["Billing_NewAccount"]</h2>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="ToggleCreatePanel">@Localizer["Common_Cancel"]</button>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="new-acc-patient">@Localizer["Sec_Patients_ColName"]</label>
+                    <select id="new-acc-patient" class="form-select" @bind="NewAccountPacienteId">
+                        <option value="@Guid.Empty">@Localizer["Common_SelectOption"]</option>
+                        @foreach (var pac in AllSelectablePatients)
+                        {
+                            <option value="@pac.Id">@pac.NombreCompleto (@pac.CodigoPaciente)</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-12 col-md-6">
+                    <label class="form-label" for="new-acc-obs">@Localizer["Sec_Reception_Notes"]</label>
+                    <input id="new-acc-obs" type="text" class="form-control" maxlength="500" @bind="NewAccountObservaciones" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-semibold small">@Localizer["Billing_Items"]</span>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="AddItemRow">
+                    + @Localizer["Billing_AddItem"]
+                </button>
+            </div>
+
+            @for (int i = 0; i < NewAccountItems.Count; i++)
+            {
+                int index = i;
+                var row = NewAccountItems[index];
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label small">@Localizer["Sec_Reception_Service"]</label>
+                        <select class="form-select form-select-sm" value="@row.ServicioId" @onchange="e => HandleItemServiceChanged(index, e)">
+                            <option value="@Guid.Empty">@Localizer["Common_SelectOption"]</option>
+                            @foreach (var srv in Servicios)
+                            {
+                                <option value="@srv.Id">@CatalogLocalizationHelper.ServiceName(srv, Localizer) (Bs @srv.PrecioReferencial.ToString("N2"))</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <label class="form-label small">@Localizer["Billing_ItemDescription"]</label>
+                        <input type="text" class="form-control form-control-sm" @bind="row.Descripcion" />
+                    </div>
+                    <div class="col-4 col-md-1">
+                        <label class="form-label small">@Localizer["Billing_Qty"]</label>
+                        <input type="number" class="form-control form-control-sm" min="1" @bind="row.Cantidad" />
+                    </div>
+                    <div class="col-4 col-md-2">
+                        <label class="form-label small">@Localizer["Billing_UnitPrice"]</label>
+                        <input type="number" step="0.01" min="0" class="form-control form-control-sm" @bind="row.PrecioUnitario" />
+                    </div>
+                    <div class="col-4 col-md-2 d-flex justify-content-end">
+                        <button type="button" class="btn btn-outline-danger btn-sm" @onclick="() => RemoveItemRow(index)">
+                            @Localizer["Common_Remove"]
+                        </button>
+                    </div>
+                </div>
+            }
+
+            <div class="row g-3 border-top pt-3">
+                <div class="col-12 col-md-4">
+                    <label class="form-label small" for="new-acc-disc-type">@Localizer["Billing_DiscountType"]</label>
+                    <select id="new-acc-disc-type" class="form-select form-select-sm" @bind="NewAccountDiscountType">
+                        <option value="@TipoDescuento.Ninguno">@Localizer["Billing_DiscountNone"]</option>
+                        <option value="@TipoDescuento.Porcentaje">@Localizer["Billing_DiscountPercent"]</option>
+                        <option value="@TipoDescuento.MontoFijo">@Localizer["Billing_DiscountFixed"]</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-4">
+                    <label class="form-label small" for="new-acc-disc-val">@Localizer["Billing_DiscountValue"]</label>
+                    <input id="new-acc-disc-val" type="number" step="0.01" min="0" class="form-control form-control-sm" @bind="NewAccountDiscountValue" />
+                </div>
+                <div class="col-6 col-md-4">
+                    <label class="form-label small" for="new-acc-disc-reason">@Localizer["Billing_DiscountReason"]</label>
+                    <input id="new-acc-disc-reason" type="text" class="form-control form-control-sm" maxlength="250" @bind="NewAccountDiscountReason" />
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                <div class="fw-bold tabular-nums">
+                    @Localizer["Billing_EstimatedSubtotal"]: Bs @EstimatedNewSubtotal.ToString("N2")
+                </div>
+                <button type="button" class="btn-cd-primary" disabled="@IsProcessing" @onclick="CreateAccountAsync" data-testid="btn-guardar-cuenta">
+                    @(IsProcessing ? Localizer["Common_Saving"] : Localizer["Billing_CreateAccountButton"])
+                </button>
+            </div>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-5">
+            <div class="cd-surface p-4 d-flex flex-column gap-3">
+                <h2 class="h5 fw-bold mb-0">@Localizer["Billing_AccountsList"]</h2>
+
+                @if (IsLoading)
+                {
+                    <div class="cd-text-secondary small">@Localizer["Common_Loading"]</div>
+                }
+                else if (Cuentas.Count == 0)
+                {
+                    <div class="cd-text-secondary small" data-testid="billing-empty">@Localizer["Billing_NoAccounts"]</div>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-2" data-testid="billing-accounts-list">
+                        @foreach (var cuenta in Cuentas)
+                        {
+                            bool isSelected = SelectedCuenta?.Id == cuenta.Id;
+                            <button type="button"
+                                    class="text-start p-3 cd-surface-alt border @(isSelected ? "border-primary" : string.Empty)"
+                                    @onclick="() => SelectCuentaAsync(cuenta.Id)"
+                                    data-testid="cuenta-card-@cuenta.NumeroCuenta">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-1">
+                                    <strong class="tabular-nums">@cuenta.NumeroCuenta</strong>
+                                    <StatusBadge EstadoCuenta="cuenta.Estado" />
+                                </div>
+                                <div class="small fw-medium">@(cuenta.Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])</div>
+                                <div class="d-flex justify-content-between small cd-text-secondary mt-1 tabular-nums">
+                                    <span>@Localizer["Billing_NetTotal"]: Bs @cuenta.TotalNeto.ToString("N2")</span>
+                                    <span class="fw-bold">@Localizer["Billing_RemainingBalance"]: Bs @cuenta.SaldoPendiente.ToString("N2")</span>
+                                </div>
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-7">
+            @if (SelectedCuenta is null)
+            {
+                <div class="cd-surface p-4 text-center cd-text-secondary">
+                    @Localizer["Billing_SelectAccountPrompt"]
+                </div>
+            }
+            else
+            {
+                <div class="cd-surface p-4 d-flex flex-column gap-4" data-testid="cuenta-detail-panel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 border-bottom pb-3">
+                        <div>
+                            <div class="d-flex align-items-center gap-2">
+                                <h2 class="h4 fw-bold mb-0 tabular-nums">@SelectedCuenta.NumeroCuenta</h2>
+                                <StatusBadge EstadoCuenta="SelectedCuenta.Estado" />
+                            </div>
+                            <div class="small cd-text-secondary mt-1">
+                                @(SelectedCuenta.Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])
+                            </div>
+                        </div>
+                        <div class="text-end tabular-nums">
+                            <div class="small cd-text-secondary">@Localizer["Billing_RemainingBalance"]</div>
+                            <div class="h3 fw-bold mb-0" data-testid="cuenta-saldo-pendiente">
+                                Bs @SelectedCuenta.SaldoPendiente.ToString("N2")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 text-center tabular-nums">
+                        <div class="col-4">
+                            <div class="cd-surface-alt p-2">
+                                <div class="small cd-text-secondary">@Localizer["Billing_Subtotal"]</div>
+                                <div class="fw-bold">Bs @SelectedCuenta.Subtotal.ToString("N2")</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="cd-surface-alt p-2">
+                                <div class="small cd-text-secondary">@Localizer["Billing_NetTotal"]</div>
+                                <div class="fw-bold">Bs @SelectedCuenta.TotalNeto.ToString("N2")</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="cd-surface-alt p-2">
+                                <div class="small cd-text-secondary">@Localizer["Billing_AccumulatedPaid"]</div>
+                                <div class="fw-bold">Bs @SelectedCuenta.TotalPagado.ToString("N2")</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (SelectedCuenta.Detalles.Count > 0)
+                    {
+                        <div>
+                            <h3 class="h6 fw-bold mb-2">@Localizer["Billing_Items"]</h3>
+                            <div class="table-responsive">
+                                <table class="table table-sm mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>@Localizer["Billing_ItemDescription"]</th>
+                                            <th class="text-end">@Localizer["Billing_Qty"]</th>
+                                            <th class="text-end">@Localizer["Billing_UnitPrice"]</th>
+                                            <th class="text-end">@Localizer["Billing_Subtotal"]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var det in SelectedCuenta.Detalles)
+                                        {
+                                            <tr>
+                                                <td>@det.DescripcionItem</td>
+                                                <td class="text-end tabular-nums">@det.Cantidad</td>
+                                                <td class="text-end tabular-nums">Bs @det.PrecioUnitario.ToString("N2")</td>
+                                                <td class="text-end tabular-nums fw-semibold">Bs @det.SubtotalLinea.ToString("N2")</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    }
+
+                    @if (SelectedCuenta.SaldoPendiente > 0m && SelectedCuenta.Estado != EstadoCuentaCobro.Anulada)
+                    {
+                        <div class="cd-surface-alt p-3 d-flex flex-column gap-3" data-testid="registrar-pago-panel">
+                            <h3 class="h6 fw-bold mb-0">@Localizer["Billing_RegisterPaymentTitle"]</h3>
+                            <div class="row g-2">
+                                <div class="col-6 col-md-4">
+                                    <label class="form-label small" for="pago-monto">@Localizer["Billing_AmountBob"]</label>
+                                    <input id="pago-monto"
+                                           type="number"
+                                           step="0.01"
+                                           min="0.01"
+                                           class="form-control form-control-sm"
+                                           @bind="PagoMonto"
+                                           data-testid="input-pago-monto" />
+                                </div>
+                                <div class="col-6 col-md-4">
+                                    <label class="form-label small" for="pago-metodo">@Localizer["Billing_PaymentMethod"]</label>
+                                    <select id="pago-metodo" class="form-select form-select-sm" @bind="PagoMetodo" data-testid="select-pago-metodo">
+                                        @foreach (var metodo in Enum.GetValues<MetodoPago>())
+                                        {
+                                            <option value="@metodo">@Localizer[$"PaymentMethod_{metodo.ToDbValue()}"]</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label small" for="pago-ref">@Localizer["Billing_Reference"]</label>
+                                    <input id="pago-ref" type="text" class="form-control form-control-sm" maxlength="120" @bind="PagoReferencia" />
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end">
+                                <button type="button"
+                                        class="btn-cd-primary btn-sm"
+                                        disabled="@IsProcessing"
+                                        @onclick="RegisterPaymentAsync"
+                                        data-testid="btn-registrar-pago">
+                                    @(IsProcessing ? Localizer["Common_Saving"] : Localizer["Billing_RegisterPaymentButton"])
+                                </button>
+                            </div>
+                        </div>
+                    }
+
+                    <div>
+                        <h3 class="h6 fw-bold mb-2">@Localizer["Billing_PaymentHistory"]</h3>
+                        @if (SelectedCuenta.Pagos.Count == 0)
+                        {
+                            <p class="small cd-text-secondary mb-0">@Localizer["Billing_NoPayments"]</p>
+                        }
+                        else
+                        {
+                            <div class="d-flex flex-column gap-2" data-testid="pagos-history-list">
+                                @foreach (var pago in SelectedCuenta.Pagos)
+                                {
+                                    <div class="cd-surface-alt p-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                        <div class="small">
+                                            <strong class="tabular-nums">@pago.NumeroComprobante</strong>
+                                            · <span class="tabular-nums fw-semibold">Bs @pago.Monto.ToString("N2")</span>
+                                            · @Localizer[$"PaymentMethod_{pago.MetodoPago.ToDbValue()}"]
+                                            · <span class="cd-text-secondary tabular-nums">@pago.FechaPago.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                                            @if (pago.Anulado)
+                                            {
+                                                <span class="cd-badge cd-badge-danger ms-1">@Localizer["Billing_Voided"]</span>
+                                            }
+                                        </div>
+                                        @if (!pago.Anulado)
+                                        {
+                                            <div class="d-flex gap-1">
+                                                <button type="button"
+                                                        class="btn-cd-outline btn-sm"
+                                                        @onclick="() => OpenReceiptForPago(pago)">
+                                                    @Localizer["Billing_ViewReceipt"]
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-outline-danger btn-sm"
+                                                        disabled="@IsProcessing"
+                                                        @onclick="() => RequestVoidPayment(pago)">
+                                                    @Localizer["Billing_VoidPayment"]
+                                                </button>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<ComprobanteModal IsOpen="@(ActiveReceipt is not null)"
+                  Comprobante="ActiveReceipt"
+                  OnClose="CloseReceiptModal" />
+
+<ConfirmModal IsOpen="@(VoidingPago is not null)"
+              Title="@Localizer["Billing_VoidModalTitle"]"
+              Message="@Localizer["Billing_VoidModalMessage"]"
+              ConfirmText="@Localizer["Billing_VoidPayment"]"
+              IsDestructive="true"
+              OnConfirm="ConfirmVoidPaymentAsync"
+              OnCancel="CloseVoidModal" />

@@ -1,0 +1,111 @@
+@page "/paciente/perfil"
+@layout InternalLayout
+@attribute [Authorize(Policy = AuthorizationPolicies.RequirePacienteActivo)]
+@rendermode InteractiveServer
+
+<PageTitle>@Localizer["Nav_MyProfile"] · @Localizer["Brand_Name"]</PageTitle>
+
+<section data-testid="paciente-perfil-page">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1">@Localizer["Patient_ProfileTitle"]</h1>
+        <p class="cd-text-secondary small mb-0">@Localizer["Patient_ProfileSubtitle"]</p>
+    </div>
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (PerfilPaciente is null)
+    {
+        <div class="alert alert-warning small">@Localizer["Common_UnexpectedError"]</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="cd-surface p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <span class="small cd-text-secondary">
+                            @Localizer["Patient_PatientCode"]: <strong class="tabular-nums">@PerfilPaciente.CodigoPaciente</strong>
+                        </span>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+                    {
+                        <div class="alert alert-danger py-2 px-3 small mb-3" role="alert" data-testid="perfil-error">
+                            @ErrorMessage
+                        </div>
+                    }
+
+                    <form @onsubmit="HandleSaveAsync" @onsubmit:preventDefault="true" data-testid="perfil-form">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="perf-nombres" class="form-label">@Localizer["Auth_FirstName"]</label>
+                                <input id="perf-nombres" class="form-control" maxlength="80" required @bind="Nombres" data-testid="perf-nombres" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-apellidos" class="form-label">@Localizer["Auth_LastName"]</label>
+                                <input id="perf-apellidos" class="form-control" maxlength="80" required @bind="Apellidos" data-testid="perf-apellidos" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-nacimiento" class="form-label">@Localizer["Auth_BirthDate"]</label>
+                                <input id="perf-nacimiento" type="date" class="form-control tabular-nums" required @bind="FechaNacimiento" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-documento" class="form-label">@Localizer["Auth_DocumentId"]</label>
+                                <input id="perf-documento" class="form-control" maxlength="30" @bind="DocumentoIdentidad" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-sexo" class="form-label">@Localizer["Patient_Sex"]</label>
+                                <select id="perf-sexo" class="form-select" @bind="SelectedSexoValue">
+                                    <option value="">@Localizer["Common_SelectOption"]</option>
+                                    @foreach (SexoPaciente sexo in Enum.GetValues<SexoPaciente>())
+                                    {
+                                        <option value="@sexo.ToDbValue()">@Localizer[$"Sexo_{sexo.ToDbValue()}"]</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-telefono" class="form-label">@Localizer["Auth_Phone"]</label>
+                                <input id="perf-telefono" type="tel" class="form-control" maxlength="30" @bind="Telefono" data-testid="perf-telefono" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-email" class="form-label">@Localizer["Auth_Email"]</label>
+                                <input id="perf-email" type="email" class="form-control" maxlength="150" @bind="Email" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-direccion" class="form-label">@Localizer["Patient_Address"]</label>
+                                <input id="perf-direccion" class="form-control" maxlength="250" @bind="Direccion" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-emerg-nom" class="form-label">@Localizer["Patient_EmergencyName"]</label>
+                                <input id="perf-emerg-nom" class="form-control" maxlength="120" @bind="ContactoEmergenciaNombre" />
+                            </div>
+                            <div class="col-md-6">
+                                <label for="perf-emerg-tel" class="form-label">@Localizer["Patient_EmergencyPhone"]</label>
+                                <input id="perf-emerg-tel" type="tel" class="form-control" maxlength="30" @bind="ContactoEmergenciaTelefono" />
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit"
+                                    class="btn-cd-primary"
+                                    disabled="@IsSaving"
+                                    data-testid="perfil-save-btn">
+                                @(IsSaving ? Localizer["Common_Saving"].Value : Localizer["Common_Save"].Value)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="cd-surface p-4">
+                    <h2 class="h6 fw-bold mb-2">@Localizer["Patient_LanguagePreferenceTitle"]</h2>
+                    <p class="small cd-text-secondary mb-3">@Localizer["Patient_LanguagePreferenceHint"]</p>
+                    <LanguageSelector />
+                </div>
+            </div>
+        </div>
+    }
+</section>

@@ -1,0 +1,19 @@
+﻿@page "/Error"
+@layout PublicLayout
+
+<PageTitle>Error · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-auth-wrapper">
+    <div class="cd-surface p-4 p-md-5 text-center">
+        <span class="cd-badge cd-badge-danger mb-3">HTTP 500</span>
+        <h1 class="h3 fw-bold mb-2">Error</h1>
+        <p class="cd-text-secondary mb-3">@Localizer["Auth_Error_Generic"]</p>
+        @if (ShowRequestId)
+        {
+            <p class="small cd-text-secondary mb-4">
+                <strong>Request ID:</strong> <code>@RequestId</code>
+            </p>
+        }
+        <a href="/" class="btn-cd-primary">@Localizer["Common_BackHome"]</a>
+    </div>
+</div>

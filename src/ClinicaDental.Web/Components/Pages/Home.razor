@@ -1,0 +1,170 @@
+﻿@page "/"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Brand_Name"] · @Localizer["Brand_Tagline"]</PageTitle>
+
+<section class="cd-surface p-4 p-lg-5 mb-4" data-testid="home-hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <span class="cd-badge cd-badge-info mb-3">@Localizer["Brand_Tagline"]</span>
+            <h1 class="display-6 fw-bold mb-3">@Localizer["Home_HeroTitle"]</h1>
+            <p class="lead cd-text-secondary mb-4">
+                @CatalogLocalizationHelper.ClinicDescription(Resumen?.Configuracion, Localizer)
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/reservar" class="btn-cd-primary" data-testid="home-cta-reservar">@Localizer["Home_HeroPrimaryCta"]</a>
+                <a href="/servicios" class="btn-cd-outline" data-testid="home-cta-servicios">@Localizer["Home_HeroSecondaryCta"]</a>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="@PortalAssetHelper.HeroClinicImage"
+                 alt="@Localizer["Brand_Name"]"
+                 class="img-fluid rounded-4 shadow-sm w-100"
+                 style="max-height: 360px; object-fit: cover;" />
+        </div>
+    </div>
+</section>
+
+@if (Resumen?.Contenidos is { Count: > 0 } contenidos)
+{
+    <section class="mb-4" data-testid="home-contents">
+        <div class="row g-3">
+            @foreach (var bloque in contenidos.Take(3))
+            {
+                <div class="col-md-4">
+                    <article class="cd-surface p-4 h-100">
+                        <h2 class="h5 fw-bold mb-2">@CatalogLocalizationHelper.PortalBlockTitle(bloque, Localizer)</h2>
+                        <p class="cd-text-secondary small mb-0">@CatalogLocalizationHelper.PortalBlockBody(bloque, Localizer)</p>
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<section class="mb-4" data-testid="home-featured-services">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <h2 class="h4 fw-bold mb-1">@Localizer["Home_FeaturedServicesTitle"]</h2>
+            <p class="cd-text-secondary small mb-0">@Localizer["Home_FeaturedServicesSubtitle"]</p>
+        </div>
+        <a href="/servicios" class="btn-cd-outline btn-sm">@Localizer["Home_ViewAllServices"]</a>
+    </div>
+
+    <div class="row g-3">
+        @foreach (var servicio in FeaturedServices)
+        {
+            <div class="col-md-6 col-lg-4">
+                <article class="cd-card-interactive p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <StatusBadge AreaAtencion="servicio.AreaAtencion" />
+                        <span class="small cd-text-secondary tabular-nums">@servicio.DuracionMinutos @Localizer["Common_Minutes"]</span>
+                    </div>
+                    <h3 class="h6 fw-bold mb-2">@CatalogLocalizationHelper.ServiceName(servicio, Localizer)</h3>
+                    @if (!string.IsNullOrWhiteSpace(servicio.Descripcion))
+                    {
+                        <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ServiceDescription(servicio, Localizer)</p>
+                    }
+                    <div class="d-flex justify-content-between align-items-center pt-2 mt-auto" style="border-top: 1px solid var(--border-subtle);">
+                        <strong class="tabular-nums">@PortalAssetHelper.FormatBs(servicio.PrecioReferencial)</strong>
+                        <a href="@($"/reservar?servicioId={servicio.Id}")" class="btn-cd-primary btn-sm">@Localizer["Nav_BookAppointment"]</a>
+                    </div>
+                </article>
+            </div>
+        }
+    </div>
+</section>
+
+<section class="cd-pediatric-banner p-4 p-lg-5 mb-4" data-testid="home-pediatric-banner">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+            <img src="@PortalAssetHelper.PediatricImage"
+                 alt="@Localizer["Nav_Pediatric"]"
+                 class="img-fluid rounded-4 shadow-sm w-100"
+                 style="max-height: 260px; object-fit: cover;" />
+        </div>
+        <div class="col-lg-7">
+            <span class="cd-badge cd-badge-pediatric mb-2">@Localizer["Home_PediatricHighlightBadge"]</span>
+            <h2 class="h3 fw-bold mb-2">@Localizer["Home_PediatricHighlightTitle"]</h2>
+            <p class="cd-text-secondary mb-3">
+                @CatalogLocalizationHelper.PediatricSection(Resumen?.Configuracion, Localizer)
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/odontopediatria" class="btn-cd-primary">@Localizer["Home_PediatricHighlightCta"]</a>
+                <a href="/reservar?area=INFANTIL" class="btn-cd-outline">@Localizer["Pediatric_BookChildCta"]</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mb-4" data-testid="home-team">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+            <h2 class="h4 fw-bold mb-1">@Localizer["Home_TeamTitle"]</h2>
+            <p class="cd-text-secondary small mb-0">@Localizer["Home_TeamSubtitle"]</p>
+        </div>
+        <a href="/profesionales" class="btn-cd-outline btn-sm">@Localizer["Home_ViewAllProfessionals"]</a>
+    </div>
+
+    <div class="row g-3">
+        @foreach (var prof in FeaturedProfessionals)
+        {
+            <div class="col-md-4">
+                <article class="cd-surface p-3 h-100 d-flex flex-column" style="@($"border-top: 4px solid {PortalAssetHelper.ResolveAccentColor(prof)};")">
+                    <img src="@PortalAssetHelper.ResolveProfessionalPhoto(prof)"
+                         alt="@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)"
+                         class="cd-portrait-frame mb-3" />
+                    <h3 class="h6 fw-bold mb-1">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</h3>
+                    @if (prof.EspecialidadPrincipal is not null)
+                    {
+                        <span class="small fw-semibold mb-2" style="color: var(--color-primary);">@CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer)</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(prof.Biografia))
+                    {
+                        <p class="cd-text-secondary small mb-3 flex-grow-1">@CatalogLocalizationHelper.ProfessionalBio(prof, Localizer)</p>
+                    }
+                    <a href="@($"/reservar?profesionalId={prof.Id}")" class="btn-cd-outline btn-sm w-100 text-center mt-auto">
+                        @Localizer["Professionals_BookWith"]
+                    </a>
+                </article>
+            </div>
+        }
+    </div>
+</section>
+
+@if (Resumen?.Configuracion is { } config)
+{
+    <section class="cd-surface p-4" data-testid="home-contact">
+        <h2 class="h5 fw-bold mb-3">@Localizer["Home_ContactTitle"]</h2>
+        <div class="row g-3 small">
+            @if (!string.IsNullOrWhiteSpace(config.Direccion))
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="fw-semibold mb-1">@Localizer["Home_ContactAddress"]</div>
+                    <div class="cd-text-secondary">@config.Direccion</div>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(config.TelefonoContacto))
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="fw-semibold mb-1">@Localizer["Home_ContactPhone"]</div>
+                    <div class="cd-text-secondary tabular-nums">@config.TelefonoContacto</div>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(config.EmailContacto))
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="fw-semibold mb-1">@Localizer["Home_ContactEmail"]</div>
+                    <div class="cd-text-secondary">@config.EmailContacto</div>
+                </div>
+            }
+            @if (!string.IsNullOrWhiteSpace(config.HorarioAtencionTexto))
+            {
+                <div class="col-md-6 col-lg-3">
+                    <div class="fw-semibold mb-1">@Localizer["Home_ContactHours"]</div>
+                    <div class="cd-text-secondary">@CatalogLocalizationHelper.ClinicHours(config, Localizer)</div>
+                </div>
+            }
+        </div>
+    </section>
+}

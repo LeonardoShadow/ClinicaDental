@@ -1,0 +1,267 @@
+@page "/admin/horarios"
+@layout InternalLayout
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireAdminActivo)]
+
+<PageTitle>@Localizer["Admin_Sched_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="admin-horarios-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="cd-badge cd-badge-success mb-2">@Localizer["Role_ADMINISTRADOR"] · RN-02</span>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Admin_Sched_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Admin_Sched_Subtitle"]</p>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                <select class="form-select form-select-sm"
+                        style="min-width: 210px;"
+                        value="@FilterProfesionalIdString"
+                        @onchange="OnFilterProfesionalChangedAsync"
+                        aria-label="@Localizer["Booking_Professional"]">
+                    <option value="">@Localizer["Sec_Agenda_AllProfessionals"]</option>
+                    @foreach (var prof in Profesionales)
+                    {
+                        <option value="@prof.Id">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</option>
+                    }
+                </select>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadDataAsync" disabled="@IsLoading">
+                    @Localizer["Common_Refresh"]
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="admin-sched-error">@ErrorMessage</div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else
+    {
+        <div class="row g-4">
+            <div class="col-12 col-xl-7">
+                <div class="cd-surface p-4 h-100">
+                    <h2 class="h5 fw-bold mb-3">@Localizer["Admin_Sched_WorkingHoursTitle"] (@Horarios.Count)</h2>
+                    @if (Horarios.Count == 0)
+                    {
+                        <p class="cd-text-secondary mb-0">@Localizer["Admin_Sched_NoHours"]</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0" data-testid="admin-hours-table">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Booking_Professional"]</th>
+                                        <th>@Localizer["Admin_Sched_ColDay"]</th>
+                                        <th>@Localizer["Admin_Sched_ColRange"]</th>
+                                        <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                        <th class="text-end">@Localizer["Common_Actions"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var horario in Horarios)
+                                    {
+                                        <tr>
+                                            <td class="fw-semibold">@(horario.Profesional?.Empleado?.NombreCompleto ?? "—")</td>
+                                            <td>@GetDayLabel(horario.DiaSemana)</td>
+                                            <td class="tabular-nums">@horario.HoraInicio.ToString("HH:mm") – @horario.HoraFin.ToString("HH:mm")</td>
+                                            <td>
+                                                <span class="cd-badge @(horario.Activo ? "cd-badge-success" : "cd-badge-neutral")">
+                                                    @(horario.Activo ? Localizer["Admin_Common_Active"] : Localizer["Admin_Common_Inactive"])
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button" class="btn-cd-outline btn-sm" @onclick="() => EditHorario(horario)">
+                                                    @Localizer["Common_Edit"]
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+                <div class="cd-surface p-4 h-100" data-testid="admin-hour-form">
+                    <h2 class="h5 fw-bold mb-3">
+                        @(EditingHorarioId.HasValue ? Localizer["Admin_Sched_EditHour"] : Localizer["Admin_Sched_NewHour"])
+                    </h2>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="hr-prof">@Localizer["Booking_Professional"]</label>
+                            <select id="hr-prof" class="form-select" @bind="HorarioProfesionalId">
+                                @foreach (var prof in Profesionales)
+                                {
+                                    <option value="@prof.Id">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="hr-dia">@Localizer["Admin_Sched_ColDay"]</label>
+                            <select id="hr-dia" class="form-select" @bind="HorarioDiaSemana">
+                                @for (short d = 1; d <= 7; d++)
+                                {
+                                    <option value="@d">@GetDayLabel(d)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="hr-inicio">@Localizer["Admin_Sched_StartTime"]</label>
+                            <input id="hr-inicio" type="time" class="form-control" value="@HorarioInicioStr" @onchange="e => HorarioInicioStr = e.Value?.ToString() ?? HorarioInicioStr" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="hr-fin">@Localizer["Admin_Sched_EndTime"]</label>
+                            <input id="hr-fin" type="time" class="form-control" value="@HorarioFinStr" @onchange="e => HorarioFinStr = e.Value?.ToString() ?? HorarioFinStr" />
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input id="hr-activo" type="checkbox" class="form-check-input" @bind="HorarioActivo" />
+                                <label class="form-check-label" for="hr-activo">@Localizer["Admin_Common_Active"]</label>
+                            </div>
+                        </div>
+                        <div class="col-12 d-flex gap-2">
+                            <button type="button"
+                                    class="btn-cd-primary"
+                                    disabled="@IsProcessing"
+                                    data-testid="save-hour-btn"
+                                    @onclick="SaveHorarioAsync">
+                                @Localizer["Common_Save"]
+                            </button>
+                            @if (EditingHorarioId.HasValue)
+                            {
+                                <button type="button" class="btn-cd-outline" @onclick="ResetHorarioForm" disabled="@IsProcessing">
+                                    @Localizer["Common_Cancel"]
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-xl-7">
+                <div class="cd-surface p-4 h-100">
+                    <h2 class="h5 fw-bold mb-3">@Localizer["Admin_Sched_BlocksTitle"] (@Bloqueos.Count)</h2>
+                    @if (Bloqueos.Count == 0)
+                    {
+                        <p class="cd-text-secondary mb-0">@Localizer["Admin_Sched_NoBlocks"]</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table align-middle mb-0" data-testid="admin-blocks-table">
+                                <thead>
+                                    <tr>
+                                        <th>@Localizer["Admin_Sched_ColScope"]</th>
+                                        <th>@Localizer["Admin_Sched_ColBlockType"]</th>
+                                        <th>@Localizer["Admin_Sched_ColRange"]</th>
+                                        <th>@Localizer["Admin_Sched_ColReason"]</th>
+                                        <th>@Localizer["Admin_Users_ColStatus"]</th>
+                                        <th class="text-end">@Localizer["Common_Actions"]</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var bloqueo in Bloqueos)
+                                    {
+                                        var inicioLocal = bloqueo.FechaHoraInicio.ToOffset(TimeSpan.FromHours(-4));
+                                        var finLocal = bloqueo.FechaHoraFin.ToOffset(TimeSpan.FromHours(-4));
+                                        <tr>
+                                            <td class="fw-semibold">
+                                                @(bloqueo.Profesional?.Empleado?.NombreCompleto ?? Localizer["Admin_Sched_AllClinic"])
+                                            </td>
+                                            <td><span class="cd-badge cd-badge-warning">@Localizer[$"BlockType_{bloqueo.TipoBloqueo.ToDbValue()}"]</span></td>
+                                            <td class="small tabular-nums">
+                                                <div>@inicioLocal.ToString("dd/MM/yyyy HH:mm")</div>
+                                                <div class="cd-text-secondary">@finLocal.ToString("dd/MM/yyyy HH:mm")</div>
+                                            </td>
+                                            <td class="small">@bloqueo.Motivo</td>
+                                            <td>
+                                                <span class="cd-badge @(bloqueo.Activo ? "cd-badge-success" : "cd-badge-neutral")">
+                                                    @(bloqueo.Activo ? Localizer["Admin_Common_Active"] : Localizer["Admin_Common_Inactive"])
+                                                </span>
+                                            </td>
+                                            <td class="text-end">
+                                                <button type="button"
+                                                        class="btn btn-sm @(bloqueo.Activo ? "btn-outline-danger" : "btn-outline-success")"
+                                                        disabled="@IsProcessing"
+                                                        @onclick="() => ToggleBloqueoAsync(bloqueo)">
+                                                    @(bloqueo.Activo ? Localizer["Admin_Users_Deactivate"] : Localizer["Admin_Users_Activate"])
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+                <div class="cd-surface p-4 h-100" data-testid="admin-block-form">
+                    <h2 class="h5 fw-bold mb-3">@Localizer["Admin_Sched_NewBlock"]</h2>
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label class="form-label" for="blk-prof">@Localizer["Admin_Sched_ColScope"]</label>
+                            <select id="blk-prof" class="form-select" @bind="BloqueoProfesionalIdString">
+                                <option value="">@Localizer["Admin_Sched_AllClinic"]</option>
+                                @foreach (var prof in Profesionales)
+                                {
+                                    <option value="@prof.Id">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="blk-tipo">@Localizer["Admin_Sched_ColBlockType"]</label>
+                            <select id="blk-tipo" class="form-select" @bind="BloqueoTipo">
+                                @foreach (var tipo in Enum.GetValues<TipoBloqueo>())
+                                {
+                                    <option value="@tipo">@Localizer[$"BlockType_{tipo.ToDbValue()}"]</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="blk-fini">@Localizer["Admin_Sched_StartDate"]</label>
+                            <input id="blk-fini" type="date" class="form-control" value="@BloqueoFechaInicioStr" @onchange="e => BloqueoFechaInicioStr = e.Value?.ToString() ?? BloqueoFechaInicioStr" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="blk-hini">@Localizer["Admin_Sched_StartTime"]</label>
+                            <input id="blk-hini" type="time" class="form-control" value="@BloqueoHoraInicioStr" @onchange="e => BloqueoHoraInicioStr = e.Value?.ToString() ?? BloqueoHoraInicioStr" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="blk-ffin">@Localizer["Admin_Sched_EndDate"]</label>
+                            <input id="blk-ffin" type="date" class="form-control" value="@BloqueoFechaFinStr" @onchange="e => BloqueoFechaFinStr = e.Value?.ToString() ?? BloqueoFechaFinStr" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label" for="blk-hfin">@Localizer["Admin_Sched_EndTime"]</label>
+                            <input id="blk-hfin" type="time" class="form-control" value="@BloqueoHoraFinStr" @onchange="e => BloqueoHoraFinStr = e.Value?.ToString() ?? BloqueoHoraFinStr" />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="blk-motivo">@Localizer["Admin_Sched_ColReason"]</label>
+                            <input id="blk-motivo" type="text" class="form-control" maxlength="250" @bind="BloqueoMotivo" />
+                        </div>
+                        <div class="col-12">
+                            <button type="button"
+                                    class="btn-cd-primary"
+                                    disabled="@IsProcessing"
+                                    data-testid="save-block-btn"
+                                    @onclick="RegisterBloqueoAsync">
+                                @Localizer["Admin_Sched_RegisterBlockButton"]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

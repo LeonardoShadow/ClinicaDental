@@ -1,0 +1,13 @@
+﻿@page "/not-found"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Common_NotFoundTitle"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="cd-auth-wrapper">
+    <div class="cd-surface p-4 p-md-5 text-center">
+        <span class="cd-badge cd-badge-warning mb-3">HTTP 404</span>
+        <h1 class="h3 fw-bold mb-2">@Localizer["Common_NotFoundTitle"]</h1>
+        <p class="cd-text-secondary mb-4">@Localizer["Common_NotFoundMessage"]</p>
+        <a href="/" class="btn-cd-primary">@Localizer["Common_BackHome"]</a>
+    </div>
+</div>

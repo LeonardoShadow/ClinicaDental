@@ -17,7 +17,7 @@ Este archivo se carga automáticamente en todas las conversaciones dentro de `Cl
      - `10 - Plan Maestro 71 Pasos.md`
    - Lee además las notas temáticas relacionadas con tu tarea:
      - Arquitectura / UI / i18n: `02 - Arquitectura Blazor y Decisiones.md`
-     - Base de datos / EF Core: `03 - Base de Datos PostgreSQL y Supabase.md`
+     - Base de datos / EF Core / Repositorios: `03 - Base de Datos PostgreSQL y Supabase.md` y **`11 - Diccionario de Datos BD (opcion7).md`** *(estructura 100 % exacta columna por columna + SQL fuente en `docs/sql/`)*
      - Autenticación / Roles / Permisos: `04 - Roles y Seguridad RBAC.md` y `09 - Seguridad Argon2id y DevSecOps.md`
      - Reglas de negocio / Módulos: `05 - Reglas de Negocio RN-01 a RN-15.md` y `06 - Modulos Obligatorios y Opcionales.md`
      - QA / Tests / Carga: `07 - Pruebas y Verificacion.md` y `09 - Seguridad Argon2id y DevSecOps.md`
@@ -33,9 +33,9 @@ Este archivo se carga automáticamente en todas las conversaciones dentro de `Cl
 - **Código fuente (.NET 10 + GitHub):** `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\Clinica-Dental-App` (o la carpeta raíz clonada de `https://github.com/LeonardoShadow/ClinicaDental`)
 - **Bóveda de Obsidian / Memoria (solo `.md`):** carpeta hermana `../Clinica-Dental` (laptop principal) y espejo sincronizado en `docs/memoria/` dentro del repo (para **Cloud Remote Agents**) *(no crear binarios ni código aquí)*
 - **Base de Datos en la Nube (activa):** Supabase Cloud proyecto **`ClinicaDentalTF`** (`id: sgipcivxnrfdwoontdiy`, región `us-east-2`, PostgreSQL `17.12`) con `schema_clinica_dental(opcion7).sql` + semilla cargados. *(Jamás guardar contraseñas en el repo; usar `dotnet user-secrets` en local o variables de entorno en la nube).*
-- **Scripts SQL definitivos:**
-  - `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\schema_clinica_dental(opcion7).sql`
-  - `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\03_datos_semilla_clinica_dental.sql`
+- **Scripts SQL definitivos (también copiados en `docs/sql/` dentro del repo para Cloud Remote Agents):**
+  - `docs/sql/schema_clinica_dental(opcion7).sql` (local padre: `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\schema_clinica_dental(opcion7).sql`)
+  - `docs/sql/03_datos_semilla_clinica_dental.sql` (local padre: `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\03_datos_semilla_clinica_dental.sql`)
   - *(No usar `opcion6`, `02_reportes_vistas_clinica_dental.sql` ni `PosiblesMejoras.sql`; ya están integrados en `opcion7`.)*
 
 ---
@@ -59,3 +59,8 @@ Este archivo se carga automáticamente en todas las conversaciones dentro de `Cl
 5. **Pruebas y Supabase:**
    - Ejecutar **Grafana k6** (carga/concurrencia) **únicamente contra PostgreSQL 19 local (`clinica_dental`)**, nunca contra el Free Tier de Supabase Cloud.
    - Nunca subir secretos, cadenas de conexión ni credenciales al repositorio Git (usar `dotnet user-secrets` en local).
+6. **Control de Versiones y Rama Principal Protegida (INMUTABLE):**
+   - Está **estrictamente prohibido** hacer commits directos, `git push` (normal o `--force`) o merges automáticos sobre la rama principal (`master`, `main` o `origin/HEAD`).
+   - Antes de cualquier operación Git/GitHub de escritura (`commit`, `push`, `merge`, `rebase`, `gh pr`), se debe leer y cumplir obligatoriamente la skill `.agents/skills/protect-main-branch/SKILL.md`: trabajar siempre en una rama dedicada (`feat/*`, `fix/*`, `docs/*`, `chore/*` o `Antigravity-2.0`), subir solo a esa rama y abrir un **Pull Request** para que el usuario revise y fusione manualmente.
+7. **Prohibición de Subagentes sin Permiso (INMUTABLE):**
+   - Está **estrictamente prohibido** invocar, definir o lanzar subagentes (`invoke_subagent`, `define_subagent`, `swarm`, `run_workflow`) sin autorización explícita previa del usuario (`.agents/skills/no-unapproved-subagents/SKILL.md`). Si se necesita delegar a un subagente, preguntar primero y esperar confirmación.

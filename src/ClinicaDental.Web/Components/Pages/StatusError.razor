@@ -1,0 +1,11 @@
+@page "/status/{Code:int}"
+@layout PublicLayout
+
+@if (Code == 403)
+{
+    <AccesoDenegado />
+}
+else
+{
+    <NotFound />
+}

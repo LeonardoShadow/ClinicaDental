@@ -1,0 +1,297 @@
+@page "/clinico/expediente/{PacienteId:guid}"
+@layout InternalLayout
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireOdontologoActivo)]
+
+<PageTitle>@Localizer["Clin_Record_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="expediente-clinico-page">
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (AccessDenied)
+    {
+        <div class="cd-surface p-4 border-danger" role="alert" data-testid="clinical-access-denied">
+            <span class="cd-badge cd-badge-danger mb-2">RN-08 · ACCESO RESTRINGIDO</span>
+            <h1 class="h4 fw-bold mb-2">@Localizer["Clin_Record_AccessDeniedTitle"]</h1>
+            <p class="cd-text-secondary mb-3">@(ErrorMessage ?? Localizer["Clin_Record_AccessDeniedMessage"])</p>
+            <a href="/clinico/agenda" class="btn-cd-primary btn-sm">@Localizer["Clin_Record_BackToAgenda"]</a>
+        </div>
+    }
+    else if (Resumen is not null)
+    {
+        <div class="cd-surface p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <span class="cd-badge cd-badge-info tabular-nums">@Resumen.Expediente.NumeroExpediente</span>
+                        @if (Paciente?.EsMenor == true)
+                        {
+                            <StatusBadge AreaAtencion="AreaAtencion.Infantil" />
+                        }
+                    </div>
+                    <h1 class="h3 fw-bold mb-1">
+                        @(Paciente?.NombreCompleto ?? Localizer["Clin_Record_Title"])
+                    </h1>
+                    @if (Paciente is not null)
+                    {
+                        <p class="cd-text-secondary small mb-0">
+                            @Paciente.CodigoPaciente · @Localizer["Patient_BirthDate"]: @Paciente.FechaNacimiento.ToString("dd/MM/yyyy")
+                            @if (!string.IsNullOrWhiteSpace(Paciente.DocumentoIdentidad))
+                            {
+                                <span> · CI: @Paciente.DocumentoIdentidad</span>
+                            }
+                        </p>
+                    }
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/clinico/atencion/@PacienteId" class="btn-cd-primary btn-sm" data-testid="btn-nueva-atencion">
+                        @Localizer["Clin_Record_NewAttention"]
+                    </a>
+                    <a href="/clinico/agenda" class="btn-cd-outline btn-sm">
+                        @Localizer["Clin_Record_BackToAgenda"]
+                    </a>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Resumen.Expediente.Alergias))
+            {
+                <div class="cd-allergy-banner mt-3" role="alert" data-testid="alergias-banner">
+                    @Localizer["Clin_Record_AllergiesAlert"]: @Resumen.Expediente.Alergias
+                </div>
+            }
+
+            <div class="d-flex flex-wrap gap-2 mt-3 pt-3 border-top">
+                <button type="button" class="@GetTabCss(RecordTab.Timeline)" @onclick="() => ActiveTab = RecordTab.Timeline">
+                    @Localizer["Clin_Record_TabTimeline"] (@Resumen.LineaTiempo.Count)
+                </button>
+                <button type="button" class="@GetTabCss(RecordTab.Background)" @onclick="() => ActiveTab = RecordTab.Background">
+                    @Localizer["Clin_Record_TabBackground"]
+                </button>
+                <button type="button" class="@GetTabCss(RecordTab.Consents)" @onclick="() => ActiveTab = RecordTab.Consents">
+                    @Localizer["Clin_Record_TabConsents"] (@Resumen.Consentimientos.Count)
+                </button>
+                <button type="button" class="@GetTabCss(RecordTab.Plans)" @onclick="() => ActiveTab = RecordTab.Plans">
+                    @Localizer["Clin_Record_TabPlans"] (@Resumen.PlanesTratamiento.Count)
+                </button>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+        {
+            <div class="alert alert-danger mb-0" role="alert">@ErrorMessage</div>
+        }
+
+        @if (ActiveTab == RecordTab.Timeline)
+        {
+            <div class="cd-surface p-4" data-testid="expediente-timeline">
+                <h2 class="h5 fw-bold mb-3">@Localizer["Clin_Record_TimelineHeading"]</h2>
+
+                @if (Resumen.LineaTiempo.Count == 0)
+                {
+                    <p class="cd-text-secondary mb-0">@Localizer["Clin_Record_NoAttentions"]</p>
+                }
+                else
+                {
+                    <div class="cd-timeline">
+                        @foreach (var item in Resumen.LineaTiempo)
+                        {
+                            <div class="cd-timeline-item">
+                                <div class="cd-surface-alt p-3">
+                                    <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                                        <strong class="tabular-nums">@item.FechaAtencion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</strong>
+                                        <span class="small cd-text-secondary">@item.Odontologo</span>
+                                    </div>
+                                    <div class="fw-semibold mb-1">@item.MotivoConsulta</div>
+                                    <p class="small mb-2">@item.EvaluacionClinica</p>
+                                    @if (!string.IsNullOrWhiteSpace(item.DiagnosticosResumen))
+                                    {
+                                        <div class="small mb-1">
+                                            <strong>@Localizer["Clin_Attention_Diagnoses"]:</strong> @item.DiagnosticosResumen
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(item.ProcedimientosResumen))
+                                    {
+                                        <div class="small mb-1">
+                                            <strong>@Localizer["Clin_Attention_Procedures"]:</strong> @item.ProcedimientosResumen
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(item.IndicacionesPaciente))
+                                    {
+                                        <div class="small cd-text-secondary">
+                                            <strong>@Localizer["Clin_Attention_Instructions"]:</strong> @item.IndicacionesPaciente
+                                        </div>
+                                    }
+                                    @if (item.FechaProximaCitaSugerida.HasValue)
+                                    {
+                                        <div class="small cd-text-secondary mt-1">
+                                            @Localizer["Clin_Attention_NextSuggestedDate"]: @item.FechaProximaCitaSugerida.Value.ToString("dd/MM/yyyy")
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+        else if (ActiveTab == RecordTab.Background)
+        {
+            <div class="cd-surface p-4" data-testid="expediente-antecedentes">
+                <h2 class="h5 fw-bold mb-3">@Localizer["Clin_Record_TabBackground"]</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="exp-sangre">@Localizer["Clin_Record_BloodType"]</label>
+                        <input id="exp-sangre" type="text" class="form-control" maxlength="10" @bind="GrupoSanguineo" />
+                    </div>
+                    <div class="col-12 col-md-8">
+                        <label class="form-label" for="exp-alergias">@Localizer["Clin_Record_Allergies"]</label>
+                        <input id="exp-alergias" type="text" class="form-control" maxlength="500" @bind="Alergias" />
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="exp-medicos">@Localizer["Clin_Record_MedicalHistory"]</label>
+                        <textarea id="exp-medicos" class="form-control" rows="3" @bind="AntecedentesMedicos"></textarea>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="exp-medicamentos">@Localizer["Clin_Record_CurrentMedications"]</label>
+                        <textarea id="exp-medicamentos" class="form-control" rows="3" @bind="MedicamentosActuales"></textarea>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="exp-odonto">@Localizer["Clin_Record_DentalHistory"]</label>
+                        <textarea id="exp-odonto" class="form-control" rows="3" @bind="AntecedentesOdontologicos"></textarea>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="exp-obs">@Localizer["Clin_Record_GeneralNotes"]</label>
+                        <textarea id="exp-obs" class="form-control" rows="3" @bind="ObservacionesGenerales"></textarea>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="button" class="btn-cd-primary" disabled="@IsSaving" @onclick="SaveBackgroundAsync" data-testid="btn-guardar-antecedentes">
+                        @(IsSaving ? Localizer["Common_Saving"] : Localizer["Common_Save"])
+                    </button>
+                </div>
+            </div>
+        }
+        else if (ActiveTab == RecordTab.Consents)
+        {
+            <div class="row g-4" data-testid="expediente-consentimientos">
+                <div class="col-12 col-lg-6">
+                    <div class="cd-surface p-4 d-flex flex-column gap-3">
+                        <h2 class="h5 fw-bold mb-0">@Localizer["Clin_Record_AddConsent"]</h2>
+                        @if (Paciente?.EsMenor == true)
+                        {
+                            <div class="small cd-badge cd-badge-pediatric">@Localizer["Clin_Record_MinorConsentNote"]</div>
+                        }
+                        <div>
+                            <label class="form-label" for="cons-tipo">@Localizer["Clin_Record_ConsentProcedure"]</label>
+                            <input id="cons-tipo" type="text" class="form-control" maxlength="200" @bind="ConsentTipo" />
+                        </div>
+                        <div>
+                            <label class="form-label" for="cons-detalle">@Localizer["Clin_Record_ConsentDetail"]</label>
+                            <textarea id="cons-detalle" class="form-control" rows="3" @bind="ConsentDetalle"></textarea>
+                        </div>
+                        <div class="form-check">
+                            <input id="cons-autorizado" class="form-check-input" type="checkbox" @bind="ConsentAutorizado" />
+                            <label class="form-check-label" for="cons-autorizado">@Localizer["Clin_Record_ConsentAuthorized"]</label>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn-cd-primary btn-sm" disabled="@IsSaving" @onclick="SaveConsentAsync">
+                                @Localizer["Common_Save"]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="cd-surface p-4 d-flex flex-column gap-2">
+                        <h2 class="h5 fw-bold mb-2">@Localizer["Clin_Record_TabConsents"]</h2>
+                        @if (Resumen.Consentimientos.Count == 0)
+                        {
+                            <p class="cd-text-secondary small mb-0">@Localizer["Clin_Record_NoConsents"]</p>
+                        }
+                        else
+                        {
+                            @foreach (var cons in Resumen.Consentimientos)
+                            {
+                                <div class="cd-surface-alt p-3">
+                                    <div class="d-flex justify-content-between align-items-center gap-2">
+                                        <strong>@cons.TipoProcedimiento</strong>
+                                        <span class="cd-badge @(cons.Autorizado ? "cd-badge-success" : "cd-badge-danger")">
+                                            @(cons.Autorizado ? Localizer["Clin_Record_ConsentAuthorized"] : Localizer["Common_Cancel"])
+                                        </span>
+                                    </div>
+                                    <div class="small cd-text-secondary mt-1">@cons.DetalleAutorizacion</div>
+                                    <div class="small cd-text-secondary mt-1 tabular-nums">@cons.FechaAutorizacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else if (ActiveTab == RecordTab.Plans)
+        {
+            <div class="row g-4" data-testid="expediente-planes">
+                <div class="col-12 col-lg-7">
+                    <div class="cd-surface p-4 d-flex flex-column gap-3">
+                        <h2 class="h5 fw-bold mb-0">@Localizer["Clin_Record_TabPlans"]</h2>
+                        @if (Resumen.PlanesTratamiento.Count == 0)
+                        {
+                            <p class="cd-text-secondary small mb-0">@Localizer["Clin_Record_NoPlans"]</p>
+                        }
+                        else
+                        {
+                            @foreach (var plan in Resumen.PlanesTratamiento)
+                            {
+                                <div class="cd-surface-alt p-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <strong>@plan.Titulo</strong>
+                                        <span class="cd-badge cd-badge-info">@plan.Estado</span>
+                                    </div>
+                                    @if (!string.IsNullOrWhiteSpace(plan.Descripcion))
+                                    {
+                                        <p class="small cd-text-secondary mb-2 mt-1">@plan.Descripcion</p>
+                                    }
+                                    @if (plan.Procedimientos.Count > 0)
+                                    {
+                                        <ul class="small mb-0 ps-3">
+                                            @foreach (var proc in plan.Procedimientos)
+                                            {
+                                                <li>
+                                                    @CatalogLocalizationHelper.ServiceName(proc.Servicio, Localizer, Localizer["Common_NotAvailable"])
+                                                    @if (proc.PiezaDentalFdi.HasValue)
+                                                    {
+                                                        <span> (FDI @proc.PiezaDentalFdi.Value)</span>
+                                                    }
+                                                    · x@proc.Cantidad · @proc.Estado
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="cd-surface p-4 d-flex flex-column gap-3">
+                        <h2 class="h5 fw-bold mb-0">@Localizer["Clin_Record_AddEvolution"]</h2>
+                        <div>
+                            <label class="form-label" for="evo-nota">@Localizer["Clin_Record_EvolutionNote"]</label>
+                            <textarea id="evo-nota" class="form-control" rows="3" @bind="EvolutionNote"></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label" for="evo-ind">@Localizer["Clin_Attention_Instructions"]</label>
+                            <textarea id="evo-ind" class="form-control" rows="2" @bind="EvolutionInstructions"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="btn-cd-primary btn-sm" disabled="@IsSaving" @onclick="SaveEvolutionAsync">
+                                @Localizer["Common_Save"]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

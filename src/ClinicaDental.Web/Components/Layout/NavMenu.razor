@@ -1,0 +1,38 @@
+﻿<nav data-testid="internal-nav-menu" aria-label="Navegación por rol activo">
+    @if (ActiveRole == RolCodigo.Paciente)
+    {
+        <div class="cd-sidebar-section">@Localizer["Nav_Section_Patient"]</div>
+        <NavLink href="/paciente/citas" class="cd-nav-item" data-testid="nav-paciente-citas">@Localizer["Nav_MyAppointments"]</NavLink>
+        <NavLink href="/paciente/dependientes" class="cd-nav-item" data-testid="nav-paciente-dependientes">@Localizer["Nav_MyDependents"]</NavLink>
+        <NavLink href="/paciente/perfil" class="cd-nav-item" data-testid="nav-paciente-perfil">@Localizer["Nav_MyProfile"]</NavLink>
+        <NavLink href="/reservar" class="cd-nav-item" data-testid="nav-reservar">@Localizer["Nav_BookAppointment"]</NavLink>
+    }
+    else if (ActiveRole == RolCodigo.Secretaria)
+    {
+        <div class="cd-sidebar-section">@Localizer["Nav_Section_Reception"]</div>
+        <NavLink href="/recepcion/agenda" class="cd-nav-item" data-testid="nav-recepcion-agenda">@Localizer["Nav_ConsolidatedSchedule"]</NavLink>
+        <NavLink href="/recepcion/pacientes" class="cd-nav-item" data-testid="nav-recepcion-pacientes">@Localizer["Nav_PatientsAndTutors"]</NavLink>
+        <NavLink href="/recepcion/cobros" class="cd-nav-item" data-testid="nav-recepcion-cobros">@Localizer["Nav_BillingAndPayments"]</NavLink>
+        <NavLink href="/recepcion/reportes" class="cd-nav-item" data-testid="nav-recepcion-reportes">@Localizer["Nav_Reports"]</NavLink>
+    }
+    else if (ActiveRole == RolCodigo.Odontologo)
+    {
+        <div class="cd-sidebar-section">@Localizer["Nav_Section_Clinical"]</div>
+        <NavLink href="/clinico/agenda" class="cd-nav-item" data-testid="nav-clinico-agenda">@Localizer["Nav_MyClinicalSchedule"]</NavLink>
+        <NavLink href="/clinico/pacientes" class="cd-nav-item" data-testid="nav-clinico-pacientes">@Localizer["Nav_ClinicalPatients"]</NavLink>
+        <NavLink href="/clinico/reporte-historial" class="cd-nav-item" data-testid="nav-clinico-reporte9">@Localizer["Nav_ClinicalHistoryReport"]</NavLink>
+    }
+    else if (ActiveRole == RolCodigo.Administrador)
+    {
+        @* RN-08: ADMINISTRADOR jamás visualiza enlaces del esquema clínico (/clinico/*) *@
+        <div class="cd-sidebar-section">@Localizer["Nav_Section_Admin"]</div>
+        <NavLink href="/admin/dashboard" class="cd-nav-item" data-testid="nav-admin-dashboard">@Localizer["Nav_AdminDashboard"]</NavLink>
+        <NavLink href="/admin/reportes" class="cd-nav-item" data-testid="nav-admin-reportes">@Localizer["Nav_Reports"]</NavLink>
+        <NavLink href="/admin/cobros" class="cd-nav-item" data-testid="nav-admin-cobros">@Localizer["Nav_BillingAndPayments"]</NavLink>
+        <NavLink href="/admin/usuarios" class="cd-nav-item" data-testid="nav-admin-usuarios">@Localizer["Nav_UsersAndRoles"]</NavLink>
+        <NavLink href="/admin/profesionales" class="cd-nav-item" data-testid="nav-admin-profesionales">@Localizer["Nav_ManageProfessionals"]</NavLink>
+        <NavLink href="/admin/horarios" class="cd-nav-item" data-testid="nav-admin-horarios">@Localizer["Nav_SchedulesAndBlocks"]</NavLink>
+        <NavLink href="/admin/portal" class="cd-nav-item" data-testid="nav-admin-portal">@Localizer["Nav_PortalConfig"]</NavLink>
+        <NavLink href="/admin/auditoria" class="cd-nav-item" data-testid="nav-admin-auditoria">@Localizer["Nav_AuditLog"]</NavLink>
+    }
+</nav>

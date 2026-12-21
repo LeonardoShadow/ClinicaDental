@@ -73,3 +73,10 @@ Regresar a [[00 - Inicio - Clinica Dental]]. Ver reglas validadas en [[05 - Regl
 ## 3. Verificaciones Ya Ejecutadas en Base de Datos (17/12/2026)
 - `verify_sql.py` sobre `schema_clinica_dental(opcion7).sql`: **APROBADO** (`4` esquemas propios, `39` tablas, `16` funciones con `SET search_path = ''`, `10` vistas con `security_invoker = true`, `190` sentencias válidas).
 - `verify_seed_compat.py` contra `03_datos_semilla_clinica_dental.sql`: **APROBADO** (`100 %` compatible y `70/70` Foreign Keys operativas cubiertas por índices).
+
+## 4. Cierre de Verificación Integral — Fase 10 (20/12/2026 — Tag `v1.0-mvp-local`)
+- **Regresión .NET 10 Release (`0 Warnings / 0 Errors / 0 CVEs`):** **209/209 pruebas verdes** (`178 UnitTests/bUnit` + `25 IntegrationTests` PG19 + `6 Playwright E2E` en Chromium real).
+- **Carga y Concurrencia `Grafana k6 v2.4.0` (solo PG19 local):**
+  - `tests/k6/concurrencia_rn15.js` (50 VUs simultáneos sobre mismo slot — Caso 15): **1 éxito (`201`), 49 rechazos (`409` GiST `23P01`), 0 errores `500`**.
+  - `tests/k6/disponibilidad_y_reportes.js` (15 VUs × 15 s): **p95 = 12.97 ms (< 300 ms)**, **0.00 % errores** en 7,592 solicitudes.
+- **Evidencias guardadas:** Matriz completa en `docs/evidencias/matriz-15-casos-prueba.md` y 15 capturas reales en `docs/evidencias/e2e/01_*.png` … `15_*.png`.

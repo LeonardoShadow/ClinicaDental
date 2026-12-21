@@ -1,0 +1,222 @@
+@page "/recepcion/citas"
+@page "/recepcion/citas/nueva"
+@layout InternalLayout
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireSecretariaActiva)]
+
+<PageTitle>@Localizer["Sec_Reception_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="secretaria-recepcion-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Sec_Reception_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Sec_Reception_Subtitle"]</p>
+            </div>
+            <a href="/recepcion/agenda" class="btn-cd-outline btn-sm">
+                @Localizer["Sec_Reception_BackToAgenda"]
+            </a>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="recepcion-error">@ErrorMessage</div>
+    }
+
+    @if (CreatedCita is not null)
+    {
+        <div class="alert alert-success mb-0 d-flex flex-wrap justify-content-between align-items-center gap-2"
+             role="status"
+             data-testid="recepcion-created-banner">
+            <div>
+                <strong>@Localizer["Sec_Reception_CreatedSuccess"]</strong>
+                <span class="ms-2 tabular-nums">@CreatedCita.CodigoReserva</span>
+            </div>
+            <a href="/recepcion/agenda" class="btn-cd-primary btn-sm">@Localizer["Sec_Reception_BackToAgenda"]</a>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-7">
+            <div class="cd-surface p-4 d-flex flex-column gap-3">
+                <h2 class="h5 fw-bold mb-0">@Localizer["Sec_Reception_NewBookingHeading"]</h2>
+
+                <div>
+                    <label class="form-label" for="rec-buscar-paciente">@Localizer["Sec_Reception_SearchPatient"]</label>
+                    <div class="input-group">
+                        <input id="rec-buscar-paciente"
+                               type="text"
+                               class="form-control"
+                               placeholder="@Localizer["Sec_Patients_SearchPlaceholder"]"
+                               @bind="PatientSearchTerm" />
+                        <button type="button" class="btn-cd-outline" @onclick="SearchPatientsAsync" disabled="@IsSearchingPatients">
+                            @Localizer["Common_Search"]
+                        </button>
+                    </div>
+                </div>
+
+                @if (FoundPatients.Count > 0)
+                {
+                    <div class="list-group" data-testid="recepcion-patient-results">
+                        @foreach (var pac in FoundPatients)
+                        {
+                            <button type="button"
+                                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center @(SelectedPatient?.Id == pac.Id ? "active" : string.Empty)"
+                                    @onclick="() => SelectPatientAsync(pac)">
+                                <span>
+                                    <strong>@pac.NombreCompleto</strong>
+                                    <small class="ms-2">(@pac.CodigoPaciente)</small>
+                                </span>
+                                @if (pac.EsMenor)
+                                {
+                                    <span class="cd-badge cd-badge-pediatric">@Localizer["Sec_Patients_MinorBadge"]</span>
+                                }
+                            </button>
+                        }
+                    </div>
+                }
+
+                @if (SelectedPatient is not null)
+                {
+                    <div class="cd-surface-alt p-3" data-testid="recepcion-selected-patient">
+                        <div class="fw-semibold">@SelectedPatient.NombreCompleto · @SelectedPatient.CodigoPaciente</div>
+                        @if (SelectedPatient.EsMenor)
+                        {
+                            <div class="small cd-text-secondary mt-1">
+                                @Localizer["Sec_Reception_MinorTutorRequired"]
+                            </div>
+                            @if (SelectedPatient.PacienteTutores.Count > 0)
+                            {
+                                <select class="form-select form-select-sm mt-2" @bind="SelectedTutorIdString">
+                                    @foreach (var link in SelectedPatient.PacienteTutores.Where(pt => pt.Activo && pt.Tutor is not null))
+                                    {
+                                        <option value="@link.TutorId">@link.Tutor!.NombreCompleto (@link.Parentesco)</option>
+                                    }
+                                </select>
+                            }
+                        }
+                    </div>
+                }
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="rec-canal">@Localizer["Sec_Reception_Channel"]</label>
+                        <select id="rec-canal" class="form-select" @bind="SelectedCanal">
+                            <option value="@CanalReserva.Presencial">@Localizer["Channel_PRESENCIAL"]</option>
+                            <option value="@CanalReserva.Telefonico">@Localizer["Channel_TELEFONICO"]</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6 d-flex align-items-end">
+                        <div class="form-check mb-2">
+                            <input id="rec-confirmar-ahora" class="form-check-input" type="checkbox" @bind="ConfirmarInmediatamente" />
+                            <label class="form-check-label" for="rec-confirmar-ahora">
+                                @Localizer["Sec_Reception_ConfirmImmediately"]
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="rec-servicio">@Localizer["Sec_Reception_Service"]</label>
+                        <select id="rec-servicio" class="form-select" value="@SelectedServicioIdString" @onchange="HandleServiceChangedAsync">
+                            <option value="">@Localizer["Common_SelectOption"]</option>
+                            @foreach (var srv in Servicios)
+                            {
+                                <option value="@srv.Id">@CatalogLocalizationHelper.ServiceName(srv, Localizer) (Bs @srv.PrecioReferencial.ToString("N2"))</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label" for="rec-profesional">@Localizer["Sec_Agenda_Professional"]</label>
+                        <select id="rec-profesional" class="form-select" value="@SelectedProfesionalIdString" @onchange="HandleProfesionalChanged">
+                            <option value="">@Localizer["Common_SelectOption"]</option>
+                            @foreach (var prof in ProfesionalesElegibles)
+                            {
+                                <option value="@prof.Id">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                @if (SelectedServicioId.HasValue && SelectedProfesionalId.HasValue)
+                {
+                    <SlotPicker ProfesionalId="SelectedProfesionalId.Value"
+                                ServicioId="SelectedServicioId.Value"
+                                SelectedDate="SelectedDate"
+                                SelectedDateChanged="HandleDateChanged"
+                                SelectedSlot="SelectedSlot"
+                                SelectedSlotChanged="HandleSlotChanged"
+                                RefreshTrigger="SlotRefreshTrigger" />
+                }
+
+                <div>
+                    <label class="form-label" for="rec-motivo">@Localizer["Booking_ReasonLabel"]</label>
+                    <input id="rec-motivo" type="text" class="form-control" maxlength="500" @bind="MotivoConsulta" />
+                </div>
+
+                <div>
+                    <label class="form-label" for="rec-obs">@Localizer["Sec_Reception_Notes"]</label>
+                    <textarea id="rec-obs" class="form-control" rows="2" maxlength="500" @bind="ObservacionesRecepcion"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end">
+                    <button type="button"
+                            class="btn-cd-primary"
+                            disabled="@(!CanSubmit || IsSubmitting)"
+                            @onclick="SubmitCitaAsync"
+                            data-testid="btn-crear-cita-recepcion">
+                        @(IsSubmitting ? Localizer["Common_Saving"] : Localizer["Sec_Reception_SubmitButton"])
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="cd-surface p-4 d-flex flex-column gap-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="h5 fw-bold mb-0">@Localizer["Sec_Reception_PendingWebQueue"]</h2>
+                    <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadPendingWebAsync">
+                        @Localizer["Common_Refresh"]
+                    </button>
+                </div>
+
+                @if (PendingWebCitas.Count == 0)
+                {
+                    <p class="cd-text-secondary small mb-0">@Localizer["Sec_Reception_NoPendingWeb"]</p>
+                }
+                else
+                {
+                    <div class="d-flex flex-column gap-2" data-testid="recepcion-pending-queue">
+                        @foreach (var cita in PendingWebCitas)
+                        {
+                            <div class="cd-surface-alt p-3 d-flex flex-column gap-2">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="fw-semibold tabular-nums">@cita.FechaHoraInicio.ToLocalTime().ToString("dd/MM HH:mm")</span>
+                                    <span class="cd-badge cd-badge-warning">@cita.CodigoReserva</span>
+                                </div>
+                                <div class="small">
+                                    <strong>@(cita.Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])</strong>
+                                    · @CatalogLocalizationHelper.ServiceName(cita.Servicio, Localizer)
+                                </div>
+                                <div class="small cd-text-secondary">
+                                    @(cita.Profesional?.Empleado?.NombreCompleto ?? string.Empty)
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button"
+                                            class="btn-cd-primary btn-sm"
+                                            disabled="@IsSubmitting"
+                                            @onclick="() => QuickConfirmWebAsync(cita)"
+                                            data-testid="btn-quick-confirm-@cita.CodigoReserva">
+                                        @Localizer["Sec_Agenda_ActionConfirm"]
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

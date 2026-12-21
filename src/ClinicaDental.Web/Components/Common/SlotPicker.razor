@@ -1,0 +1,61 @@
+<div class="cd-surface-alt p-3 p-md-4" data-testid="slot-picker">
+    <div class="row g-3 align-items-end mb-3">
+        <div class="col-sm-6 col-md-5">
+            <label for="@DateInputId" class="form-label">@Localizer["SlotPicker_DateLabel"]</label>
+            <input id="@DateInputId"
+                   type="date"
+                   class="form-control tabular-nums"
+                   min="@MinDateString"
+                   value="@SelectedDateString"
+                   @onchange="HandleDateChangedAsync"
+                   data-testid="slot-picker-date" />
+        </div>
+        <div class="col-sm-6 col-md-7 d-flex justify-content-sm-end">
+            <button type="button"
+                    class="btn-cd-outline btn-sm"
+                    disabled="@IsLoading"
+                    @onclick="RefreshSlotsAsync"
+                    data-testid="slot-picker-refresh">
+                @Localizer["SlotPicker_Refresh"]
+            </button>
+        </div>
+    </div>
+
+    <div class="small fw-semibold mb-2">@Localizer["SlotPicker_AvailableTitle"]</div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-warning py-2 px-3 small mb-0" role="alert" data-testid="slot-picker-error">
+            @ErrorMessage
+        </div>
+    }
+    else if (IsLoading)
+    {
+        <div class="cd-surface p-3 text-center small cd-text-secondary" data-testid="slot-picker-loading">
+            @Localizer["SlotPicker_Loading"]
+        </div>
+    }
+    else if (Slots.Count == 0)
+    {
+        <div class="cd-surface p-3 text-center small cd-text-secondary" data-testid="slot-picker-empty">
+            @Localizer["SlotPicker_Empty"]
+        </div>
+    }
+    else
+    {
+        <div class="cd-slot-grid" role="listbox" aria-label="@Localizer["SlotPicker_AvailableTitle"]" data-testid="slot-picker-grid">
+            @foreach (var slot in Slots)
+            {
+                bool isSelected = IsSlotSelected(slot);
+                <button type="button"
+                        class="@(isSelected ? "cd-slot-btn is-selected tabular-nums" : "cd-slot-btn tabular-nums")"
+                        role="option"
+                        aria-selected="@isSelected"
+                        data-testid="@($"slot-btn-{slot.HoraInicioLocal:HHmm}")"
+                        @onclick="() => SelectSlotAsync(slot)">
+                    @($"{slot.HoraInicioLocal:HH:mm} - {slot.HoraFinLocal:HH:mm}")
+                </button>
+            }
+        </div>
+    }
+</div>

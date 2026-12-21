@@ -1,0 +1,109 @@
+/* ============================================================================
+   Clínica Dental — Design System Tokens ("Clínico Moderno & Sereno")
+   Soporte nativo Modo Claro [data-theme="light"] y Modo Oscuro [data-theme="dark"]
+   Contraste verificado WCAG AA/AAA — Ver docs/diseno/sitemap-y-tokens.md
+   ============================================================================ */
+
+:root,
+[data-theme="light"] {
+    color-scheme: light;
+
+    /* Marca y Acentos */
+    --color-primary: #0F766E;
+    --color-primary-hover: #115E59;
+    --color-primary-soft: #CCFBF1;
+    --color-secondary: #2563EB;
+    --color-secondary-hover: #1D4ED8;
+    --color-secondary-soft: #DBEAFE;
+    --color-pediatric: #D97706;
+    --color-pediatric-soft: #FEF3C7;
+
+    /* Superficies y Texto */
+    --bg-canvas: #F8FAFC;
+    --bg-surface: #FFFFFF;
+    --bg-surface-alt: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-on-primary: #FFFFFF;
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    /* Estados Semánticos */
+    --status-success: #15803D;
+    --status-success-bg: #DCFCE7;
+    --status-warning: #B45309;
+    --status-warning-bg: #FEF3C7;
+    --status-info: #1D4ED8;
+    --status-info-bg: #DBEAFE;
+    --status-danger: #B91C1C;
+    --status-danger-bg: #FEE2E2;
+    --status-neutral: #475569;
+    --status-neutral-bg: #E2E8F0;
+
+    /* Colores de Agenda por Profesional */
+    --doctor-oscar: #2563EB;
+    --doctor-noemi: #0D9488;
+    --doctor-gabriela: #EC4899;
+
+    /* Tipografía, Radios y Elevación */
+    --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-pill: 9999px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.12);
+    --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.35);
+
+    /* Dimensiones de Layout */
+    --topbar-height: 64px;
+    --sidebar-width: 268px;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    /* Marca y Acentos */
+    --color-primary: #14B8A6;
+    --color-primary-hover: #2DD4BF;
+    --color-primary-soft: rgba(20, 184, 166, 0.16);
+    --color-secondary: #60A5FA;
+    --color-secondary-hover: #93C5FD;
+    --color-secondary-soft: rgba(96, 165, 250, 0.16);
+    --color-pediatric: #FBBF24;
+    --color-pediatric-soft: #451A03;
+
+    /* Superficies y Texto */
+    --bg-canvas: #0B1120;
+    --bg-surface: #111827;
+    --bg-surface-alt: #1E293B;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-on-primary: #042F2E;
+    --border-subtle: #334155;
+    --border-strong: #475569;
+
+    /* Estados Semánticos */
+    --status-success: #4ADE80;
+    --status-success-bg: rgba(74, 222, 128, 0.16);
+    --status-warning: #FBBF24;
+    --status-warning-bg: rgba(251, 191, 36, 0.16);
+    --status-info: #60A5FA;
+    --status-info-bg: rgba(96, 165, 250, 0.16);
+    --status-danger: #F87171;
+    --status-danger-bg: rgba(248, 113, 113, 0.16);
+    --status-neutral: #CBD5E1;
+    --status-neutral-bg: rgba(148, 163, 184, 0.18);
+
+    /* Colores de Agenda por Profesional */
+    --doctor-oscar: #60A5FA;
+    --doctor-noemi: #2DD4BF;
+    --doctor-gabriela: #F472B6;
+
+    /* Elevación y Foco */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+    --focus-ring: 0 0 0 3px rgba(20, 184, 166, 0.45);
+}

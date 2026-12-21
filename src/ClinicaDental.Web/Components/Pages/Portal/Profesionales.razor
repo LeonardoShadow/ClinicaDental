@@ -1,0 +1,91 @@
+@page "/profesionales"
+@layout PublicLayout
+
+<PageTitle>@Localizer["Nav_Professionals"] · @Localizer["Brand_Name"]</PageTitle>
+
+<section class="mb-4" data-testid="profesionales-page">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">@Localizer["Professionals_PageTitle"]</h1>
+            <p class="cd-text-secondary mb-0">@Localizer["Professionals_PageSubtitle"]</p>
+        </div>
+        <a href="/reservar" class="btn-cd-primary">@Localizer["Nav_BookAppointment"]</a>
+    </div>
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (ProfesionalesList.Count == 0)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary" data-testid="profesionales-empty">
+            @Localizer["Professionals_Empty"]
+        </div>
+    }
+    else
+    {
+        <div class="row g-4" data-testid="profesionales-grid">
+            @foreach (var prof in ProfesionalesList)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <article class="cd-surface p-4 h-100 d-flex flex-column"
+                             style="@($"border-top: 4px solid {PortalAssetHelper.ResolveAccentColor(prof)};")"
+                             data-testid="profesional-card">
+                        <img src="@PortalAssetHelper.ResolveProfessionalPhoto(prof)"
+                             alt="@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)"
+                             class="cd-portrait-frame mb-3" />
+
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                            <h2 class="h5 fw-bold mb-0">@(prof.Empleado?.NombreCompleto ?? prof.MatriculaProfesional)</h2>
+                            @if (prof.EspecialidadPrincipal is { EsPediatrica: true })
+                            {
+                                <StatusBadge AreaAtencion="AreaAtencion.Infantil" />
+                            }
+                        </div>
+
+                        @if (prof.EspecialidadPrincipal is not null)
+                        {
+                            <div class="small fw-semibold mb-1" style="color: var(--color-primary);">
+                                @CatalogLocalizationHelper.SpecialtyName(prof.EspecialidadPrincipal, Localizer)
+                            </div>
+                        }
+
+                        <div class="small cd-text-secondary tabular-nums mb-3">
+                            @Localizer["Professionals_License"]: @prof.MatriculaProfesional
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(prof.Biografia))
+                        {
+                            <p class="cd-text-secondary small mb-3">@CatalogLocalizationHelper.ProfessionalBio(prof, Localizer)</p>
+                        }
+
+                        @{
+                            var serviciosHabilitados = prof.ProfesionalServicios
+                                .Where(ps => ps.Habilitado && ps.Servicio is { Activo: true, VisiblePortal: true })
+                                .Select(ps => ps.Servicio!)
+                                .Take(5)
+                                .ToList();
+                        }
+
+                        @if (serviciosHabilitados.Count > 0)
+                        {
+                            <div class="mb-3">
+                                <div class="small fw-semibold mb-2">@Localizer["Professionals_EnabledServices"]</div>
+                                <div class="d-flex flex-wrap gap-1">
+                                    @foreach (var srv in serviciosHabilitados)
+                                    {
+                                        <span class="cd-badge cd-badge-neutral">@CatalogLocalizationHelper.ServiceName(srv, Localizer)</span>
+                                    }
+                                </div>
+                            </div>
+                        }
+
+                        <a href="@($"/reservar?profesionalId={prof.Id}")" class="btn-cd-primary btn-sm w-100 text-center mt-auto">
+                            @Localizer["Professionals_BookWith"]
+                        </a>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</section>

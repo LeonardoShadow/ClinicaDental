@@ -42,6 +42,7 @@ estado: En diseño e infraestructura BD lista
 - [[08 - Bitacora de Decisiones y Pendientes]] — Lo completado hasta hoy y hoja de ruta ordenada de ejecución.
 - [[09 - Seguridad Argon2id y DevSecOps]] — Hashing **Argon2id**, protección OWASP en Blazor y matriz de herramientas DevSecOps/QA.
 - [[10 - Plan Maestro 71 Pasos]] — Checklist detallado paso a paso (12 fases, 71 pasos atómicos con compuertas de calidad).
+- [[11 - Diccionario de Datos BD (opcion7)]] — Referencia exacta columna por columna de las 39 tablas, constraints, índices, triggers, 10 vistas y 16 funciones.
 
 ## Diagrama de Arquitectura General
 

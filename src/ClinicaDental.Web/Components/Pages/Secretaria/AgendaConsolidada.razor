@@ -1,0 +1,281 @@
+@page "/recepcion/agenda"
+@layout InternalLayout
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = AuthorizationPolicies.RequireSecretariaActiva)]
+
+<PageTitle>@Localizer["Sec_Agenda_Title"] · @Localizer["Brand_Name"]</PageTitle>
+
+<div class="d-flex flex-column gap-4" data-testid="secretaria-agenda-page">
+    <div class="cd-surface p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <h1 class="h3 fw-bold mb-1">@Localizer["Sec_Agenda_Title"]</h1>
+                <p class="cd-text-secondary mb-0">@Localizer["Sec_Agenda_Subtitle"]</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/recepcion/citas/nueva" class="btn-cd-primary btn-sm" data-testid="btn-nueva-cita-recepcion">
+                    @Localizer["Sec_Agenda_NewAppointment"]
+                </a>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="LoadAgendaAsync" disabled="@IsLoading">
+                    @Localizer["Common_Refresh"]
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-3 align-items-end">
+            <div class="col-12 col-md-4">
+                <label class="form-label" for="agenda-fecha">@Localizer["Sec_Agenda_Date"]</label>
+                <div class="input-group">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="GoPreviousPeriodAsync">‹</button>
+                    <input id="agenda-fecha"
+                           type="date"
+                           class="form-control"
+                           value="@SelectedDateString"
+                           @onchange="HandleDateChangedAsync" />
+                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="GoTodayAsync">@Localizer["Sec_Agenda_Today"]</button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="GoNextPeriodAsync">›</button>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-2">
+                <label class="form-label" for="agenda-vista">@Localizer["Sec_Agenda_ViewMode"]</label>
+                <select id="agenda-vista" class="form-select" value="@(IsWeekView ? "week" : "day")" @onchange="HandleViewModeChangedAsync">
+                    <option value="day">@Localizer["Sec_Agenda_ViewDay"]</option>
+                    <option value="week">@Localizer["Sec_Agenda_ViewWeek"]</option>
+                </select>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <label class="form-label" for="agenda-profesional">@Localizer["Sec_Agenda_Professional"]</label>
+                <select id="agenda-profesional" class="form-select" value="@SelectedProfesionalIdString" @onchange="HandleProfesionalFilterChangedAsync">
+                    <option value="">@Localizer["Sec_Agenda_AllProfessionals"]</option>
+                    @foreach (var prof in Profesionales)
+                    {
+                        <option value="@prof.Id">@GetProfesionalName(prof)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label" for="agenda-estado">@Localizer["Sec_Agenda_Status"]</label>
+                <select id="agenda-estado" class="form-select" value="@SelectedEstadoString" @onchange="HandleEstadoFilterChangedAsync">
+                    <option value="">@Localizer["Sec_Agenda_AllStatuses"]</option>
+                    @foreach (var estado in Enum.GetValues<EstadoCita>())
+                    {
+                        <option value="@estado">@Localizer[$"Status_Cita_{estado.ToDbValue()}"]</option>
+                    }
+                </select>
+            </div>
+        </div>
+
+        @if (Profesionales.Count > 0)
+        {
+            <div class="d-flex flex-wrap gap-3 mt-3 pt-3 border-top">
+                @foreach (var prof in Profesionales)
+                {
+                    <div class="d-inline-flex align-items-center gap-2 small">
+                        <span class="cd-doctor-dot" style="background-color: @GetSafeColor(prof.ColorAgenda);"></span>
+                        <span class="fw-medium">@GetProfesionalName(prof)</span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <div class="row g-3">
+        <div class="col-6 col-lg-3">
+            <div class="cd-surface p-3 h-100">
+                <div class="small cd-text-secondary">@Localizer["Status_Cita_PENDIENTE"]</div>
+                <div class="h3 fw-bold mb-0 tabular-nums" data-testid="kpi-pendientes">@CountByEstado(EstadoCita.Pendiente)</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="cd-surface p-3 h-100">
+                <div class="small cd-text-secondary">@Localizer["Status_Cita_CONFIRMADA"]</div>
+                <div class="h3 fw-bold mb-0 tabular-nums" data-testid="kpi-confirmadas">@CountByEstado(EstadoCita.Confirmada)</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="cd-surface p-3 h-100">
+                <div class="small cd-text-secondary">@Localizer["Status_Cita_EN_ESPERA"]</div>
+                <div class="h3 fw-bold mb-0 tabular-nums" data-testid="kpi-espera">@CountByEstado(EstadoCita.EnEspera)</div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="cd-surface p-3 h-100">
+                <div class="small cd-text-secondary">@Localizer["Status_Cita_EN_ATENCION"]</div>
+                <div class="h3 fw-bold mb-0 tabular-nums" data-testid="kpi-atencion">@CountByEstado(EstadoCita.EnAtencion)</div>
+            </div>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+    {
+        <div class="alert alert-danger mb-0" role="alert" data-testid="agenda-error">@ErrorMessage</div>
+    }
+
+    @if (ReschedulingCita is not null)
+    {
+        <div class="cd-surface p-4 border-primary" data-testid="sec-reschedule-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 fw-bold mb-0">
+                    @Localizer["Sec_Agenda_RescheduleTitle"] — @ReschedulingCita.CodigoReserva
+                </h2>
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="CancelReschedule">
+                    @Localizer["Common_Cancel"]
+                </button>
+            </div>
+
+            <SlotPicker ProfesionalId="ReschedulingCita.ProfesionalId"
+                        ServicioId="ReschedulingCita.ServicioId"
+                        SelectedDate="RescheduleDate"
+                        SelectedDateChanged="HandleRescheduleDateChanged"
+                        SelectedSlot="RescheduleSlot"
+                        SelectedSlotChanged="HandleRescheduleSlotChanged"
+                        RefreshTrigger="RescheduleRefreshTrigger" />
+
+            <div class="mt-3">
+                <label class="form-label" for="sec-reschedule-reason">@Localizer["Sec_Agenda_RescheduleReason"]</label>
+                <input id="sec-reschedule-reason"
+                       type="text"
+                       class="form-control"
+                       maxlength="300"
+                       @bind="RescheduleReason" />
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-3">
+                <button type="button" class="btn-cd-outline btn-sm" @onclick="CancelReschedule">
+                    @Localizer["Common_Cancel"]
+                </button>
+                <button type="button"
+                        class="btn-cd-primary btn-sm"
+                        disabled="@(RescheduleSlot is null || IsProcessing)"
+                        @onclick="ConfirmRescheduleAsync"
+                        data-testid="btn-confirm-sec-reschedule">
+                    @Localizer["Sec_Agenda_ConfirmReschedule"]
+                </button>
+            </div>
+        </div>
+    }
+
+    @if (IsLoading)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary">@Localizer["Common_Loading"]</div>
+    }
+    else if (Citas.Count == 0)
+    {
+        <div class="cd-surface p-4 text-center cd-text-secondary" data-testid="agenda-empty">
+            @Localizer["Sec_Agenda_Empty"]
+        </div>
+    }
+    else
+    {
+        <div class="d-flex flex-column gap-3" data-testid="agenda-list">
+            @foreach (var cita in Citas)
+            {
+                <div class="cd-surface cd-agenda-card p-3"
+                     style="border-left-color: @GetSafeColor(cita.Profesional?.ColorAgenda);"
+                     data-testid="agenda-card-@cita.CodigoReserva">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div class="d-flex flex-column gap-1">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span class="fw-bold tabular-nums">
+                                    @cita.FechaHoraInicio.ToLocalTime().ToString("dd/MM/yyyy HH:mm") – @cita.FechaHoraFin.ToLocalTime().ToString("HH:mm")
+                                </span>
+                                <span class="cd-badge cd-badge-neutral tabular-nums">@cita.CodigoReserva</span>
+                                <StatusBadge EstadoCita="cita.Estado" />
+                                <span class="cd-badge cd-badge-info">@Localizer[$"Channel_{cita.CanalReserva.ToDbValue()}"]</span>
+                                @if (cita.EsAtencionInfantil)
+                                {
+                                    <StatusBadge AreaAtencion="AreaAtencion.Infantil" />
+                                }
+                            </div>
+                            <div class="fw-semibold">
+                                @(cita.Paciente?.NombreCompleto ?? Localizer["Common_NotAvailable"])
+                                @if (cita.Tutor is not null)
+                                {
+                                    <span class="small cd-text-secondary ms-2">
+                                        (@Localizer["Sec_Agenda_TutorLabel"]: @cita.Tutor.NombreCompleto)
+                                    </span>
+                                }
+                            </div>
+                            <div class="small cd-text-secondary d-flex flex-wrap gap-3">
+                                <span>
+                                    <span class="cd-doctor-dot me-1" style="background-color: @GetSafeColor(cita.Profesional?.ColorAgenda);"></span>
+                                    @GetProfesionalName(cita.Profesional)
+                                </span>
+                                <span>@CatalogLocalizationHelper.ServiceName(cita.Servicio, Localizer, Localizer["Common_NotAvailable"])</span>
+                                <span class="tabular-nums">Bs @cita.PrecioAcordado.ToString("N2")</span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(cita.MotivoConsultaInicial))
+                            {
+                                <div class="small cd-text-secondary">@cita.MotivoConsultaInicial</div>
+                            }
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            @if (cita.Estado == EstadoCita.Pendiente)
+                            {
+                                <button type="button"
+                                        class="btn-cd-primary btn-sm"
+                                        disabled="@IsProcessing"
+                                        @onclick="() => ChangeStatusAsync(cita, EstadoCita.Confirmada)"
+                                        data-testid="btn-confirmar-@cita.CodigoReserva">
+                                    @Localizer["Sec_Agenda_ActionConfirm"]
+                                </button>
+                            }
+
+                            @if (cita.Estado == EstadoCita.Confirmada)
+                            {
+                                <button type="button"
+                                        class="btn-cd-primary btn-sm"
+                                        disabled="@IsProcessing"
+                                        @onclick="() => ChangeStatusAsync(cita, EstadoCita.EnEspera)"
+                                        data-testid="btn-llegada-@cita.CodigoReserva">
+                                    @Localizer["Sec_Agenda_ActionCheckIn"]
+                                </button>
+                                <button type="button"
+                                        class="btn-cd-outline btn-sm"
+                                        disabled="@IsProcessing"
+                                        @onclick="() => ChangeStatusAsync(cita, EstadoCita.NoAsistio)"
+                                        data-testid="btn-noasistio-@cita.CodigoReserva">
+                                    @Localizer["Sec_Agenda_ActionNoShow"]
+                                </button>
+                            }
+
+                            @if (cita.Estado is EstadoCita.Pendiente or EstadoCita.Confirmada)
+                            {
+                                <button type="button"
+                                        class="btn-cd-outline btn-sm"
+                                        disabled="@IsProcessing"
+                                        @onclick="() => StartReschedule(cita)">
+                                    @Localizer["Sec_Agenda_ActionReschedule"]
+                                </button>
+                                <button type="button"
+                                        class="btn btn-outline-danger btn-sm"
+                                        disabled="@IsProcessing"
+                                        @onclick="() => RequestCancel(cita)"
+                                        data-testid="btn-cancelar-@cita.CodigoReserva">
+                                    @Localizer["Sec_Agenda_ActionCancel"]
+                                </button>
+                            }
+
+                            <a href="/recepcion/cobros?pacienteId=@cita.PacienteId&citaId=@cita.Id"
+                               class="btn-cd-outline btn-sm">
+                                @Localizer["Sec_Agenda_ActionBilling"]
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<ConfirmModal IsOpen="@(CancellingCita is not null)"
+              Title="@Localizer["Sec_Agenda_CancelModalTitle"]"
+              Message="@Localizer["Sec_Agenda_CancelModalMessage"]"
+              ConfirmText="@Localizer["Sec_Agenda_ActionCancel"]"
+              IsDestructive="true"
+              OnConfirm="ConfirmCancelAsync"
+              OnCancel="CloseCancelModal" />

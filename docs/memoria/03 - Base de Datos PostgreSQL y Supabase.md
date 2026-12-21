@@ -13,7 +13,7 @@ aliases:
 
 # 🗄️ Base de Datos: PostgreSQL 19 Local y Supabase Cloud
 
-Regresar a [[00 - Inicio - Clinica Dental]]. Relacionado con [[04 - Roles y Seguridad RBAC]], [[05 - Reglas de Negocio RN-01 a RN-15]] y [[06 - Modulos Obligatorios y Opcionales]].
+Regresar a [[00 - Inicio - Clinica Dental]]. Relacionado con [[04 - Roles y Seguridad RBAC]], [[05 - Reglas de Negocio RN-01 a RN-15]], [[06 - Modulos Obligatorios y Opcionales]] y diccionario columna por columna en [[11 - Diccionario de Datos BD (opcion7)]].
 
 ## 1. Script Definitivo Unificado
 - **Archivo maestro:** `D:\UNIVERSIDAD\MATERIAS\Programacion_4\ProyectoFinal\schema_clinica_dental(opcion7).sql`
