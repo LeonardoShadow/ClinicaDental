@@ -7,7 +7,7 @@ namespace ClinicaDental.IntegrationTests.Infrastructure;
 public sealed class ClinicoYReportesInfrastructureTests(PostgresTestFixture fixture)
 {
     private static readonly Guid OscarProfesionalId = Guid.Parse("30000000-0000-4000-8000-000000000001");
-    private static readonly Guid NoemiProfesionalId = Guid.Parse("30000000-0000-4000-8000-000000000002");
+    private static readonly Guid GabrielaProfesionalId = Guid.Parse("30000000-0000-4000-8000-000000000003");
     private static readonly Guid MariaPacienteId = Guid.Parse("50000000-0000-4000-8000-000000000001");
     private static readonly Guid JorgePacienteId = Guid.Parse("50000000-0000-4000-8000-000000000002");
 
@@ -16,13 +16,13 @@ public sealed class ClinicoYReportesInfrastructureTests(PostgresTestFixture fixt
     {
         // Dr. Oscar Cavero atendió a María López -> true
         bool oscarSobreMaria = await fixture.Clinico.ProfesionalTieneAccesoAsync(OscarProfesionalId, MariaPacienteId);
-        // Dra. Noemí Flores no tiene cita/autorización sobre María López -> false
-        bool noemiSobreMaria = await fixture.Clinico.ProfesionalTieneAccesoAsync(NoemiProfesionalId, MariaPacienteId);
+        // Dra. Gabriela Rojas (odontopediatra) no tiene cita ni autorización sobre María López (adulta) -> false
+        bool gabrielaSobreMaria = await fixture.Clinico.ProfesionalTieneAccesoAsync(GabrielaProfesionalId, MariaPacienteId);
         // Jorge Pérez solo tiene una cita PENDIENTE (CIT-2026-0010) con Dr. Oscar Cavero -> false
         bool oscarSobreJorge = await fixture.Clinico.ProfesionalTieneAccesoAsync(OscarProfesionalId, JorgePacienteId);
 
         Assert.True(oscarSobreMaria);
-        Assert.False(noemiSobreMaria);
+        Assert.False(gabrielaSobreMaria);
         Assert.False(oscarSobreJorge);
     }
 
