@@ -98,6 +98,12 @@ public sealed class AuthService(
                 "AUTH_LOCKED");
         }
 
+        if (cuenta.BloqueadoHasta.HasValue && cuenta.BloqueadoHasta.Value <= now)
+        {
+            cuenta.IntentosFallidos = 0;
+            cuenta.BloqueadoHasta = null;
+        }
+
         bool passwordValid = _passwordHashingService.VerifyPassword(request.Password, cuenta.PasswordHash);
         if (!passwordValid)
         {
@@ -120,14 +126,14 @@ public sealed class AuthService(
                     RegistroId: cuenta.Id.ToString(),
                     ColumnasModificadas: lockedNow ? "intentos_fallidos,bloqueado_hasta" : "intentos_fallidos",
                     Descripcion: lockedNow
-                        ? "Contraseña inválida. Cuenta bloqueada temporalmente tras 5 intentos fallidos."
+                        ? $"Contraseña inválida. Cuenta bloqueada temporalmente tras {MaxFailedAttempts} intentos fallidos."
                         : "Contraseña inválida."),
                 auditContext with { UsuarioId = cuenta.Id, RolActivo = null },
                 cancellationToken);
 
             return lockedNow
                 ? OperationResult.Fail<AuthUserSession>(
-                    "La cuenta fue bloqueada temporalmente por superar los 5 intentos fallidos.",
+                    $"La cuenta fue bloqueada temporalmente por superar los {MaxFailedAttempts} intentos fallidos.",
                     "AUTH_LOCKED")
                 : OperationResult.Fail<AuthUserSession>(
                     "Correo electrónico o contraseña inválidos.",

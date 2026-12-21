@@ -89,17 +89,26 @@ public partial class CobrosPagos : ComponentBase
             _actor = authState.User.ToActorContexto();
         }
 
+        string? initError = null;
         try
         {
             Servicios = await PortalPublicoService.ObtenerServiciosPublicosAsync();
-            if (_actor is not null)
-            {
-                AllSelectablePatients = await PacienteService.BuscarPacientesAsync(null, null, 50, _actor);
-            }
         }
         catch (DomainException ex)
         {
-            ErrorMessage = ex.Message;
+            initError = ex.Message;
+        }
+
+        if (_actor is not null)
+        {
+            try
+            {
+                AllSelectablePatients = await PacienteService.BuscarPacientesAsync(null, null, 50, _actor);
+            }
+            catch (DomainException ex)
+            {
+                initError ??= ex.Message;
+            }
         }
 
         if (QueryPacienteId.HasValue && _actor is not null)
@@ -109,15 +118,17 @@ public partial class CobrosPagos : ComponentBase
                 FilteredPatient = await PacienteService.ObtenerPacienteAutorizadoAsync(QueryPacienteId.Value, _actor);
                 NewAccountPacienteId = FilteredPatient.Id;
                 await LoadPatientAccountsAsync(FilteredPatient.Id);
+                ErrorMessage ??= initError;
                 return;
             }
             catch (DomainException ex)
             {
-                ErrorMessage = ex.Message;
+                initError ??= ex.Message;
             }
         }
 
         await LoadPendingAccountsAsync();
+        ErrorMessage ??= initError;
     }
 
     protected async Task LoadPendingAccountsAsync()
@@ -185,6 +196,7 @@ public partial class CobrosPagos : ComponentBase
     {
         FilteredPatient = null;
         SelectedCuenta = null;
+        NewAccountPacienteId = Guid.Empty;
         await LoadPendingAccountsAsync();
     }
 
@@ -323,6 +335,7 @@ public partial class CobrosPagos : ComponentBase
             return;
         }
 
+        Guid cuentaId = SelectedCuenta.Id;
         IsProcessing = true;
         ErrorMessage = null;
 
@@ -330,7 +343,7 @@ public partial class CobrosPagos : ComponentBase
         {
             PagoRegistradoDto result = await PagoService.RegistrarPagoAsync(
                 new RegistrarPagoRequest(
-                    CuentaCobroId: SelectedCuenta.Id,
+                    CuentaCobroId: cuentaId,
                     Monto: PagoMonto,
                     MetodoPago: PagoMetodo,
                     ReferenciaOperacion: string.IsNullOrWhiteSpace(PagoReferencia) ? null : PagoReferencia.Trim()),
@@ -340,7 +353,7 @@ public partial class CobrosPagos : ComponentBase
             PagoReferencia = string.Empty;
             ToastService.ShowSuccess(Localizer["Billing_Title"], Localizer["Billing_PaymentSuccess"]);
 
-            await RefreshSelectedAccountAsync(SelectedCuenta.Id);
+            await RefreshSelectedAccountAsync(cuentaId);
             if (FilteredPatient is not null)
             {
                 await LoadPatientAccountsAsync(FilteredPatient.Id);
@@ -399,6 +412,7 @@ public partial class CobrosPagos : ComponentBase
             return;
         }
 
+        Guid cuentaId = SelectedCuenta.Id;
         Pago target = VoidingPago;
         VoidingPago = null;
         IsProcessing = true;
@@ -407,13 +421,13 @@ public partial class CobrosPagos : ComponentBase
         try
         {
             await PagoService.AnularPagoAsync(
-                SelectedCuenta.Id,
+                cuentaId,
                 target.Id,
                 Localizer["Billing_DefaultVoidReason"],
                 _actor);
 
             ToastService.ShowSuccess(Localizer["Billing_Title"], Localizer["Billing_PaymentVoidedSuccess"]);
-            await RefreshSelectedAccountAsync(SelectedCuenta.Id);
+            await RefreshSelectedAccountAsync(cuentaId);
             if (FilteredPatient is not null)
             {
                 await LoadPatientAccountsAsync(FilteredPatient.Id);
@@ -472,6 +486,8 @@ public partial class CobrosPagos : ComponentBase
         }
         catch (DomainException ex)
         {
+            SelectedCuenta = null;
+            PagoMonto = 0m;
             ErrorMessage = ex.Message;
         }
     }
