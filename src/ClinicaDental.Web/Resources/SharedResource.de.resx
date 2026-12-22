@@ -1,0 +1,1932 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Brand_Name" xml:space="preserve">
+    <value>Zahnklinik Cavero</value>
+  </data>
+  <data name="Brand_Tagline" xml:space="preserve">
+    <value>Allgemeine Zahnmedizin &amp; Kinderzahnheilkunde</value>
+  </data>
+  <data name="Nav_Home" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="Nav_Services" xml:space="preserve">
+    <value>Leistungen</value>
+  </data>
+  <data name="Nav_Professionals" xml:space="preserve">
+    <value>Fachärzte</value>
+  </data>
+  <data name="Nav_Pediatric" xml:space="preserve">
+    <value>Kinderzahnheilkunde</value>
+  </data>
+  <data name="Nav_BookAppointment" xml:space="preserve">
+    <value>Termin buchen</value>
+  </data>
+  <data name="Nav_MyAppointments" xml:space="preserve">
+    <value>Meine Termine</value>
+  </data>
+  <data name="Nav_MyDependents" xml:space="preserve">
+    <value>Meine Angehörigen</value>
+  </data>
+  <data name="Nav_MyProfile" xml:space="preserve">
+    <value>Mein Profil</value>
+  </data>
+  <data name="Nav_ConsolidatedSchedule" xml:space="preserve">
+    <value>Gesamtkalender</value>
+  </data>
+  <data name="Nav_PatientsAndTutors" xml:space="preserve">
+    <value>Patienten &amp; Erziehungsberechtigte</value>
+  </data>
+  <data name="Nav_BillingAndPayments" xml:space="preserve">
+    <value>Abrechnung &amp; Zahlungen (BOB)</value>
+  </data>
+  <data name="Nav_MyClinicalSchedule" xml:space="preserve">
+    <value>Mein klinischer Kalender</value>
+  </data>
+  <data name="Nav_ClinicalPatients" xml:space="preserve">
+    <value>Klinische Akten</value>
+  </data>
+  <data name="Nav_ClinicalHistoryReport" xml:space="preserve">
+    <value>Klinischer Verlauf (Bericht 9)</value>
+  </data>
+  <data name="Nav_AdminDashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Verwaltungsberichte</value>
+  </data>
+  <data name="Nav_UsersAndRoles" xml:space="preserve">
+    <value>Benutzer &amp; Rollen</value>
+  </data>
+  <data name="Nav_ManageProfessionals" xml:space="preserve">
+    <value>Fachärzte &amp; Leistungen</value>
+  </data>
+  <data name="Nav_SchedulesAndBlocks" xml:space="preserve">
+    <value>Arbeitszeiten &amp; Sperrzeiten</value>
+  </data>
+  <data name="Nav_PortalConfig" xml:space="preserve">
+    <value>Portalkonfiguration</value>
+  </data>
+  <data name="Nav_AuditLog" xml:space="preserve">
+    <value>System-Auditprotokoll</value>
+  </data>
+  <data name="Nav_Section_Patient" xml:space="preserve">
+    <value>Patientenportal</value>
+  </data>
+  <data name="Nav_Section_Reception" xml:space="preserve">
+    <value>Empfang &amp; Kasse</value>
+  </data>
+  <data name="Nav_Section_Clinical" xml:space="preserve">
+    <value>Klinischer Bereich (RN-08)</value>
+  </data>
+  <data name="Nav_Section_Admin" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="Role_PACIENTE" xml:space="preserve">
+    <value>Patient</value>
+  </data>
+  <data name="Role_SECRETARIA" xml:space="preserve">
+    <value>Empfang / Sekretariat</value>
+  </data>
+  <data name="Role_ODONTOLOGO" xml:space="preserve">
+    <value>Zahnarzt</value>
+  </data>
+  <data name="Role_ADMINISTRADOR" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="RoleSwitcher_Label" xml:space="preserve">
+    <value>Aktive Rolle</value>
+  </data>
+  <data name="RoleSwitcher_SwitchTo" xml:space="preserve">
+    <value>Aktive Rolle wechseln</value>
+  </data>
+  <data name="Theme_ToggleLabel" xml:space="preserve">
+    <value>Helles oder dunkles Design umschalten</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="Language_Label" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Auth_Login" xml:space="preserve">
+    <value>Anmelden</value>
+  </data>
+  <data name="Auth_Logout" xml:space="preserve">
+    <value>Abmelden</value>
+  </data>
+  <data name="Auth_Register" xml:space="preserve">
+    <value>Konto erstellen</value>
+  </data>
+  <data name="Auth_GoToPanel" xml:space="preserve">
+    <value>Zu meinem Bereich</value>
+  </data>
+  <data name="Auth_LoginTitle" xml:space="preserve">
+    <value>Systemanmeldung</value>
+  </data>
+  <data name="Auth_LoginSubtitle" xml:space="preserve">
+    <value>Melden Sie sich mit Ihrer E-Mail-Adresse und Ihrem Passwort an, um Ihre Termine zu verwalten oder auf den internen Bereich zuzugreifen.</value>
+  </data>
+  <data name="Auth_Email" xml:space="preserve">
+    <value>E-Mail-Adresse</value>
+  </data>
+  <data name="Auth_Password" xml:space="preserve">
+    <value>Passwort</value>
+  </data>
+  <data name="Auth_ConfirmPassword" xml:space="preserve">
+    <value>Passwort bestätigen</value>
+  </data>
+  <data name="Auth_RememberMe" xml:space="preserve">
+    <value>Angemeldet bleiben</value>
+  </data>
+  <data name="Auth_NoAccountPrompt" xml:space="preserve">
+    <value>Noch kein Patientenkonto?</value>
+  </data>
+  <data name="Auth_HaveAccountPrompt" xml:space="preserve">
+    <value>Haben Sie bereits ein Konto?</value>
+  </data>
+  <data name="Auth_RegisterTitle" xml:space="preserve">
+    <value>Patientenregistrierung</value>
+  </data>
+  <data name="Auth_RegisterSubtitle" xml:space="preserve">
+    <value>Erstellen Sie Ihr Konto, um Termine online zu buchen und Ihre minderjährigen Kinder als Angehörige zu verwalten.</value>
+  </data>
+  <data name="Auth_FirstName" xml:space="preserve">
+    <value>Vorname</value>
+  </data>
+  <data name="Auth_LastName" xml:space="preserve">
+    <value>Nachname</value>
+  </data>
+  <data name="Auth_BirthDate" xml:space="preserve">
+    <value>Geburtsdatum</value>
+  </data>
+  <data name="Auth_Phone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Auth_DocumentId" xml:space="preserve">
+    <value>Ausweisnummer (CI)</value>
+  </data>
+  <data name="Auth_MinorNotice" xml:space="preserve">
+    <value>Minderjährige unter 18 Jahren müssen über das Konto eines Elternteils oder Erziehungsberechtigten als Angehörige registriert werden (RN-06).</value>
+  </data>
+  <data name="Auth_AccessDeniedTitle" xml:space="preserve">
+    <value>Zugriff verweigert (403)</value>
+  </data>
+  <data name="Auth_AccessDeniedMessage" xml:space="preserve">
+    <value>Ihre aktuelle aktive Rolle ist nicht berechtigt, auf diese Ressource zuzugreifen.</value>
+  </data>
+  <data name="Auth_AccessDeniedRn08Hint" xml:space="preserve">
+    <value>Aus Gründen des klinischen Datenschutzes (RN-08) hat die Rolle Administrator keinen Zugriff auf Patientenakten. Wenn Sie die Rolle Zahnarzt besitzen, wechseln Sie Ihre aktive Rolle in der oberen Leiste.</value>
+  </data>
+  <data name="Auth_Error_AUTH_INVALID_CREDENTIALS" xml:space="preserve">
+    <value>E-Mail-Adresse oder Passwort falsch.</value>
+  </data>
+  <data name="Auth_Error_AUTH_LOCKED" xml:space="preserve">
+    <value>Konto nach 5 fehlgeschlagenen Anmeldeversuchen vorübergehend gesperrt. Bitte versuchen Sie es in 15 Minuten erneut.</value>
+  </data>
+  <data name="Auth_Error_AUTH_NO_ROLES" xml:space="preserve">
+    <value>Ihrem Konto sind keine aktiven Rollen zugewiesen. Bitte kontaktieren Sie die Klinik.</value>
+  </data>
+  <data name="Auth_Error_AUTH_EMAIL_EXISTS" xml:space="preserve">
+    <value>Es existiert bereits ein Konto mit dieser E-Mail-Adresse.</value>
+  </data>
+  <data name="Auth_Error_AUTH_MINOR_REQUIRES_TUTOR" xml:space="preserve">
+    <value>Minderjährige unter 18 Jahren müssen von einem Elternteil oder Erziehungsberechtigten als Angehörige registriert werden (RN-06).</value>
+  </data>
+  <data name="Auth_Error_VALIDATION_EMAIL" xml:space="preserve">
+    <value>Bitte geben Sie eine gültige E-Mail-Adresse ein.</value>
+  </data>
+  <data name="Auth_Error_VALIDATION_PASSWORD" xml:space="preserve">
+    <value>Das Passwort muss mindestens 8 Zeichen lang sein.</value>
+  </data>
+  <data name="Auth_Error_VALIDATION_PASSWORD_MISMATCH" xml:space="preserve">
+    <value>Die Passwörter stimmen nicht überein.</value>
+  </data>
+  <data name="Auth_Error_VALIDATION_NAME" xml:space="preserve">
+    <value>Bitte geben Sie gültige Vor- und Nachnamen ein.</value>
+  </data>
+  <data name="Auth_Error_VALIDATION_BIRTHDATE" xml:space="preserve">
+    <value>Das eingegebene Geburtsdatum ist ungültig.</value>
+  </data>
+  <data name="Auth_Error_Generic" xml:space="preserve">
+    <value>Der Vorgang konnte nicht abgeschlossen werden. Bitte überprüfen Sie die Daten und versuchen Sie es erneut.</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="Common_Confirm" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Common_BackHome" xml:space="preserve">
+    <value>Zur Startseite</value>
+  </data>
+  <data name="Common_NotFoundTitle" xml:space="preserve">
+    <value>Seite nicht gefunden (404)</value>
+  </data>
+  <data name="Common_NotFoundMessage" xml:space="preserve">
+    <value>Die gesuchte Ressource existiert nicht oder wurde verschoben.</value>
+  </data>
+  <data name="Status_Cita_PENDIENTE" xml:space="preserve">
+    <value>Ausstehend</value>
+  </data>
+  <data name="Status_Cita_CONFIRMADA" xml:space="preserve">
+    <value>Bestätigt</value>
+  </data>
+  <data name="Status_Cita_EN_ESPERA" xml:space="preserve">
+    <value>Wartend</value>
+  </data>
+  <data name="Status_Cita_EN_ATENCION" xml:space="preserve">
+    <value>In Behandlung</value>
+  </data>
+  <data name="Status_Cita_FINALIZADA" xml:space="preserve">
+    <value>Abgeschlossen</value>
+  </data>
+  <data name="Status_Cita_CANCELADA" xml:space="preserve">
+    <value>Storniert</value>
+  </data>
+  <data name="Status_Cita_NO_ASISTIO" xml:space="preserve">
+    <value>Nicht erschienen</value>
+  </data>
+  <data name="Status_Cuenta_PENDIENTE" xml:space="preserve">
+    <value>Offen</value>
+  </data>
+  <data name="Status_Cuenta_PARCIAL" xml:space="preserve">
+    <value>Teilzahlung</value>
+  </data>
+  <data name="Status_Cuenta_PAGADA" xml:space="preserve">
+    <value>Bezahlt</value>
+  </data>
+  <data name="Status_Cuenta_ANULADA" xml:space="preserve">
+    <value>Storniert</value>
+  </data>
+  <data name="Area_GENERAL" xml:space="preserve">
+    <value>Allgemeine Zahnmedizin</value>
+  </data>
+  <data name="Area_INFANTIL" xml:space="preserve">
+    <value>Kinderzahnheilkunde</value>
+  </data>
+  <data name="Home_HeroTitle" xml:space="preserve">
+    <value>Ihr Lächeln in erfahrenen Händen</value>
+  </data>
+  <data name="Home_HeroSubtitle" xml:space="preserve">
+    <value>Allgemeine Zahnmedizin und Kinderzahnheilkunde mit Online-Terminbuchung, sicherer klinischer Betreuung und herzlicher Versorgung für Ihre ganze Familie.</value>
+  </data>
+  <data name="Home_HeroPrimaryCta" xml:space="preserve">
+    <value>Jetzt Termin buchen</value>
+  </data>
+  <data name="Home_HeroSecondaryCta" xml:space="preserve">
+    <value>Leistungen ansehen</value>
+  </data>
+  <data name="Footer_Rights" xml:space="preserve">
+    <value>Zahnklinik Cavero · Allgemeine Zahnmedizin &amp; Kinderzahnheilkunde</value>
+  </data>
+  <data name="Common_Loading" xml:space="preserve">
+    <value>Informationen werden geladen...</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Common_Saving" xml:space="preserve">
+    <value>Wird gespeichert...</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Common_Minutes" xml:space="preserve">
+    <value>Min.</value>
+  </data>
+  <data name="Common_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Common_Search" xml:space="preserve">
+    <value>Suchen...</value>
+  </data>
+  <data name="Common_Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="Common_YearsOld" xml:space="preserve">
+    <value>Jahre</value>
+  </data>
+  <data name="Common_UnexpectedError" xml:space="preserve">
+    <value>Bei der Verarbeitung Ihrer Anfrage ist ein unerwarteter Fehler aufgetreten.</value>
+  </data>
+  <data name="Common_SelectOption" xml:space="preserve">
+    <value>Auswählen...</value>
+  </data>
+  <data name="Home_FeaturedServicesTitle" xml:space="preserve">
+    <value>Ausgewählte Leistungen</value>
+  </data>
+  <data name="Home_FeaturedServicesSubtitle" xml:space="preserve">
+    <value>Allgemeine und spezialisierte Zahnbehandlungen mit klaren Zeiten und transparenten Preisen in Bolivianos.</value>
+  </data>
+  <data name="Home_ViewAllServices" xml:space="preserve">
+    <value>Gesamten Katalog entdecken</value>
+  </data>
+  <data name="Home_TeamTitle" xml:space="preserve">
+    <value>Unser Fachärzteteam</value>
+  </data>
+  <data name="Home_TeamSubtitle" xml:space="preserve">
+    <value>Approbierte Zahnärzte für die Mundgesundheit von Erwachsenen und Kindern.</value>
+  </data>
+  <data name="Home_ViewAllProfessionals" xml:space="preserve">
+    <value>Team kennenlernen</value>
+  </data>
+  <data name="Home_PediatricHighlightBadge" xml:space="preserve">
+    <value>Spezialisierter Kinderbereich</value>
+  </data>
+  <data name="Home_PediatricHighlightTitle" xml:space="preserve">
+    <value>Herzliche Kinderzahnheilkunde ohne Angst</value>
+  </data>
+  <data name="Home_PediatricHighlightCta" xml:space="preserve">
+    <value>Mehr zur Kinderzahnheilkunde</value>
+  </data>
+  <data name="Home_ContactTitle" xml:space="preserve">
+    <value>Standort &amp; Öffnungszeiten</value>
+  </data>
+  <data name="Home_ContactAddress" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Home_ContactPhone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Home_ContactHours" xml:space="preserve">
+    <value>Öffnungszeiten</value>
+  </data>
+  <data name="Home_ContactEmail" xml:space="preserve">
+    <value>Kontakt-E-Mail</value>
+  </data>
+  <data name="Services_PageTitle" xml:space="preserve">
+    <value>Katalog zahnärztlicher Leistungen</value>
+  </data>
+  <data name="Services_PageSubtitle" xml:space="preserve">
+    <value>Filtern Sie nach Fachbereich und wählen Sie die gewünschte Behandlung, um sofort freie Termine zu sehen.</value>
+  </data>
+  <data name="Services_SearchPlaceholder" xml:space="preserve">
+    <value>Leistung nach Name oder Code suchen...</value>
+  </data>
+  <data name="Services_ConsentRequired" xml:space="preserve">
+    <value>Einverständniserklärung erforderlich</value>
+  </data>
+  <data name="Services_BookThis" xml:space="preserve">
+    <value>Diese Leistung buchen</value>
+  </data>
+  <data name="Services_Empty" xml:space="preserve">
+    <value>Keine Leistungen für die ausgewählten Filter gefunden.</value>
+  </data>
+  <data name="Professionals_PageTitle" xml:space="preserve">
+    <value>Fachärzteteam</value>
+  </data>
+  <data name="Professionals_PageSubtitle" xml:space="preserve">
+    <value>Erfahren Sie mehr über Fachgebiet, Zulassungsnummer und angebotene Leistungen jedes Zahnarztes.</value>
+  </data>
+  <data name="Professionals_License" xml:space="preserve">
+    <value>Zulassungsnummer</value>
+  </data>
+  <data name="Professionals_EnabledServices" xml:space="preserve">
+    <value>Angebotene Leistungen</value>
+  </data>
+  <data name="Professionals_BookWith" xml:space="preserve">
+    <value>Termin bei diesem Facharzt buchen</value>
+  </data>
+  <data name="Professionals_Empty" xml:space="preserve">
+    <value>Derzeit sind keine Fachärzte sichtbar.</value>
+  </data>
+  <data name="Pediatric_PageTitle" xml:space="preserve">
+    <value>Kinderzahnheilkunde — Zahnmedizin für Kinder</value>
+  </data>
+  <data name="Pediatric_PageSubtitle" xml:space="preserve">
+    <value>Wir kümmern uns um das Lächeln der Kleinsten in einer freundlichen Umgebung mit zertifizierten Spezialisten für Kinderzahnheilkunde (RN-05).</value>
+  </data>
+  <data name="Pediatric_BookChildCta" xml:space="preserve">
+    <value>Kindertermin buchen</value>
+  </data>
+  <data name="Pediatric_Rn06Title" xml:space="preserve">
+    <value>Wie buche ich einen Termin für mein minderjähriges Kind unter 18 Jahren?</value>
+  </data>
+  <data name="Pediatric_Rn06Description" xml:space="preserve">
+    <value>Aus klinischen und rechtlichen Sicherheitsgründen (RN-06) werden Minderjährige stets mit dem Konto eines Elternteils oder gesetzlichen Vertreters verknüpft. Sie können freie Zeiten unverbindlich prüfen und Ihr Kind bei der Buchungsbestätigung als Angehörigen registrieren.</value>
+  </data>
+  <data name="Pediatric_ServicesTitle" xml:space="preserve">
+    <value>Leistungen der Kinderzahnheilkunde</value>
+  </data>
+  <data name="Pediatric_SpecialistsTitle" xml:space="preserve">
+    <value>Spezialisten für Kinderzahnheilkunde</value>
+  </data>
+  <data name="SlotPicker_DateLabel" xml:space="preserve">
+    <value>Termindatum</value>
+  </data>
+  <data name="SlotPicker_AvailableTitle" xml:space="preserve">
+    <value>Verfügbare Uhrzeiten</value>
+  </data>
+  <data name="SlotPicker_Loading" xml:space="preserve">
+    <value>Echtzeit-Verfügbarkeit wird geprüft...</value>
+  </data>
+  <data name="SlotPicker_Empty" xml:space="preserve">
+    <value>Für das ausgewählte Datum sind keine Termine verfügbar. Bitte versuchen Sie einen anderen Werktag.</value>
+  </data>
+  <data name="SlotPicker_Refresh" xml:space="preserve">
+    <value>Zeiten aktualisieren</value>
+  </data>
+  <data name="Booking_PageTitle" xml:space="preserve">
+    <value>Termin online buchen</value>
+  </data>
+  <data name="Booking_PageSubtitle" xml:space="preserve">
+    <value>Entdecken Sie Leistungen, Fachärzte und echte freie Termine unverbindlich. Erst bei der Bestätigung bitten wir Sie um Anmeldung.</value>
+  </data>
+  <data name="Booking_Step1" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="Booking_Step2" xml:space="preserve">
+    <value>Facharzt</value>
+  </data>
+  <data name="Booking_Step3" xml:space="preserve">
+    <value>Datum &amp; Uhrzeit</value>
+  </data>
+  <data name="Booking_Step4" xml:space="preserve">
+    <value>Bestätigen</value>
+  </data>
+  <data name="Booking_Step1Title" xml:space="preserve">
+    <value>1. Zahnärztliche Leistung auswählen</value>
+  </data>
+  <data name="Booking_Step2Title" xml:space="preserve">
+    <value>2. Zugelassenen Facharzt wählen</value>
+  </data>
+  <data name="Booking_Step3Title" xml:space="preserve">
+    <value>3. Datum und freie Uhrzeit wählen</value>
+  </data>
+  <data name="Booking_Step4Title" xml:space="preserve">
+    <value>4. Buchung bestätigen</value>
+  </data>
+  <data name="Booking_NoProfessionalsForService" xml:space="preserve">
+    <value>Für diese Leistung sind keine zugelassenen Fachärzte verfügbar.</value>
+  </data>
+  <data name="Booking_SummaryTitle" xml:space="preserve">
+    <value>Zusammenfassung Ihres Termins</value>
+  </data>
+  <data name="Booking_SummaryService" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="Booking_SummaryProfessional" xml:space="preserve">
+    <value>Facharzt</value>
+  </data>
+  <data name="Booking_SummaryDateTime" xml:space="preserve">
+    <value>Datum &amp; Uhrzeit</value>
+  </data>
+  <data name="Booking_SummaryPrice" xml:space="preserve">
+    <value>Richtpreis</value>
+  </data>
+  <data name="Booking_AuthGateTitle" xml:space="preserve">
+    <value>Zum Bestätigen anmelden oder Konto erstellen</value>
+  </data>
+  <data name="Booking_AuthGateSubtitle" xml:space="preserve">
+    <value>Ihre gewählte Leistung, Ihr Facharzt und Ihre Uhrzeit bleiben gespeichert.</value>
+  </data>
+  <data name="Booking_AuthTabLogin" xml:space="preserve">
+    <value>Ich habe bereits ein Konto</value>
+  </data>
+  <data name="Booking_AuthTabRegister" xml:space="preserve">
+    <value>Neues Konto erstellen</value>
+  </data>
+  <data name="Booking_WhoIsAppointmentFor" xml:space="preserve">
+    <value>Für wen ist dieser Termin?</value>
+  </data>
+  <data name="Booking_ForMe" xml:space="preserve">
+    <value>Für mich</value>
+  </data>
+  <data name="Booking_ForMinor" xml:space="preserve">
+    <value>Für mein minderjähriges Kind</value>
+  </data>
+  <data name="Booking_SelectDependent" xml:space="preserve">
+    <value>Minderjährigen Angehörigen auswählen</value>
+  </data>
+  <data name="Booking_NoDependentsYet" xml:space="preserve">
+    <value>Sie haben noch keine minderjährigen Angehörigen registriert. Registrieren Sie hier direkt einen, um fortzufahren.</value>
+  </data>
+  <data name="Booking_AddNewMinorToggle" xml:space="preserve">
+    <value>Neuen minderjährigen Angehörigen registrieren</value>
+  </data>
+  <data name="Booking_ReasonLabel" xml:space="preserve">
+    <value>Grund des Erstbesuchs</value>
+  </data>
+  <data name="Booking_ReasonPlaceholder" xml:space="preserve">
+    <value>Z. B. Vorsorgeuntersuchung, Zahnschmerzen, Zahnreinigung...</value>
+  </data>
+  <data name="Booking_ConfirmButton" xml:space="preserve">
+    <value>Buchung bestätigen</value>
+  </data>
+  <data name="Booking_SlotConflictError" xml:space="preserve">
+    <value>Die gewählte Uhrzeit wurde soeben von einem anderen Patienten gebucht (RN-15). Wir haben die verfügbaren Zeiten aktualisiert, damit Sie eine andere wählen können.</value>
+  </data>
+  <data name="Booking_NonPatientRoleNotice" xml:space="preserve">
+    <value>Ihre aktuelle Sitzung hat eine interne Rolle aktiv. Um als Patient zu buchen, melden Sie sich mit einem Patientenkonto an oder nutzen Sie den Empfangskalender.</value>
+  </data>
+  <data name="Booking_SuccessTitle" xml:space="preserve">
+    <value>Ihr Termin wurde erfolgreich gebucht!</value>
+  </data>
+  <data name="Booking_SuccessSubtitle" xml:space="preserve">
+    <value>Die Klinik wird Ihre Buchung in Kürze bestätigen. Bitte bewahren Sie Ihren Buchungscode auf.</value>
+  </data>
+  <data name="Booking_ReservationCode" xml:space="preserve">
+    <value>Buchungscode</value>
+  </data>
+  <data name="Booking_GoToMyAppointments" xml:space="preserve">
+    <value>Meine Termine ansehen</value>
+  </data>
+  <data name="Booking_BookAnother" xml:space="preserve">
+    <value>Weiteren Termin buchen</value>
+  </data>
+  <data name="Patient_AppointmentsTitle" xml:space="preserve">
+    <value>Meine Termine &amp; Termine meiner Angehörigen</value>
+  </data>
+  <data name="Patient_AppointmentsSubtitle" xml:space="preserve">
+    <value>Prüfen Sie den Status Ihrer Buchungen, stornieren Sie gemäß der Stornierungsfrist oder verschieben Sie auf einen neuen Termin.</value>
+  </data>
+  <data name="Patient_FilterAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Patient_FilterMine" xml:space="preserve">
+    <value>Eigene</value>
+  </data>
+  <data name="Patient_FilterDependents" xml:space="preserve">
+    <value>Angehörige</value>
+  </data>
+  <data name="Patient_AppointmentsEmpty" xml:space="preserve">
+    <value>In dieser Ansicht sind noch keine Termine vorhanden.</value>
+  </data>
+  <data name="Patient_DependentTag" xml:space="preserve">
+    <value>Minderjähriger Angehöriger</value>
+  </data>
+  <data name="Patient_CancelAppointment" xml:space="preserve">
+    <value>Termin stornieren</value>
+  </data>
+  <data name="Patient_RescheduleAppointment" xml:space="preserve">
+    <value>Verschieben</value>
+  </data>
+  <data name="Patient_CancelModalTitle" xml:space="preserve">
+    <value>Terminstornierung bestätigen</value>
+  </data>
+  <data name="Patient_CancelModalMessage" xml:space="preserve">
+    <value>Möchten Sie diesen Termin wirklich stornieren? Bitte beachten Sie die zulässige Vorlaufzeit der Klinik.</value>
+  </data>
+  <data name="Patient_CancelReasonLabel" xml:space="preserve">
+    <value>Grund der Stornierung (optional)</value>
+  </data>
+  <data name="Patient_CancelSuccess" xml:space="preserve">
+    <value>Der Termin wurde erfolgreich storniert.</value>
+  </data>
+  <data name="Patient_RescheduleTitle" xml:space="preserve">
+    <value>Termin verschieben</value>
+  </data>
+  <data name="Patient_RescheduleReasonLabel" xml:space="preserve">
+    <value>Grund der Verschiebung (optional)</value>
+  </data>
+  <data name="Patient_RescheduleConfirm" xml:space="preserve">
+    <value>Neue Uhrzeit bestätigen</value>
+  </data>
+  <data name="Patient_RescheduleSuccess" xml:space="preserve">
+    <value>Ihr Termin wurde verschoben und befindet sich zur Bestätigung wieder im Status Ausstehend.</value>
+  </data>
+  <data name="Patient_DependentsTitle" xml:space="preserve">
+    <value>Meine minderjährigen Angehörigen</value>
+  </data>
+  <data name="Patient_DependentsSubtitle" xml:space="preserve">
+    <value>Verwalten Sie Ihre mit Ihrem Konto verknüpften Kinder oder Schutzbefohlenen für Termine in der Kinderzahnheilkunde (RN-06).</value>
+  </data>
+  <data name="Patient_DependentsEmpty" xml:space="preserve">
+    <value>Sie haben noch keine minderjährigen Angehörigen registriert.</value>
+  </data>
+  <data name="Patient_RegisterDependentTitle" xml:space="preserve">
+    <value>Neuen minderjährigen Angehörigen registrieren</value>
+  </data>
+  <data name="Patient_RegisterDependentButton" xml:space="preserve">
+    <value>Angehörigen registrieren</value>
+  </data>
+  <data name="Patient_RegisterDependentSuccess" xml:space="preserve">
+    <value>Minderjähriger Angehöriger erfolgreich registriert und verknüpft.</value>
+  </data>
+  <data name="Patient_Relationship" xml:space="preserve">
+    <value>Verwandtschaftsverhältnis</value>
+  </data>
+  <data name="Patient_Sex" xml:space="preserve">
+    <value>Geschlecht</value>
+  </data>
+  <data name="Patient_TutorInfoTitle" xml:space="preserve">
+    <value>Daten des verantwortlichen Erziehungsberechtigten (erstmalig)</value>
+  </data>
+  <data name="Patient_TutorDocument" xml:space="preserve">
+    <value>Ausweisnummer (CI) des Erziehungsberechtigten</value>
+  </data>
+  <data name="Patient_TutorPhone" xml:space="preserve">
+    <value>Telefon des Erziehungsberechtigten</value>
+  </data>
+  <data name="Patient_ProfileTitle" xml:space="preserve">
+    <value>Mein Patientenprofil</value>
+  </data>
+  <data name="Patient_ProfileSubtitle" xml:space="preserve">
+    <value>Halten Sie Ihre persönlichen Daten, Ihren Notfallkontakt und Ihre bevorzugte Sprache geräteübergreifend aktuell.</value>
+  </data>
+  <data name="Patient_PatientCode" xml:space="preserve">
+    <value>Patientencode</value>
+  </data>
+  <data name="Patient_Address" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Patient_EmergencyName" xml:space="preserve">
+    <value>Notfallkontakt (Name)</value>
+  </data>
+  <data name="Patient_EmergencyPhone" xml:space="preserve">
+    <value>Notfallkontakt (Telefon)</value>
+  </data>
+  <data name="Patient_LanguagePreferenceTitle" xml:space="preserve">
+    <value>Bevorzugte Kontosprache</value>
+  </data>
+  <data name="Patient_LanguagePreferenceHint" xml:space="preserve">
+    <value>Die Sprachänderung wird automatisch auf all Ihren Geräten mit Ihrem Konto synchronisiert.</value>
+  </data>
+  <data name="Patient_ProfileSaved" xml:space="preserve">
+    <value>Ihre Profildaten wurden erfolgreich aktualisiert.</value>
+  </data>
+  <data name="Parentesco_PADRE" xml:space="preserve">
+    <value>Vater</value>
+  </data>
+  <data name="Parentesco_MADRE" xml:space="preserve">
+    <value>Mutter</value>
+  </data>
+  <data name="Parentesco_TUTOR_LEGAL" xml:space="preserve">
+    <value>Gesetzlicher Vertreter</value>
+  </data>
+  <data name="Parentesco_ABUELO" xml:space="preserve">
+    <value>Großelternteil</value>
+  </data>
+  <data name="Parentesco_OTRO" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="Sexo_M" xml:space="preserve">
+    <value>Männlich</value>
+  </data>
+  <data name="Sexo_F" xml:space="preserve">
+    <value>Weiblich</value>
+  </data>
+  <data name="Sexo_O" xml:space="preserve">
+    <value>Divers</value>
+  </data>
+  <data name="Sexo_N" xml:space="preserve">
+    <value>Keine Angabe</value>
+  </data>
+  <data name="Billing_AccountCreated" xml:space="preserve">
+    <value>Abrechnungskonto erfolgreich erstellt.</value>
+  </data>
+  <data name="Billing_AccountNumber" xml:space="preserve">
+    <value>Rechnungs-Nr.</value>
+  </data>
+  <data name="Billing_AccountsList" xml:space="preserve">
+    <value>Abrechnungskonten</value>
+  </data>
+  <data name="Billing_AccumulatedPaid" xml:space="preserve">
+    <value>Gesamt bezahlt</value>
+  </data>
+  <data name="Billing_AddItem" xml:space="preserve">
+    <value>Position hinzufügen</value>
+  </data>
+  <data name="Billing_AmountBob" xml:space="preserve">
+    <value>Betrag (BOB)</value>
+  </data>
+  <data name="Billing_AmountPaid" xml:space="preserve">
+    <value>Bezahlter Betrag</value>
+  </data>
+  <data name="Billing_AmountPositiveRequired" xml:space="preserve">
+    <value>Der Zahlungsbetrag muss größer als Null sein.</value>
+  </data>
+  <data name="Billing_CreateAccountButton" xml:space="preserve">
+    <value>Abrechnungskonto erstellen</value>
+  </data>
+  <data name="Billing_DefaultVoidReason" xml:space="preserve">
+    <value>Stornierung an der Kasse angefordert</value>
+  </data>
+  <data name="Billing_DiscountFixed" xml:space="preserve">
+    <value>Festbetrag (Bs)</value>
+  </data>
+  <data name="Billing_DiscountNone" xml:space="preserve">
+    <value>Kein Rabatt</value>
+  </data>
+  <data name="Billing_DiscountPercent" xml:space="preserve">
+    <value>Prozentsatz (%)</value>
+  </data>
+  <data name="Billing_DiscountReason" xml:space="preserve">
+    <value>Rabattgrund</value>
+  </data>
+  <data name="Billing_DiscountType" xml:space="preserve">
+    <value>Rabattart</value>
+  </data>
+  <data name="Billing_DiscountValue" xml:space="preserve">
+    <value>Rabattwert</value>
+  </data>
+  <data name="Billing_EstimatedSubtotal" xml:space="preserve">
+    <value>Geschätzte Zwischensumme</value>
+  </data>
+  <data name="Billing_FilterByPatient" xml:space="preserve">
+    <value>Konten nach Patient suchen</value>
+  </data>
+  <data name="Billing_ItemDescription" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="Billing_Items" xml:space="preserve">
+    <value>Leistungsübersicht</value>
+  </data>
+  <data name="Billing_ItemsRequired" xml:space="preserve">
+    <value>Fügen Sie mindestens eine gültige Leistung zum Konto hinzu.</value>
+  </data>
+  <data name="Billing_NetTotal" xml:space="preserve">
+    <value>Nettobetrag</value>
+  </data>
+  <data name="Billing_NewAccount" xml:space="preserve">
+    <value>Neues Abrechnungskonto</value>
+  </data>
+  <data name="Billing_NoAccounts" xml:space="preserve">
+    <value>Keine Abrechnungskonten gefunden.</value>
+  </data>
+  <data name="Billing_NoPayments" xml:space="preserve">
+    <value>Noch keine Zahlungen erfasst.</value>
+  </data>
+  <data name="Billing_PaymentDate" xml:space="preserve">
+    <value>Datum &amp; Uhrzeit</value>
+  </data>
+  <data name="Billing_PaymentHistory" xml:space="preserve">
+    <value>Zahlungsverlauf</value>
+  </data>
+  <data name="Billing_PaymentMethod" xml:space="preserve">
+    <value>Zahlungsmethode</value>
+  </data>
+  <data name="Billing_PaymentSuccess" xml:space="preserve">
+    <value>Zahlung erfasst und Beleg ausgestellt.</value>
+  </data>
+  <data name="Billing_PaymentVoidedSuccess" xml:space="preserve">
+    <value>Zahlung storniert und Saldo neu berechnet.</value>
+  </data>
+  <data name="Billing_PrintReceipt" xml:space="preserve">
+    <value>Beleg drucken</value>
+  </data>
+  <data name="Billing_Qty" xml:space="preserve">
+    <value>Menge</value>
+  </data>
+  <data name="Billing_ReceiptTitle" xml:space="preserve">
+    <value>Interner Zahlungsbeleg</value>
+  </data>
+  <data name="Billing_Reference" xml:space="preserve">
+    <value>Referenz / Vorgangs-Nr.</value>
+  </data>
+  <data name="Billing_RegisterPaymentButton" xml:space="preserve">
+    <value>Zahlung erfassen</value>
+  </data>
+  <data name="Billing_RegisterPaymentTitle" xml:space="preserve">
+    <value>Teil- oder Vollzahlung erfassen (BOB)</value>
+  </data>
+  <data name="Billing_RemainingBalance" xml:space="preserve">
+    <value>Offener Saldo</value>
+  </data>
+  <data name="Billing_SelectAccountPrompt" xml:space="preserve">
+    <value>Wählen Sie ein Abrechnungskonto aus, um Details anzuzeigen und Zahlungen zu erfassen.</value>
+  </data>
+  <data name="Billing_SelectPatientRequired" xml:space="preserve">
+    <value>Wählen Sie einen Patienten aus, um das Konto zu erstellen.</value>
+  </data>
+  <data name="Billing_ShowAllPending" xml:space="preserve">
+    <value>Alle offenen Salden anzeigen</value>
+  </data>
+  <data name="Billing_Subtitle" xml:space="preserve">
+    <value>Verwaltung von Abrechnungskonten, Rabatten, Teilzahlungen in BOB und druckbaren Belegen.</value>
+  </data>
+  <data name="Billing_Subtotal" xml:space="preserve">
+    <value>Zwischensumme</value>
+  </data>
+  <data name="Billing_Title" xml:space="preserve">
+    <value>Abrechnung &amp; Zahlungen (BOB)</value>
+  </data>
+  <data name="Billing_UnitPrice" xml:space="preserve">
+    <value>Einzelpreis</value>
+  </data>
+  <data name="Billing_ViewReceipt" xml:space="preserve">
+    <value>Beleg ansehen</value>
+  </data>
+  <data name="Billing_Voided" xml:space="preserve">
+    <value>Storniert</value>
+  </data>
+  <data name="Billing_VoidModalMessage" xml:space="preserve">
+    <value>Die Zahlung wird als storniert markiert (RN-12, ohne physisches Löschen) und der offene Saldo wird neu berechnet.</value>
+  </data>
+  <data name="Billing_VoidModalTitle" xml:space="preserve">
+    <value>Erfasste Zahlung stornieren</value>
+  </data>
+  <data name="Billing_VoidPayment" xml:space="preserve">
+    <value>Stornieren</value>
+  </data>
+  <data name="Channel_WEB" xml:space="preserve">
+    <value>Web</value>
+  </data>
+  <data name="Channel_PRESENCIAL" xml:space="preserve">
+    <value>Vor Ort</value>
+  </data>
+  <data name="Channel_TELEFONICA" xml:space="preserve">
+    <value>Telefonisch</value>
+  </data>
+  <data name="PaymentMethod_EFECTIVO" xml:space="preserve">
+    <value>Bargeld (BOB)</value>
+  </data>
+  <data name="PaymentMethod_QR" xml:space="preserve">
+    <value>Bank-QR</value>
+  </data>
+  <data name="PaymentMethod_TRANSFERENCIA" xml:space="preserve">
+    <value>Überweisung</value>
+  </data>
+  <data name="PaymentMethod_TARJETA" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="Clin_Agenda_AttentionStarted" xml:space="preserve">
+    <value>Behandlung erfolgreich gestartet.</value>
+  </data>
+  <data name="Clin_Agenda_Empty" xml:space="preserve">
+    <value>Sie haben in diesem Zeitraum keine geplanten Termine.</value>
+  </data>
+  <data name="Clin_Agenda_OpenRecord" xml:space="preserve">
+    <value>Akte öffnen</value>
+  </data>
+  <data name="Clin_Agenda_QuickPatientLookup" xml:space="preserve">
+    <value>Autorisierten Patienten suchen</value>
+  </data>
+  <data name="Clin_Agenda_RegisterAttention" xml:space="preserve">
+    <value>Behandlung fortsetzen</value>
+  </data>
+  <data name="Clin_Agenda_StartAttention" xml:space="preserve">
+    <value>Behandlung starten</value>
+  </data>
+  <data name="Clin_Agenda_Subtitle" xml:space="preserve">
+    <value>Sehen Sie ausschließlich Ihre zugewiesenen Termine und greifen Sie auf die Akten Ihrer autorisierten Patienten zu.</value>
+  </data>
+  <data name="Clin_Agenda_Title" xml:space="preserve">
+    <value>Mein Klinischer Kalender</value>
+  </data>
+  <data name="Clin_Attention_AddDiagnosis" xml:space="preserve">
+    <value>Diagnose hinzufügen</value>
+  </data>
+  <data name="Clin_Attention_AddProcedure" xml:space="preserve">
+    <value>Eingriff hinzufügen</value>
+  </data>
+  <data name="Clin_Attention_CieCode" xml:space="preserve">
+    <value>ICD-Code</value>
+  </data>
+  <data name="Clin_Attention_Diagnoses" xml:space="preserve">
+    <value>Diagnosen (ICD / FDI)</value>
+  </data>
+  <data name="Clin_Attention_DiagnosisDesc" xml:space="preserve">
+    <value>Diagnosebeschreibung</value>
+  </data>
+  <data name="Clin_Attention_DiagnosisType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Clin_Attention_Evaluation" xml:space="preserve">
+    <value>Klinische Beurteilung</value>
+  </data>
+  <data name="Clin_Attention_EvaluationSection" xml:space="preserve">
+    <value>Beurteilung &amp; Besuchsgrund</value>
+  </data>
+  <data name="Clin_Attention_EvolutionObs" xml:space="preserve">
+    <value>Verlauf / Beobachtungen</value>
+  </data>
+  <data name="Clin_Attention_FdiTooth" xml:space="preserve">
+    <value>FDI-Zahn</value>
+  </data>
+  <data name="Clin_Attention_FinishAppointment" xml:space="preserve">
+    <value>Termin beim Speichern abschließen (FINALIZADA)</value>
+  </data>
+  <data name="Clin_Attention_IncludePlan" xml:space="preserve">
+    <value>Behandlungsplan und Eingriffe einbeziehen</value>
+  </data>
+  <data name="Clin_Attention_Instructions" xml:space="preserve">
+    <value>Hinweise für den Patienten</value>
+  </data>
+  <data name="Clin_Attention_InvalidFdi" xml:space="preserve">
+    <value>Ungültiger FDI-Zahn. Verwenden Sie bleibende Zähne (11–48) oder Milchzähne (51–85).</value>
+  </data>
+  <data name="Clin_Attention_NextSuggestedDate" xml:space="preserve">
+    <value>Empfohlener Folgetermin</value>
+  </data>
+  <data name="Clin_Attention_NoDiagnoses" xml:space="preserve">
+    <value>Noch keine Diagnosen hinzugefügt.</value>
+  </data>
+  <data name="Clin_Attention_PlanDescription" xml:space="preserve">
+    <value>Planbeschreibung</value>
+  </data>
+  <data name="Clin_Attention_PlanTitle" xml:space="preserve">
+    <value>Plantitel</value>
+  </data>
+  <data name="Clin_Attention_PlanTitleRequired" xml:space="preserve">
+    <value>Der Titel des Behandlungsplans ist erforderlich.</value>
+  </data>
+  <data name="Clin_Attention_Procedures" xml:space="preserve">
+    <value>Eingriffe</value>
+  </data>
+  <data name="Clin_Attention_Reason" xml:space="preserve">
+    <value>Besuchsgrund</value>
+  </data>
+  <data name="Clin_Attention_RequiredFields" xml:space="preserve">
+    <value>Besuchsgrund und klinische Beurteilung sind Pflichtfelder.</value>
+  </data>
+  <data name="Clin_Attention_SaveButton" xml:space="preserve">
+    <value>Klinische Behandlung speichern</value>
+  </data>
+  <data name="Clin_Attention_SavedSuccess" xml:space="preserve">
+    <value>Klinische Behandlung erfolgreich erfasst.</value>
+  </data>
+  <data name="Clin_Attention_Title" xml:space="preserve">
+    <value>Klinische Behandlung erfassen</value>
+  </data>
+  <data name="Clin_Record_AccessDeniedMessage" xml:space="preserve">
+    <value>Sie haben keine autorisierte klinische Beziehung zu diesem Patienten oder Ihre aktive Rolle ist nicht ODONTOLOGO.</value>
+  </data>
+  <data name="Clin_Record_AccessDeniedTitle" xml:space="preserve">
+    <value>Klinischer Zugriff verweigert (RN-08)</value>
+  </data>
+  <data name="Clin_Record_AddConsent" xml:space="preserve">
+    <value>Einverständniserklärung erfassen</value>
+  </data>
+  <data name="Clin_Record_AddEvolution" xml:space="preserve">
+    <value>Verlaufsnotiz erfassen</value>
+  </data>
+  <data name="Clin_Record_Allergies" xml:space="preserve">
+    <value>Bekannte Allergien</value>
+  </data>
+  <data name="Clin_Record_AllergiesAlert" xml:space="preserve">
+    <value>ALLERGIE-WARNUNG</value>
+  </data>
+  <data name="Clin_Record_BackgroundSaved" xml:space="preserve">
+    <value>Klinische Anamnese aktualisiert.</value>
+  </data>
+  <data name="Clin_Record_BackToAgenda" xml:space="preserve">
+    <value>Zurück zu meinem Kalender</value>
+  </data>
+  <data name="Clin_Record_BloodType" xml:space="preserve">
+    <value>Blutgruppe</value>
+  </data>
+  <data name="Clin_Record_ConsentAuthorized" xml:space="preserve">
+    <value>Genehmigt</value>
+  </data>
+  <data name="Clin_Record_ConsentDetail" xml:space="preserve">
+    <value>Genehmigungsdetails</value>
+  </data>
+  <data name="Clin_Record_ConsentProcedure" xml:space="preserve">
+    <value>Art des Eingriffs</value>
+  </data>
+  <data name="Clin_Record_ConsentSaved" xml:space="preserve">
+    <value>Einverständniserklärung erfasst.</value>
+  </data>
+  <data name="Clin_Record_CurrentMedications" xml:space="preserve">
+    <value>Aktuelle Medikamente</value>
+  </data>
+  <data name="Clin_Record_DentalHistory" xml:space="preserve">
+    <value>Zahnärztliche Vorgeschichte</value>
+  </data>
+  <data name="Clin_Record_EvolutionNote" xml:space="preserve">
+    <value>Verlaufsnotiz</value>
+  </data>
+  <data name="Clin_Record_EvolutionSaved" xml:space="preserve">
+    <value>Verlaufsnotiz erfasst.</value>
+  </data>
+  <data name="Clin_Record_GeneralNotes" xml:space="preserve">
+    <value>Allgemeine Hinweise</value>
+  </data>
+  <data name="Clin_Record_MedicalHistory" xml:space="preserve">
+    <value>Medizinische Vorgeschichte</value>
+  </data>
+  <data name="Clin_Record_MinorConsentNote" xml:space="preserve">
+    <value>RN-06: Bei minderjährigen Patienten wird automatisch der autorisierte Erziehungsberechtigte verknüpft.</value>
+  </data>
+  <data name="Clin_Record_NewAttention" xml:space="preserve">
+    <value>Neue Behandlung</value>
+  </data>
+  <data name="Clin_Record_NoAttentions" xml:space="preserve">
+    <value>In dieser Akte sind noch keine Behandlungen erfasst.</value>
+  </data>
+  <data name="Clin_Record_NoConsents" xml:space="preserve">
+    <value>Keine Einverständniserklärungen erfasst.</value>
+  </data>
+  <data name="Clin_Record_NoPlans" xml:space="preserve">
+    <value>Keine Behandlungspläne erfasst.</value>
+  </data>
+  <data name="Clin_Record_TabBackground" xml:space="preserve">
+    <value>Anamnese &amp; Allergien</value>
+  </data>
+  <data name="Clin_Record_TabConsents" xml:space="preserve">
+    <value>Einverständniserklärungen</value>
+  </data>
+  <data name="Clin_Record_TabPlans" xml:space="preserve">
+    <value>Pläne &amp; Verläufe</value>
+  </data>
+  <data name="Clin_Record_TabTimeline" xml:space="preserve">
+    <value>Zeitachse</value>
+  </data>
+  <data name="Clin_Record_TimelineHeading" xml:space="preserve">
+    <value>Behandlungsverlauf (Bericht 9)</value>
+  </data>
+  <data name="Clin_Record_Title" xml:space="preserve">
+    <value>Klinische Akte</value>
+  </data>
+  <data name="Common_Actions" xml:space="preserve">
+    <value>Aktionen</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Common_NotAvailable" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="Common_Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Common_Remove" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Patient_BirthDate" xml:space="preserve">
+    <value>Geburtsdatum</value>
+  </data>
+  <data name="Patient_DocumentId" xml:space="preserve">
+    <value>Ausweisnummer (CI)</value>
+  </data>
+  <data name="Patient_FirstName" xml:space="preserve">
+    <value>Vorname</value>
+  </data>
+  <data name="Patient_LastName" xml:space="preserve">
+    <value>Nachname</value>
+  </data>
+  <data name="Patient_Phone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="Sec_Agenda_ActionBilling" xml:space="preserve">
+    <value>Abrechnung</value>
+  </data>
+  <data name="Sec_Agenda_ActionCancel" xml:space="preserve">
+    <value>Stornieren</value>
+  </data>
+  <data name="Sec_Agenda_ActionCheckIn" xml:space="preserve">
+    <value>Ankunft erfassen</value>
+  </data>
+  <data name="Sec_Agenda_ActionConfirm" xml:space="preserve">
+    <value>Termin bestätigen</value>
+  </data>
+  <data name="Sec_Agenda_ActionNoShow" xml:space="preserve">
+    <value>Nicht erschienen</value>
+  </data>
+  <data name="Sec_Agenda_ActionReschedule" xml:space="preserve">
+    <value>Verschieben</value>
+  </data>
+  <data name="Sec_Agenda_AllProfessionals" xml:space="preserve">
+    <value>Alle Zahnärzte</value>
+  </data>
+  <data name="Sec_Agenda_AllStatuses" xml:space="preserve">
+    <value>Alle Status</value>
+  </data>
+  <data name="Sec_Agenda_CancelModalMessage" xml:space="preserve">
+    <value>Bestätigen Sie die Stornierung dieses Termins? Der Statusverlauf bleibt zur Nachvollziehbarkeit erhalten.</value>
+  </data>
+  <data name="Sec_Agenda_CancelModalTitle" xml:space="preserve">
+    <value>Termin am Empfang stornieren</value>
+  </data>
+  <data name="Sec_Agenda_ConfirmReschedule" xml:space="preserve">
+    <value>Verschiebung bestätigen</value>
+  </data>
+  <data name="Sec_Agenda_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Sec_Agenda_Empty" xml:space="preserve">
+    <value>Keine Termine für die ausgewählten Filter gefunden.</value>
+  </data>
+  <data name="Sec_Agenda_NewAppointment" xml:space="preserve">
+    <value>Neuer Termin</value>
+  </data>
+  <data name="Sec_Agenda_Professional" xml:space="preserve">
+    <value>Zahnarzt</value>
+  </data>
+  <data name="Sec_Agenda_RescheduleReason" xml:space="preserve">
+    <value>Grund der Verschiebung</value>
+  </data>
+  <data name="Sec_Agenda_RescheduleTitle" xml:space="preserve">
+    <value>Termin verschieben</value>
+  </data>
+  <data name="Sec_Agenda_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Sec_Agenda_StatusUpdated" xml:space="preserve">
+    <value>Terminstatus aktualisiert.</value>
+  </data>
+  <data name="Sec_Agenda_Subtitle" xml:space="preserve">
+    <value>Gesamtansicht der 3 Zahnärzte mit Web-Bestätigung, Empfang und Statusverwaltung.</value>
+  </data>
+  <data name="Sec_Agenda_Title" xml:space="preserve">
+    <value>Gesamtkalender</value>
+  </data>
+  <data name="Sec_Agenda_Today" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="Sec_Agenda_TutorLabel" xml:space="preserve">
+    <value>Erziehungsberechtigter</value>
+  </data>
+  <data name="Sec_Agenda_ViewDay" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Sec_Agenda_ViewMode" xml:space="preserve">
+    <value>Ansicht</value>
+  </data>
+  <data name="Sec_Agenda_ViewWeek" xml:space="preserve">
+    <value>Woche</value>
+  </data>
+  <data name="Sec_Patients_ColCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Sec_Patients_ColName" xml:space="preserve">
+    <value>Patient</value>
+  </data>
+  <data name="Sec_Patients_CreatedSuccess" xml:space="preserve">
+    <value>Patient erfolgreich registriert.</value>
+  </data>
+  <data name="Sec_Patients_CreateHeading" xml:space="preserve">
+    <value>Neuen Patienten registrieren</value>
+  </data>
+  <data name="Sec_Patients_EditHeading" xml:space="preserve">
+    <value>Verwaltungsdaten des Patienten bearbeiten</value>
+  </data>
+  <data name="Sec_Patients_Empty" xml:space="preserve">
+    <value>Keine Patienten gefunden.</value>
+  </data>
+  <data name="Sec_Patients_FilterAdults" xml:space="preserve">
+    <value>Erwachsene</value>
+  </data>
+  <data name="Sec_Patients_FilterAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Sec_Patients_FilterMinors" xml:space="preserve">
+    <value>Minderjährige</value>
+  </data>
+  <data name="Sec_Patients_MinorBadge" xml:space="preserve">
+    <value>Minderjährig</value>
+  </data>
+  <data name="Sec_Patients_NewButton" xml:space="preserve">
+    <value>Neuer Patient</value>
+  </data>
+  <data name="Sec_Patients_SearchPlaceholder" xml:space="preserve">
+    <value>Vorname, Nachname, Code oder CI...</value>
+  </data>
+  <data name="Sec_Patients_Subtitle" xml:space="preserve">
+    <value>Anlegen und Bearbeiten von erwachsenen Patienten, Minderjährigen und Erziehungsberechtigten (RN-06). Kein Zugriff auf klinische Daten (RN-08).</value>
+  </data>
+  <data name="Sec_Patients_Title" xml:space="preserve">
+    <value>Patienten &amp; Erziehungsberechtigte</value>
+  </data>
+  <data name="Sec_Patients_TutorFirstName" xml:space="preserve">
+    <value>Vorname des Erziehungsberechtigten</value>
+  </data>
+  <data name="Sec_Patients_TutorLastName" xml:space="preserve">
+    <value>Nachname des Erziehungsberechtigten</value>
+  </data>
+  <data name="Sec_Patients_TutorRequiredError" xml:space="preserve">
+    <value>RN-06: Die Daten des Erziehungsberechtigten (Vorname, Nachname, CI und Telefon) sind für Minderjährige verpflichtend.</value>
+  </data>
+  <data name="Sec_Patients_TutorSectionHelp" xml:space="preserve">
+    <value>Da der Patient unter 18 Jahre alt ist, muss zwingend ein Elternteil oder verantwortlicher Erziehungsberechtigter verknüpft werden.</value>
+  </data>
+  <data name="Sec_Patients_TutorSectionTitle" xml:space="preserve">
+    <value>Daten des verantwortlichen Erziehungsberechtigten (RN-06)</value>
+  </data>
+  <data name="Sec_Patients_UpdatedSuccess" xml:space="preserve">
+    <value>Patientendaten aktualisiert.</value>
+  </data>
+  <data name="Sec_Reception_BackToAgenda" xml:space="preserve">
+    <value>Zurück zum Kalender</value>
+  </data>
+  <data name="Sec_Reception_Channel" xml:space="preserve">
+    <value>Buchungskanal</value>
+  </data>
+  <data name="Sec_Reception_ConfirmImmediately" xml:space="preserve">
+    <value>Sofort bestätigen</value>
+  </data>
+  <data name="Sec_Reception_CreatedSuccess" xml:space="preserve">
+    <value>Termin am Empfang erfasst.</value>
+  </data>
+  <data name="Sec_Reception_MinorTutorRequired" xml:space="preserve">
+    <value>Minderjähriger Patient: Wählen Sie den autorisierten Erziehungsberechtigten für den Termin aus (RN-06).</value>
+  </data>
+  <data name="Sec_Reception_NewBookingHeading" xml:space="preserve">
+    <value>Neue Buchung vor Ort oder telefonisch</value>
+  </data>
+  <data name="Sec_Reception_NoPendingWeb" xml:space="preserve">
+    <value>Keine ausstehenden Web-Buchungen zur Bestätigung.</value>
+  </data>
+  <data name="Sec_Reception_Notes" xml:space="preserve">
+    <value>Empfangsnotizen</value>
+  </data>
+  <data name="Sec_Reception_PendingWebQueue" xml:space="preserve">
+    <value>Warteschlange ausstehender Web-Buchungen</value>
+  </data>
+  <data name="Sec_Reception_SearchPatient" xml:space="preserve">
+    <value>Patient suchen</value>
+  </data>
+  <data name="Sec_Reception_Service" xml:space="preserve">
+    <value>Zahnärztliche Leistung</value>
+  </data>
+  <data name="Sec_Reception_SubmitButton" xml:space="preserve">
+    <value>Termin erfassen</value>
+  </data>
+  <data name="Sec_Reception_Subtitle" xml:space="preserve">
+    <value>Erfassen Sie Termine vor Ort oder telefonisch und bestätigen Sie ausstehende Web-Buchungen in Sekunden.</value>
+  </data>
+  <data name="Sec_Reception_Title" xml:space="preserve">
+    <value>Terminempfang</value>
+  </data>
+  <data name="Channel_TELEFONICO" xml:space="preserve">
+    <value>Telefonisch</value>
+  </data>
+  <data name="Channel_SEGUIMIENTO" xml:space="preserve">
+    <value>Nachsorge</value>
+  </data>
+  <data name="Admin_Audit_AllSchemas" xml:space="preserve">
+    <value>Alle Schemas</value>
+  </data>
+  <data name="Admin_Audit_ClinicalMetadataOnly" xml:space="preserve">
+    <value>Nur Metadaten (RN-13)</value>
+  </data>
+  <data name="Admin_Audit_ColAction" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Admin_Audit_ColActor" xml:space="preserve">
+    <value>Akteur / Aktive Rolle</value>
+  </data>
+  <data name="Admin_Audit_ColPrivacy" xml:space="preserve">
+    <value>Datenschutz / IP</value>
+  </data>
+  <data name="Admin_Audit_ColTarget" xml:space="preserve">
+    <value>Schema / Entität</value>
+  </data>
+  <data name="Admin_Audit_Empty" xml:space="preserve">
+    <value>Keine Audit-Ereignisse entsprechen dem Filter.</value>
+  </data>
+  <data name="Admin_Audit_EventsTitle" xml:space="preserve">
+    <value>Erfasste Ereignisse</value>
+  </data>
+  <data name="Admin_Audit_FilterSchema" xml:space="preserve">
+    <value>Quellschema</value>
+  </data>
+  <data name="Admin_Audit_Limit" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="Admin_Audit_Rn13Notice" xml:space="preserve">
+    <value>Das Protokoll ist unveränderlich und speichert niemals Diagnosen, klinische Notizen oder medizinische Datenwerte aus dem klinischen Schema (null Datenabfluss).</value>
+  </data>
+  <data name="Admin_Audit_SearchPlaceholder" xml:space="preserve">
+    <value>Nach Entität, Aktion, Benutzer oder Beschreibung suchen...</value>
+  </data>
+  <data name="Admin_Audit_Subtitle" xml:space="preserve">
+    <value>Prüfen Sie die vollständige Nachvollziehbarkeit von Sicherheits-, Betriebs- und autorisierten klinischen Zugriffen.</value>
+  </data>
+  <data name="Admin_Audit_SystemActor" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Admin_Audit_Title" xml:space="preserve">
+    <value>Auditprotokoll</value>
+  </data>
+  <data name="Admin_Common_Active" xml:space="preserve">
+    <value>Aktiv</value>
+  </data>
+  <data name="Admin_Common_Inactive" xml:space="preserve">
+    <value>Inaktiv</value>
+  </data>
+  <data name="Admin_Dash_AllMonths" xml:space="preserve">
+    <value>Alle Monate</value>
+  </data>
+  <data name="Admin_Dash_ChartByChannel" xml:space="preserve">
+    <value>Termine nach Buchungskanal</value>
+  </data>
+  <data name="Admin_Dash_ChartIncomeByMethod" xml:space="preserve">
+    <value>Einnahmen nach Zahlungsmethode (BOB)</value>
+  </data>
+  <data name="Admin_Dash_ChartOccupancy" xml:space="preserve">
+    <value>Kalenderauslastung pro Zahnarzt (%)</value>
+  </data>
+  <data name="Admin_Dash_ChartTopServices" xml:space="preserve">
+    <value>Meistgefragte Leistungen</value>
+  </data>
+  <data name="Admin_Dash_FilterMonth" xml:space="preserve">
+    <value>Monatszeitraum</value>
+  </data>
+  <data name="Admin_Dash_KpiActivePatients" xml:space="preserve">
+    <value>Aktive Patienten</value>
+  </data>
+  <data name="Admin_Dash_KpiCompleted" xml:space="preserve">
+    <value>Durchgeführte Behandlungen</value>
+  </data>
+  <data name="Admin_Dash_KpiIncomeBob" xml:space="preserve">
+    <value>Einnahmen (BOB)</value>
+  </data>
+  <data name="Admin_Dash_KpiPendingBob" xml:space="preserve">
+    <value>Offener Saldo (BOB)</value>
+  </data>
+  <data name="Admin_Dash_KpiScheduled" xml:space="preserve">
+    <value>Geplante Termine</value>
+  </data>
+  <data name="Admin_Dash_MonthlySummaryTitle" xml:space="preserve">
+    <value>Monatliche Betriebs- und Finanzübersicht</value>
+  </data>
+  <data name="Admin_Dash_OpenReports" xml:space="preserve">
+    <value>Alle 10 Berichte ansehen</value>
+  </data>
+  <data name="Admin_Dash_Subtitle" xml:space="preserve">
+    <value>Betriebs- und Finanzkennzahlen der Klinik ohne Offenlegung von Patientenakten (RN-08).</value>
+  </data>
+  <data name="Admin_Dash_Title" xml:space="preserve">
+    <value>Executive Dashboard</value>
+  </data>
+  <data name="Admin_Portal_BlockRequiredFields" xml:space="preserve">
+    <value>Schlüssel und Titel des Blocks sind Pflichtfelder.</value>
+  </data>
+  <data name="Admin_Portal_BlockSavedSuccess" xml:space="preserve">
+    <value>Inhaltsblock des Portals erfolgreich gespeichert.</value>
+  </data>
+  <data name="Admin_Portal_BlocksTitle" xml:space="preserve">
+    <value>Inhaltsblöcke des Portals</value>
+  </data>
+  <data name="Admin_Portal_CancelPolicyHours" xml:space="preserve">
+    <value>Stornierungsfrist (Stunden)</value>
+  </data>
+  <data name="Admin_Portal_ClinicInfoTitle" xml:space="preserve">
+    <value>Institutionelle Klinikdaten</value>
+  </data>
+  <data name="Admin_Portal_ClinicName" xml:space="preserve">
+    <value>Name der Klinik</value>
+  </data>
+  <data name="Admin_Portal_ClinicNameRequired" xml:space="preserve">
+    <value>Der Name der Klinik ist erforderlich.</value>
+  </data>
+  <data name="Admin_Portal_ColBody" xml:space="preserve">
+    <value>Inhalt</value>
+  </data>
+  <data name="Admin_Portal_ColKey" xml:space="preserve">
+    <value>Schlüssel</value>
+  </data>
+  <data name="Admin_Portal_ColOrder" xml:space="preserve">
+    <value>Reihenfolge</value>
+  </data>
+  <data name="Admin_Portal_ColTitle" xml:space="preserve">
+    <value>Titel</value>
+  </data>
+  <data name="Admin_Portal_ConfigSavedSuccess" xml:space="preserve">
+    <value>Institutionelle Konfiguration erfolgreich aktualisiert.</value>
+  </data>
+  <data name="Admin_Portal_EditBlock" xml:space="preserve">
+    <value>Block bearbeiten</value>
+  </data>
+  <data name="Admin_Portal_HoursText" xml:space="preserve">
+    <value>Text der Öffnungszeiten</value>
+  </data>
+  <data name="Admin_Portal_InstitutionalDesc" xml:space="preserve">
+    <value>Institutionelle Beschreibung</value>
+  </data>
+  <data name="Admin_Portal_NewBlock" xml:space="preserve">
+    <value>Neuer Block</value>
+  </data>
+  <data name="Admin_Portal_NoBlocks" xml:space="preserve">
+    <value>Keine Inhaltsblöcke konfiguriert.</value>
+  </data>
+  <data name="Admin_Portal_PediatricSection" xml:space="preserve">
+    <value>Text Bereich Kinderzahnheilkunde</value>
+  </data>
+  <data name="Admin_Portal_SaveConfigButton" xml:space="preserve">
+    <value>Konfiguration speichern</value>
+  </data>
+  <data name="Admin_Portal_SlotInterval" xml:space="preserve">
+    <value>Zeitfenster-Intervall</value>
+  </data>
+  <data name="Admin_Portal_Subtitle" xml:space="preserve">
+    <value>Verwalten Sie öffentliche Kontaktdaten, Buchungsrichtlinien und sichtbare Texte des Portals.</value>
+  </data>
+  <data name="Admin_Portal_Timezone" xml:space="preserve">
+    <value>Zeitzone</value>
+  </data>
+  <data name="Admin_Portal_Title" xml:space="preserve">
+    <value>Portalkonfiguration</value>
+  </data>
+  <data name="Admin_ProfServ_CatalogTitle" xml:space="preserve">
+    <value>Katalog zahnärztlicher Leistungen</value>
+  </data>
+  <data name="Admin_ProfServ_ColArea" xml:space="preserve">
+    <value>Bereich</value>
+  </data>
+  <data name="Admin_ProfServ_ColCode" xml:space="preserve">
+    <value>Code</value>
+  </data>
+  <data name="Admin_ProfServ_ColDuration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="Admin_ProfServ_ColName" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="Admin_ProfServ_ColPrice" xml:space="preserve">
+    <value>Preis</value>
+  </data>
+  <data name="Admin_ProfServ_EditService" xml:space="preserve">
+    <value>Leistung bearbeiten</value>
+  </data>
+  <data name="Admin_ProfServ_MatrixSubtitle" xml:space="preserve">
+    <value>Legen Sie fest, welche Leistungen jeder Facharzt für Buchung und Kalender durchführen darf (RN-05).</value>
+  </data>
+  <data name="Admin_ProfServ_MatrixTitle" xml:space="preserve">
+    <value>Matrix Facharzt ↔ Leistungen</value>
+  </data>
+  <data name="Admin_ProfServ_MatrixUpdatedSuccess" xml:space="preserve">
+    <value>Facharzt-Leistungs-Zuordnung aktualisiert.</value>
+  </data>
+  <data name="Admin_ProfServ_NewService" xml:space="preserve">
+    <value>Neue Leistung</value>
+  </data>
+  <data name="Admin_ProfServ_NoMatrixData" xml:space="preserve">
+    <value>Keine Fachärzte oder Leistungen registriert, um die Matrix anzuzeigen.</value>
+  </data>
+  <data name="Admin_ProfServ_NoServices" xml:space="preserve">
+    <value>Keine zahnärztlichen Leistungen registriert.</value>
+  </data>
+  <data name="Admin_ProfServ_RequiredFields" xml:space="preserve">
+    <value>Code und Name der Leistung sind Pflichtfelder.</value>
+  </data>
+  <data name="Admin_ProfServ_RequiresConsent" xml:space="preserve">
+    <value>Einverständniserklärung erforderlich</value>
+  </data>
+  <data name="Admin_ProfServ_SavedSuccess" xml:space="preserve">
+    <value>Zahnärztliche Leistung erfolgreich gespeichert.</value>
+  </data>
+  <data name="Admin_ProfServ_Subtitle" xml:space="preserve">
+    <value>Verwalten Sie BOB-Tarife, Dauern und welche Zahnärzte allgemeine oder Kinderleistungen anbieten.</value>
+  </data>
+  <data name="Admin_ProfServ_Title" xml:space="preserve">
+    <value>Fachärzte &amp; Leistungen</value>
+  </data>
+  <data name="Admin_ProfServ_VisiblePortal" xml:space="preserve">
+    <value>Im öffentlichen Portal sichtbar</value>
+  </data>
+  <data name="Admin_Rbac_AssignPermission" xml:space="preserve">
+    <value>Berechtigung zuweisen</value>
+  </data>
+  <data name="Admin_Rbac_NoPermissions" xml:space="preserve">
+    <value>Dieser Rolle sind keine Berechtigungen zugewiesen.</value>
+  </data>
+  <data name="Admin_Rbac_Permission" xml:space="preserve">
+    <value>Systemberechtigung</value>
+  </data>
+  <data name="Admin_Rbac_PermissionAssignedSuccess" xml:space="preserve">
+    <value>Berechtigung erfolgreich der Rolle zugewiesen.</value>
+  </data>
+  <data name="Admin_Rbac_Role" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="Admin_Rbac_SelectPermission" xml:space="preserve">
+    <value>Berechtigung auswählen...</value>
+  </data>
+  <data name="Admin_Rbac_Subtitle" xml:space="preserve">
+    <value>Prüfen Sie die geltenden Berechtigungen pro Rolle. Jeder Versuch, ADMINISTRADOR klinische Berechtigungen zu erteilen, wird durch RN-08 blockiert.</value>
+  </data>
+  <data name="Admin_Rbac_Title" xml:space="preserve">
+    <value>Rollen- und Berechtigungsmatrix (RBAC)</value>
+  </data>
+  <data name="Admin_Reports_ApplyFilters" xml:space="preserve">
+    <value>Filter anwenden</value>
+  </data>
+  <data name="Admin_Reports_ClearFilters" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="Admin_Reports_ColAvailMin" xml:space="preserve">
+    <value>Verfügbare Min.</value>
+  </data>
+  <data name="Admin_Reports_ColBookedMin" xml:space="preserve">
+    <value>Gebuchte Min.</value>
+  </data>
+  <data name="Admin_Reports_ColCancelled" xml:space="preserve">
+    <value>Storniert</value>
+  </data>
+  <data name="Admin_Reports_ColChannel" xml:space="preserve">
+    <value>Buchungskanal</value>
+  </data>
+  <data name="Admin_Reports_ColCount" xml:space="preserve">
+    <value>Anzahl</value>
+  </data>
+  <data name="Admin_Reports_ColMonth" xml:space="preserve">
+    <value>Monat</value>
+  </data>
+  <data name="Admin_Reports_ColOccupancyPct" xml:space="preserve">
+    <value>% Auslastung</value>
+  </data>
+  <data name="Admin_Reports_ColPaymentsCount" xml:space="preserve">
+    <value>Anz. Zahlungen</value>
+  </data>
+  <data name="Admin_Reports_ColPediatricVisits" xml:space="preserve">
+    <value>Kinderbehandlungen</value>
+  </data>
+  <data name="Admin_Reports_ColRequests" xml:space="preserve">
+    <value>Anfragen</value>
+  </data>
+  <data name="Admin_Reports_ColUniquePatients" xml:space="preserve">
+    <value>Einzelne Patienten</value>
+  </data>
+  <data name="Admin_Reports_CsvExportError" xml:space="preserve">
+    <value>Der Download der CSV-Datei konnte nicht gestartet werden.</value>
+  </data>
+  <data name="Admin_Reports_CsvExportedSuccess" xml:space="preserve">
+    <value>Bericht erfolgreich als CSV exportiert.</value>
+  </data>
+  <data name="Admin_Reports_ExportCsv" xml:space="preserve">
+    <value>CSV exportieren</value>
+  </data>
+  <data name="Admin_Reports_FilterFrom" xml:space="preserve">
+    <value>Von</value>
+  </data>
+  <data name="Admin_Reports_FilterTo" xml:space="preserve">
+    <value>Bis</value>
+  </data>
+  <data name="Admin_Reports_NoData" xml:space="preserve">
+    <value>Für die ausgewählten Filter sind keine Daten vorhanden.</value>
+  </data>
+  <data name="Admin_Reports_RecordsCount" xml:space="preserve">
+    <value>{0} Einträge</value>
+  </data>
+  <data name="Admin_Reports_Report09ClinicalOnly" xml:space="preserve">
+    <value>Bericht 09 (Klinischer Behandlungsverlauf) gehört zum klinischen Schema und ist nur mit der aktiven Rolle ODONTOLOGO zugänglich.</value>
+  </data>
+  <data name="Admin_Reports_Subtitle" xml:space="preserve">
+    <value>Rufen Sie Betriebs- und Finanzberichte (R01–R08 und R10) mit Filtern, interaktiven Diagrammen und CSV-Export ab.</value>
+  </data>
+  <data name="Admin_Reports_Tab_R01" xml:space="preserve">
+    <value>Termine nach Datum &amp; Zahnarzt</value>
+  </data>
+  <data name="Admin_Reports_Tab_R02" xml:space="preserve">
+    <value>Patienten pro Facharzt</value>
+  </data>
+  <data name="Admin_Reports_Tab_R03" xml:space="preserve">
+    <value>Meistgefragte Leistungen</value>
+  </data>
+  <data name="Admin_Reports_Tab_R04" xml:space="preserve">
+    <value>Einnahmen nach Zeitraum (BOB)</value>
+  </data>
+  <data name="Admin_Reports_Tab_R05" xml:space="preserve">
+    <value>Offene Salden</value>
+  </data>
+  <data name="Admin_Reports_Tab_R06" xml:space="preserve">
+    <value>Stornierungen &amp; Nichterscheinen</value>
+  </data>
+  <data name="Admin_Reports_Tab_R07" xml:space="preserve">
+    <value>Kinderpatienten</value>
+  </data>
+  <data name="Admin_Reports_Tab_R08" xml:space="preserve">
+    <value>Termine nach Kanal</value>
+  </data>
+  <data name="Admin_Reports_Tab_R10" xml:space="preserve">
+    <value>Kalenderauslastung</value>
+  </data>
+  <data name="Admin_Reports_Title" xml:space="preserve">
+    <value>Berichtszentrum</value>
+  </data>
+  <data name="Admin_Sched_AllClinic" xml:space="preserve">
+    <value>Gesamte Klinik</value>
+  </data>
+  <data name="Admin_Sched_BlockReasonRequired" xml:space="preserve">
+    <value>Geben Sie den Grund für die Kalendersperre an.</value>
+  </data>
+  <data name="Admin_Sched_BlockSavedSuccess" xml:space="preserve">
+    <value>Kalendersperre erfolgreich erfasst.</value>
+  </data>
+  <data name="Admin_Sched_BlockStatusSuccess" xml:space="preserve">
+    <value>Status der Sperre aktualisiert.</value>
+  </data>
+  <data name="Admin_Sched_BlocksTitle" xml:space="preserve">
+    <value>Sperrzeiten, Feiertage &amp; Urlaub</value>
+  </data>
+  <data name="Admin_Sched_ColBlockType" xml:space="preserve">
+    <value>Sperrtyp</value>
+  </data>
+  <data name="Admin_Sched_ColDay" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="Admin_Sched_ColRange" xml:space="preserve">
+    <value>Zeitraum / Uhrzeit</value>
+  </data>
+  <data name="Admin_Sched_ColReason" xml:space="preserve">
+    <value>Grund</value>
+  </data>
+  <data name="Admin_Sched_ColScope" xml:space="preserve">
+    <value>Geltungsbereich</value>
+  </data>
+  <data name="Admin_Sched_EditHour" xml:space="preserve">
+    <value>Arbeitszeit bearbeiten</value>
+  </data>
+  <data name="Admin_Sched_EndDate" xml:space="preserve">
+    <value>Enddatum</value>
+  </data>
+  <data name="Admin_Sched_EndTime" xml:space="preserve">
+    <value>Endzeit</value>
+  </data>
+  <data name="Admin_Sched_HourSavedSuccess" xml:space="preserve">
+    <value>Arbeitszeit erfolgreich gespeichert.</value>
+  </data>
+  <data name="Admin_Sched_InvalidTimeRange" xml:space="preserve">
+    <value>Bitte prüfen Sie, ob die eingegebenen Daten und Uhrzeiten gültig sind.</value>
+  </data>
+  <data name="Admin_Sched_NewBlock" xml:space="preserve">
+    <value>Sperre oder Feiertag erfassen</value>
+  </data>
+  <data name="Admin_Sched_NewHour" xml:space="preserve">
+    <value>Neue Arbeitszeit</value>
+  </data>
+  <data name="Admin_Sched_NoBlocks" xml:space="preserve">
+    <value>Keine Kalendersperren erfasst.</value>
+  </data>
+  <data name="Admin_Sched_NoHours" xml:space="preserve">
+    <value>Keine Arbeitszeiten für diesen Filter erfasst.</value>
+  </data>
+  <data name="Admin_Sched_RegisterBlockButton" xml:space="preserve">
+    <value>Sperre erfassen</value>
+  </data>
+  <data name="Admin_Sched_StartDate" xml:space="preserve">
+    <value>Startdatum</value>
+  </data>
+  <data name="Admin_Sched_StartTime" xml:space="preserve">
+    <value>Startzeit</value>
+  </data>
+  <data name="Admin_Sched_Subtitle" xml:space="preserve">
+    <value>Konfigurieren Sie Arbeitszeiten pro Zahnarzt sowie arbeitsfreie Tage oder Kalendersperren (RN-02).</value>
+  </data>
+  <data name="Admin_Sched_Title" xml:space="preserve">
+    <value>Arbeitszeiten &amp; Kalendersperren</value>
+  </data>
+  <data name="Admin_Sched_WorkingHoursTitle" xml:space="preserve">
+    <value>Gültige Arbeitszeiten</value>
+  </data>
+  <data name="Admin_Users_Activate" xml:space="preserve">
+    <value>Aktivieren</value>
+  </data>
+  <data name="Admin_Users_AssignButton" xml:space="preserve">
+    <value>Zuweisen</value>
+  </data>
+  <data name="Admin_Users_AssignRole" xml:space="preserve">
+    <value>Rolle zuweisen</value>
+  </data>
+  <data name="Admin_Users_ColLanguage" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="Admin_Users_ColLastLogin" xml:space="preserve">
+    <value>Letzte Anmeldung</value>
+  </data>
+  <data name="Admin_Users_ColRoles" xml:space="preserve">
+    <value>Rollen</value>
+  </data>
+  <data name="Admin_Users_ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Admin_Users_ColUser" xml:space="preserve">
+    <value>Benutzer</value>
+  </data>
+  <data name="Admin_Users_ConfirmActivateMsg" xml:space="preserve">
+    <value>Möchten Sie das Konto {0} wieder aktivieren?</value>
+  </data>
+  <data name="Admin_Users_ConfirmDeactivateMsg" xml:space="preserve">
+    <value>Möchten Sie das Konto {0} deaktivieren? Der Benutzer kann sich bis zur Reaktivierung nicht anmelden.</value>
+  </data>
+  <data name="Admin_Users_ConfirmStatusTitle" xml:space="preserve">
+    <value>Statusänderung bestätigen</value>
+  </data>
+  <data name="Admin_Users_Deactivate" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="Admin_Users_Empty" xml:space="preserve">
+    <value>Keine Benutzer mit diesem Kriterium gefunden.</value>
+  </data>
+  <data name="Admin_Users_FailedAttempts" xml:space="preserve">
+    <value>Fehlversuche</value>
+  </data>
+  <data name="Admin_Users_ListTitle" xml:space="preserve">
+    <value>Benutzerkonten</value>
+  </data>
+  <data name="Admin_Users_Rn08Notice" xml:space="preserve">
+    <value>Die Rolle ADMINISTRADOR kann niemals Berechtigungen für das klinische Modul erhalten oder Patientenakten einsehen.</value>
+  </data>
+  <data name="Admin_Users_RoleAssignedSuccess" xml:space="preserve">
+    <value>Rolle erfolgreich dem Benutzer zugewiesen.</value>
+  </data>
+  <data name="Admin_Users_SearchPlaceholder" xml:space="preserve">
+    <value>Benutzer nach Name oder E-Mail suchen...</value>
+  </data>
+  <data name="Admin_Users_SelectRole" xml:space="preserve">
+    <value>Rolle hinzufügen...</value>
+  </data>
+  <data name="Admin_Users_StatusUpdatedSuccess" xml:space="preserve">
+    <value>Kontostatus erfolgreich aktualisiert.</value>
+  </data>
+  <data name="Admin_Users_Subtitle" xml:space="preserve">
+    <value>Verwalten Sie Zugangskonten, Mehrfachrollen und die Berechtigungsmatrix des Systems.</value>
+  </data>
+  <data name="Admin_Users_Title" xml:space="preserve">
+    <value>Benutzer &amp; Rollen</value>
+  </data>
+  <data name="BlockType_AUSENCIA" xml:space="preserve">
+    <value>Abwesenheit</value>
+  </data>
+  <data name="BlockType_BLOQUEO_CLINICA" xml:space="preserve">
+    <value>Kliniksperre</value>
+  </data>
+  <data name="BlockType_CAPACITACION" xml:space="preserve">
+    <value>Fortbildung</value>
+  </data>
+  <data name="BlockType_FERIADO" xml:space="preserve">
+    <value>Feiertag</value>
+  </data>
+  <data name="BlockType_VACACIONES" xml:space="preserve">
+    <value>Urlaub</value>
+  </data>
+  <data name="Booking_Date" xml:space="preserve">
+    <value>Datum</value>
+  </data>
+  <data name="Booking_Professional" xml:space="preserve">
+    <value>Facharzt</value>
+  </data>
+  <data name="Booking_Service" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="Clin_Report09_LoadButton" xml:space="preserve">
+    <value>Bericht R09 abrufen</value>
+  </data>
+  <data name="Clin_Report09_Print" xml:space="preserve">
+    <value>Drucken</value>
+  </data>
+  <data name="Clin_Report09_ResultsTitle" xml:space="preserve">
+    <value>Klinischer Behandlungsverlauf</value>
+  </data>
+  <data name="Clin_Report09_SelectPatient" xml:space="preserve">
+    <value>Patient auswählen...</value>
+  </data>
+  <data name="Clin_Report09_Subtitle" xml:space="preserve">
+    <value>Bericht 09 mit streng klinischem Zugriff für Zahnärzte mit aktiver Behandlungsbeziehung zum Patienten.</value>
+  </data>
+  <data name="Clin_Report09_Title" xml:space="preserve">
+    <value>Bericht 09 · Klinischer Verlauf</value>
+  </data>
+  <data name="Common_Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Common_Success" xml:space="preserve">
+    <value>Vorgang abgeschlossen</value>
+  </data>
+  <data name="Day_1" xml:space="preserve">
+    <value>Montag</value>
+  </data>
+  <data name="Day_2" xml:space="preserve">
+    <value>Dienstag</value>
+  </data>
+  <data name="Day_3" xml:space="preserve">
+    <value>Mittwoch</value>
+  </data>
+  <data name="Day_4" xml:space="preserve">
+    <value>Donnerstag</value>
+  </data>
+  <data name="Day_5" xml:space="preserve">
+    <value>Freitag</value>
+  </data>
+  <data name="Day_6" xml:space="preserve">
+    <value>Samstag</value>
+  </data>
+  <data name="Day_7" xml:space="preserve">
+    <value>Sonntag</value>
+  </data>
+  <data name="Portal_Specialty" xml:space="preserve">
+    <value>Fachgebiet</value>
+  </data>
+  <data name="Sec_Agenda_Patient" xml:space="preserve">
+    <value>Patient</value>
+  </data>
+  <data name="Catalog_Service_SER-01_Name" xml:space="preserve">
+    <value>Zahnärztliche Beratung</value>
+  </data>
+  <data name="Catalog_Service_SER-01_Desc" xml:space="preserve">
+    <value>Erstbeurteilung, allgemeine Diagnose und Behandlungsplan.</value>
+  </data>
+  <data name="Catalog_Service_SER-02_Name" xml:space="preserve">
+    <value>Professionelle Zahnreinigung</value>
+  </data>
+  <data name="Catalog_Service_SER-02_Desc" xml:space="preserve">
+    <value>Ultraschall-Prophylaxe und vollständige Zahnpolitur.</value>
+  </data>
+  <data name="Catalog_Service_SER-03_Name" xml:space="preserve">
+    <value>Zahnfüllung / Restauration</value>
+  </data>
+  <data name="Catalog_Service_SER-03_Desc" xml:space="preserve">
+    <value>Ästhetische Füllung mit lichthärtendem Komposit pro Zahn.</value>
+  </data>
+  <data name="Catalog_Service_SER-04_Name" xml:space="preserve">
+    <value>Einfache Zahnextraktion</value>
+  </data>
+  <data name="Catalog_Service_SER-04_Desc" xml:space="preserve">
+    <value>Einfache Zahnentfernung unter Lokalanästhesie mit Nachkontrolle.</value>
+  </data>
+  <data name="Catalog_Service_SER-05_Name" xml:space="preserve">
+    <value>Mundgesundheits-Check</value>
+  </data>
+  <data name="Catalog_Service_SER-05_Desc" xml:space="preserve">
+    <value>Regelmäßige Vorsorgeuntersuchung und Kariesfrüherkennung.</value>
+  </data>
+  <data name="Catalog_Service_SER-06_Name" xml:space="preserve">
+    <value>Zahnaufhellung (Bleaching)</value>
+  </data>
+  <data name="Catalog_Service_SER-06_Desc" xml:space="preserve">
+    <value>Klinische Zahnaufhellung in der Praxis.</value>
+  </data>
+  <data name="Catalog_Service_SER-07_Name" xml:space="preserve">
+    <value>Kinderzahnärztliche Beratung</value>
+  </data>
+  <data name="Catalog_Service_SER-07_Desc" xml:space="preserve">
+    <value>Spezialisierte zahnmedizinische Untersuchung für Kinder.</value>
+  </data>
+  <data name="Catalog_Service_SER-08_Name" xml:space="preserve">
+    <value>Fluoridierung für Kinder</value>
+  </data>
+  <data name="Catalog_Service_SER-08_Desc" xml:space="preserve">
+    <value>Vorbeugende Anwendung von Fluoridgel/-lack für Kinder.</value>
+  </data>
+  <data name="Catalog_Service_SER-09_Name" xml:space="preserve">
+    <value>Fissurenversiegelung</value>
+  </data>
+  <data name="Catalog_Service_SER-09_Desc" xml:space="preserve">
+    <value>Auftragen von Schutzversiegelung auf Milch- und bleibende Backenzähne.</value>
+  </data>
+  <data name="Catalog_Service_SER-10_Name" xml:space="preserve">
+    <value>Kinderzahn-Restauration</value>
+  </data>
+  <data name="Catalog_Service_SER-10_Desc" xml:space="preserve">
+    <value>Zahnerhaltende Restauration bei Milch- oder bleibenden Zähnen.</value>
+  </data>
+  <data name="Catalog_Specialty_ODONTOLOGIA_GENERAL" xml:space="preserve">
+    <value>Allgemeine Zahnmedizin</value>
+  </data>
+  <data name="Catalog_Specialty_ODONTOPEDIATRIA" xml:space="preserve">
+    <value>Kinderzahnheilkunde</value>
+  </data>
+  <data name="Catalog_Prof_MAT-OD-1001_Bio" xml:space="preserve">
+    <value>Zahnarzt mit über 10 Jahren Erfahrung in allgemeiner und ästhetischer Zahnmedizin.</value>
+  </data>
+  <data name="Catalog_Prof_MAT-OD-1002_Bio" xml:space="preserve">
+    <value>Spezialistin für Prävention, Prophylaxe, ästhetische Restaurationen und ganzheitliche Mundgesundheit.</value>
+  </data>
+  <data name="Catalog_Prof_MAT-OD-1003_Bio" xml:space="preserve">
+    <value>Kinderzahnärztin spezialisiert auf präventive und restaurative Kinderzahnheilkunde.</value>
+  </data>
+  <data name="Catalog_PortalBlock_BIENVENIDA_Title" xml:space="preserve">
+    <value>Ihr Lächeln in erfahrenen Händen</value>
+  </data>
+  <data name="Catalog_PortalBlock_BIENVENIDA_Body" xml:space="preserve">
+    <value>Buchen Sie Ihren Zahnarzttermin schnell und sicher online und wählen Sie die freie Uhrzeit bei Ihrem bevorzugten Facharzt.</value>
+  </data>
+  <data name="Catalog_PortalBlock_ODONTOPEDIATRIA_Title" xml:space="preserve">
+    <value>Spezialisten für Kinderzahnheilkunde</value>
+  </data>
+  <data name="Catalog_PortalBlock_ODONTOPEDIATRIA_Body" xml:space="preserve">
+    <value>Wir bieten spezialisierte Betreuung für Kinder und Jugendliche mit Dra. Gabriela Rojas. Eltern oder Erziehungsberechtigte können ihre Kinder registrieren und Kontrolltermine über das Portal buchen.</value>
+  </data>
+  <data name="Catalog_Clinic_Description" xml:space="preserve">
+    <value>Zahnklinik spezialisiert auf ganzheitliche Mundgesundheit für Erwachsene und Kinder mit Online-Terminbuchung.</value>
+  </data>
+  <data name="Catalog_Clinic_PediatricSection" xml:space="preserve">
+    <value>Spezialisierter Bereich für Kinderzahnheilkunde für eine sichere, präventive und angstfreie Betreuung von Kindern und Jugendlichen.</value>
+  </data>
+  <data name="Catalog_Clinic_Hours" xml:space="preserve">
+    <value>Montag bis Freitag 08:00–12:00 / 14:00–18:30 · Samstag 08:30–12:30</value>
+  </data>
+  <data name="Clin_Records_Title" xml:space="preserve">
+    <value>Autorisierte klinische Akten</value>
+  </data>
+  <data name="Clin_Records_Subtitle" xml:space="preserve">
+    <value>Es werden ausschließlich Patienten mit aktiver klinischer Beziehung oder gültiger Freigabe angezeigt (RN-08).</value>
+  </data>
+  <data name="Clin_Records_Empty" xml:space="preserve">
+    <value>Keine autorisierten Patienten entsprechen Ihrer Suche.</value>
+  </data>
+</root>
