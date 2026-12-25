@@ -10,7 +10,7 @@ aliases:
   - Hub Central
   - Índice del Proyecto
 fecha_creacion: 2026-12-17
-estado: En diseño e infraestructura BD lista
+estado: MVP 100 % completado (Fases 0–11, Pasos 1–70) — Listo para defensa
 ---
 
 # 🦷 Sistema Web de Gestión de Clínica Dental
@@ -85,5 +85,5 @@ flowchart TB
     DbFactory --> Sat
 ```
 
-> [!success] Estado Actual (18/12/2026)
-> Fase 0 completada: base de datos definitiva (`schema_clinica_dental(opcion7).sql`) + datos semilla (`03_datos_semilla_clinica_dental.sql`) **100 % verificados** tanto en **PostgreSQL 19 local (`clinica_dental`)** como en **Supabase Cloud (`ClinicaDentalTF` — `sgipcivxnrfdwoontdiy`)** con 0 alertas en Security Advisor. Plan maestro detallado listo en [[10 - Plan Maestro 71 Pasos]] para iniciar **Fase 1 (Wireframes/Mockups)** y **Fase 2 (conexión con `LeonardoShadow/ClinicaDental` + scaffolding `.NET 10`)**.
+> [!success] Estado Actual (20/12/2026 — Fase 11 completada: Pasos 67–70)
+> Sistema **100 % completo y listo para defensa**: MVP obligatorio (`RN-01` a `RN-15`, 9 módulos, 10 reportes, 3 idiomas `es`/`en`/`pt`, Modo Claro/Oscuro, Argon2id PHC en local y **Supabase Cloud `ClinicaDentalTF`** con **0 alertas Security Advisor**), ciclo DRP `pg_dump`/`pg_restore` verificado, **213/213 tests verdes** (`178 Unit/bUnit` + `25 Integration PG19` + `10 Playwright E2E`), **Grafana k6** (`50 VUs → 1 éxito / 49 conflictos 409`, `p95 = 12.97 ms`), **0 CVEs**, **Entregables de Sección 18** generados en `docs/entregables/` y cambios subidos a la rama `Remoto`. *(Solo queda disponible el Paso 71 opcional Bonus `satelite` si se desea antes del 22/12).*

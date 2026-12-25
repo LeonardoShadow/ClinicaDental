@@ -81,4 +81,8 @@ erDiagram
   - Esquema `opcion7` aplicado en 3 migraciones limpias (`schema_opcion7_01_tablas`, `schema_opcion7_02_funciones_triggers_indices`, `schema_opcion7_03_vistas_catalogo_lockdown`) + datos semilla cargados.
   - Paridad 100 % verificada frente a local (39 tablas, 10 vistas, 16 funciones, conteos semilla, `CTA-2026-0001`, `fn_profesional_tiene_acceso`, `fn_obtener_horarios_disponibles` y traps `RN-12`, `RN-08`, GiST `23P01`).
   - **`get_advisors` (`security`):** **0 alertas** (`lints: []`). *(Nota: `list_tables` reporta aviso genérico `rls_disabled` sobre las 39 tablas en esquemas propios, mitigado mediante `REVOKE ALL` sobre `PUBLIC`, `anon` y `authenticated` al acceder exclusivamente vía servidor EF Core + Npgsql).*
-  - **`get_advisors` (`performance`):** solo avisos `INFO` esperados tras carga inicial (`53` FKs de auditoría/metadatos como `created_by`/`updated_by` y `fk_citas_profesional_servicio`, más `61` índices sin uso previo a tráfico real).
+  - **`get_advisors` (`performance`):** solo avisos `INFO` esperados (`unindexed_foreign_keys` y `unused_index`, **0 `WARN` / 0 `ERROR`**).
+- **Cierre Fase 11 (20/12/2026):**
+  - **Argon2id en Supabase Cloud:** **8/8 cuentas semilla** actualizadas a hashes reales `$argon2id$v=19$m=65536,t=3,p=1` (longitud 97) en `ClinicaDentalTF`.
+  - **Smoke Cloud + Advisors:** verificadas las **10 vistas**, `fn_reporte_10_ocupacion_agenda`, `fn_profesional_tiene_acceso`, `fn_obtener_horarios_disponibles` y **`get_advisors(security)` = 0 alertas**.
+  - **DRP (`pg_dump` → `pg_restore`):** validado ciclo completo (`285,706 bytes` formato custom `--no-owner --no-privileges`) restaurado con `--exit-on-error` en BD limpia (`4` esquemas, `39` tablas, `10` vistas, `16` funciones, `9` cuentas Argon2id, `0` errores) y limpiado tras verificación.

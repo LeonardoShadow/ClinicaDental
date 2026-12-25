@@ -10,7 +10,7 @@ aliases:
   - Plan Maestro 71 Pasos
   - Hoja de Ruta Detallada
 fecha_creacion: 2026-12-18
-estado: Fase 10 completada — QA Integral, Playwright E2E, Carga k6 local y DevSecOps (66/71 pasos) — Tag v1.0-mvp-local + 209 tests verdes (178 Unit/bUnit + 25 Integration PG19 + 6 Playwright E2E) + k6 50 VUs RN-15 aprobado
+estado: Fase 11 completada (Pasos 67–70 de 71) — Supabase Cloud Argon2id + DRP + Advisors 0 alertas + Entregables Sec. 18 + Canva + rama Remoto (Paso 71 Bonus satelite opcional)
 ---
 
 # 🗺️ Plan Maestro de Ejecución (12 Fases — 71 Pasos Atómicos)
@@ -24,19 +24,19 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 
 ## 1. Decisiones Cerradas (`/grill-me`) y Repositorios Oficiales
 
-| Dimensión | Decisión Aprobada | Referencia / Verificación |
-|---|---|---|
-| **GitHub Oficial** | `https://github.com/LeonardoShadow/ClinicaDental` (ramas existentes: `master` y `Antigravity-2.0`) | Inspeccionar contenido remoto antes de modificar en Paso 13 |
-| **SDK y Solución** | Blazor Web App `.NET 10` por **Componentes + Capas** (`Domain`, `Application`, `Infrastructure`, `Web`, `UnitTests`, `IntegrationTests`, `E2ETests`) en `Clinica-Dental-App` | Fijar `global.json` en `10.0.402` (coexiste con `.NET 11.0.101`) |
-| **Sistema de UI** | **Design System CSS propio** (variables CSS + Bootstrap 5 limpio) + **`Blazor-ApexCharts`** (NuGet puro, cero Node.js) | Sin dependencia de `node`/`npm` |
-| **Identidad Visual** | **Clínico Moderno & Sereno** (`#0F766E` Teal + `#2563EB` Azul Confianza + acento cálido Odontopediatría + colores de agenda `#2563EB`, `#0D9488`, `#EC4899`) **con toggle Modo Claro / Modo Oscuro** | Tokens `[data-theme="light"]` / `[data-theme="dark"]` desde la base |
-| **Flujo de Diseño y Plugins** | **Mobbin** (inspiración) → **Figma** (Sitemap + Wireframes para aprobación + Mockups PNG; contingencia **Subframe** / **HTML→PNG** si `seat: View` bloquea) + **Nano Banana** (fotos/ilustraciones ficticias del portal) | Imágenes guardadas en `Clinica-Dental-App/docs/diseno/` |
-| **Seguridad y Doble Rol (`RN-08`)** | **Argon2id** (formato PHC, tiempo constante, rehash transparente) + **Selector explícito de Rol Activo** (`active_role` vía endpoint SSR `/auth/switch-role`) | Auditado en `seguridad.bitacora_auditoria.rol_activo` |
-| **Reserva Pública** | Exploración libre (`Servicio → Profesional → Fecha/Slots reales`) + Login/Registro integrado al confirmar conservando el slot + flujo `"Para mí"` o `"Para mi hijo(a) menor"` | Respaldado por `fn_obtener_horarios_disponibles` y GiST `23P01` |
-| **Multi-Idioma (i18n)** | **3 idiomas al 100 %:** Español (`es`), Inglés (`en`) y Portugués (`pt`) con `IStringLocalizer` + `.resx` + cookie sincronizada a `idioma_preferido` | Columna `idioma_preferido` (BCP-47) en `seguridad.cuentas_usuario` |
-| **Base de Datos** | PostgreSQL 19 local (`clinica_dental`) + **Supabase Cloud** (`ClinicaDentalTF`, id `sgipcivxnrfdwoontdiy`, `us-east-2`, PG 17.12) | Esquema `opcion7` y semilla ya desplegados en ambos entornos |
-| **Esquema `satelite`** | MVP obligatorio al 100 % primero; **Fase Bonus desacoplada** al final (Comprobante PDF / Odontograma FDI) solo si sobra tiempo | Cero dependencias entrantes hacia `satelite` |
-| **Compuertas QA & DevSecOps** | Analyzers `.NET 10` + `xUnit` (Unit + Integración PG19 + concurrencia) + `bUnit` + `Playwright .NET` + `dotnet vulnerable` + **CodeRabbit MCP** + **TestMu AI** + **`k6` local** (`RN-15`) + **Supabase Advisors** | `k6` siempre solo contra PostgreSQL local, nunca Free Tier Supabase |
+| Dimensión                           | Decisión Aprobada                                                                                                                                                                                                        | Referencia / Verificación                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| **GitHub Oficial**                  | `https://github.com/LeonardoShadow/ClinicaDental` (ramas existentes: `master` y `Antigravity-2.0`)                                                                                                                       | Inspeccionar contenido remoto antes de modificar en Paso 13         |
+| **SDK y Solución**                  | Blazor Web App `.NET 10` por **Componentes + Capas** (`Domain`, `Application`, `Infrastructure`, `Web`, `UnitTests`, `IntegrationTests`, `E2ETests`) en `Clinica-Dental-App`                                             | Fijar `global.json` en `10.0.402` (coexiste con `.NET 11.0.101`)    |
+| **Sistema de UI**                   | **Design System CSS propio** (variables CSS + Bootstrap 5 limpio) + **`Blazor-ApexCharts`** (NuGet puro, cero Node.js)                                                                                                   | Sin dependencia de `node`/`npm`                                     |
+| **Identidad Visual**                | **Clínico Moderno & Sereno** (`#0F766E` Teal + `#2563EB` Azul Confianza + acento cálido Odontopediatría + colores de agenda `#2563EB`, `#0D9488`, `#EC4899`) **con toggle Modo Claro / Modo Oscuro**                     | Tokens `[data-theme="light"]` / `[data-theme="dark"]` desde la base |
+| **Flujo de Diseño y Plugins**       | **Mobbin** (inspiración) → **Figma** (Sitemap + Wireframes para aprobación + Mockups PNG; contingencia **Subframe** / **HTML→PNG** si `seat: View` bloquea) + **Nano Banana** (fotos/ilustraciones ficticias del portal) | Imágenes guardadas en `Clinica-Dental-App/docs/diseno/`             |
+| **Seguridad y Doble Rol (`RN-08`)** | **Argon2id** (formato PHC, tiempo constante, rehash transparente) + **Selector explícito de Rol Activo** (`active_role` vía endpoint SSR `/auth/switch-role`)                                                            | Auditado en `seguridad.bitacora_auditoria.rol_activo`               |
+| **Reserva Pública**                 | Exploración libre (`Servicio → Profesional → Fecha/Slots reales`) + Login/Registro integrado al confirmar conservando el slot + flujo `"Para mí"` o `"Para mi hijo(a) menor"`                                            | Respaldado por `fn_obtener_horarios_disponibles` y GiST `23P01`     |
+| **Multi-Idioma (i18n)**             | **3 idiomas al 100 %:** Español (`es`), Inglés (`en`) y Portugués (`pt`) con `IStringLocalizer` + `.resx` + cookie sincronizada a `idioma_preferido`                                                                     | Columna `idioma_preferido` (BCP-47) en `seguridad.cuentas_usuario`  |
+| **Base de Datos**                   | PostgreSQL 19 local (`clinica_dental`) + **Supabase Cloud** (`ClinicaDentalTF`, id `sgipcivxnrfdwoontdiy`, `us-east-2`, PG 17.12)                                                                                        | Esquema `opcion7` y semilla ya desplegados en ambos entornos        |
+| **Esquema `satelite`**              | MVP obligatorio al 100 % primero; **Fase Bonus desacoplada** al final (Comprobante PDF / Odontograma FDI) solo si sobra tiempo                                                                                           | Cero dependencias entrantes hacia `satelite`                        |
+| **Compuertas QA & DevSecOps**       | Analyzers `.NET 10` + `xUnit` (Unit + Integración PG19 + concurrencia) + `bUnit` + `Playwright .NET` + `dotnet vulnerable` + **CodeRabbit MCP** + **TestMu AI** + **`k6` local** (`RN-15`) + **Supabase Advisors**       | `k6` siempre solo contra PostgreSQL local, nunca Free Tier Supabase |
 
 ---
 
@@ -143,10 +143,10 @@ Regresar a [[00 - Inicio - Clinica Dental]] | Bitácora: [[08 - Bitacora de Deci
 - [x] **Paso 66:** Corrección de hallazgos del Paso 62/65 y regresión total en Release (**0 Warnings / 0 Errors / 0 CVEs**, **209/209 tests verdes**: `178 UnitTests + 25 IntegrationTests + 6 E2ETests`), etiquetando `v1.0-mvp-local` en rama `feat/fase-10-qa-e2e-k6-devsecops`.
 
 ### Fase 11 — Supabase Cloud, DRP, Entregables de Defensa y Fase Bonus (Pasos 67–71)
-- [ ] **Paso 67:** Sincronizar los **hashes Argon2id reales** en **Supabase Cloud (`ClinicaDentalTF`, `sgipcivxnrfdwoontdiy`)** *(esquema `opcion7` y datos semilla base ya desplegados el 18/12/2026)* y validar un ciclo real `pg_dump` local → `pg_restore` limpio (DRP).
-- [ ] **Paso 68:** Re-ejecutar **`supabase_mcp:get_advisors`** (`security` y `performance`) sobre `ClinicaDentalTF` *(ya verificado `security = 0 lints` el 18/12/2026)* + prueba smoke funcional de la app Blazor publicada apuntando al pooler de Supabase (sin correr `k6` en Free Tier).
-- [ ] **Paso 69:** Preparar **Entregables de Sección 18** en `docs/entregables/` (respaldables en **Google Docs/Drive**): MER y arquitectura actualizados, Informe Técnico Final (con wireframes, mockups, capturas reales, Argon2id, patrones y matriz de 15 pruebas), Manual de Usuario por rol y Diapositivas en **Canva MCP**.
-- [ ] **Paso 70:** Sincronización final de Obsidian (`Clinica-Dental`), verificación de apertura/compilación limpia de `ClinicaDental.sln` en **Visual Studio**, `git push` final a `LeonardoShadow/ClinicaDental` y ensayo cronometrado (5–8 min) del Flujo de Defensa.
+- [x] **Paso 67:** Sincronizar los **hashes Argon2id reales** en **Supabase Cloud (`ClinicaDentalTF`, `sgipcivxnrfdwoontdiy`)** (`8/8` cuentas semilla actualizadas a `$argon2id$v=19$m=65536,t=3,p=1`) y validar un ciclo real `pg_dump` local (`285.7 KB`) → `pg_restore --exit-on-error` limpio (DRP: `4` esquemas, `39` tablas, `10` vistas, `16` funciones, `0` errores).
+- [x] **Paso 68:** Re-ejecutar **`supabase_mcp:get_advisors`** (`security = 0 lints`, `performance = solo 2 INFO`) sobre `ClinicaDentalTF` + smoke funcional de las 10 vistas, 3 funciones helper y 8 cuentas Argon2id en la nube + `dotnet publish -c Release` limpio de `ClinicaDental.Web`.
+- [x] **Paso 69:** Preparar **Entregables de Sección 18** en `docs/entregables/`: MER y arquitectura (`01-arquitectura-y-mer.md`), Informe Técnico Final (`02-informe-tecnico-final.md`), Manual de Usuario por rol (`03-manual-usuario-por-roles.md`), Guion de Defensa (`04-guion-defensa-y-diapositivas.md`) y presentación editable de 10 diapositivas en **Canva MCP**.
+- [x] **Paso 70:** Sincronización final de Obsidian (`Clinica-Dental` ↔ `docs/memoria/`), compilación Release (`0 Warnings / 0 Errors / 0 CVEs`), regresión verde (`178/178 UnitTests` + `25/25 IntegrationTests`), y `git push` final a `origin/Remoto` en `LeonardoShadow/ClinicaDental`.
 - [ ] **Paso 71 — FASE BONUS DESACOPLADA (solo si sobra tiempo antes del 22/12):** Sobre `satelite` sin alterar el núcleo MVP: descarga de **Comprobante de Pago PDF** (`satelite.documentos_pdf` con SHA-256) y/o **Odontograma FDI Interactivo SVG** (`satelite.odontogramas` + `odontograma_piezas`), con regresión 100 % verde.
 
 ---

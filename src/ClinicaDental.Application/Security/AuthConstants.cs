@@ -25,8 +25,9 @@ public static class SupportedCultures
     public const string Spanish = "es";
     public const string English = "en";
     public const string Portuguese = "pt";
+    public const string German = "de";
 
-    public static readonly IReadOnlyList<string> All = [Spanish, English, Portuguese];
+    public static readonly IReadOnlyList<string> All = [Spanish, English, Portuguese, German];
 
     public static bool IsSupported(string? culture)
     {
@@ -36,7 +37,7 @@ public static class SupportedCultures
         }
 
         string prefix = ExtractLanguagePrefix(culture);
-        return prefix is Spanish or English or Portuguese;
+        return prefix is Spanish or English or Portuguese or German;
     }
 
     public static string NormalizeOrDefault(string? culture)
@@ -51,6 +52,7 @@ public static class SupportedCultures
         {
             English => English,
             Portuguese => Portuguese,
+            German => German,
             _ => Spanish
         };
     }

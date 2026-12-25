@@ -22,7 +22,7 @@ public static class PortalAssetHelper
         if (fullName.Contains("Oscar", StringComparison.OrdinalIgnoreCase)
             || fullName.Contains("Cavero", StringComparison.OrdinalIgnoreCase))
         {
-            return "images/dr_oscar_cavero.jpg";
+            return "images/perritobonito.jpg";
         }
 
         if (fullName.Contains("Noem", StringComparison.OrdinalIgnoreCase)
